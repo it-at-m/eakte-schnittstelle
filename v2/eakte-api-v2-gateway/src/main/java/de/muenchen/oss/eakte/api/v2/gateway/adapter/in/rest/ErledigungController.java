@@ -1,7 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.in.rest;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.in.ErledigungInPort;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.ResourceNotFoundException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
@@ -41,11 +40,10 @@ public class ErledigungController implements ErledigungApi {
                 eakteLoginName,
                 eakteOrganisationseinheit,
                 commonMapper.toDomain(eakteStelle));
-        final ErledigungResponse result = erledigungInPort.get(requestContext,
+        final Optional<ErledigungResponse> result = erledigungInPort.get(requestContext,
                 erledigungId,
-                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
-                .orElseThrow(ResourceNotFoundException::new);
-        return ResponseEntity.of(Optional.of(erledigungMapper.fromDomain(result)));
+                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of());
+        return ResponseEntity.of(result.map(erledigungMapper::fromDomain));
     }
 
     @Override

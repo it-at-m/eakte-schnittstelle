@@ -8,6 +8,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftRequest
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftBenutzerMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Benutzer;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -18,14 +19,14 @@ public class FabasoftUserService {
     private final FabasoftRequestHandler requestHandler;
     private final FabasoftBenutzerMapper benutzerMapper;
 
-    public Benutzer getByUsername(final String username) {
-        final RequestContext requestContext = new RequestContext(username, null, null);
+    public Optional<Benutzer> getByUsername(final RequestContext context, final String username) {
         final GetUserInformationRequestType request = new GetUserInformationRequestType();
         final UserRequestType user = new UserRequestType();
         user.setLogin(username);
         request.setUser(user);
-        final GetUserInformationResponseType response = requestHandler.handleRequest("searchObject", requestContext,
+        final GetUserInformationResponseType response = requestHandler.handleRequest("searchObject", context,
                 () -> soapClient.soapGetUserInformation(request, null));
-        return benutzerMapper.toDomain(response);
+        // TODO handle not found
+        return Optional.ofNullable(benutzerMapper.toDomain(response));
     }
 }
