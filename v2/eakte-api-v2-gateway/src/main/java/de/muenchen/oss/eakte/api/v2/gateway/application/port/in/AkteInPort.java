@@ -16,6 +16,6 @@ import org.springframework.validation.annotation.Validated;
 public interface AkteInPort {
     List<AkteResponse> searchBellowAktenplan(@NotNull RequestContext context, @NotBlank String aktenplaneintragId, @NotNull @Valid SearchRequest request);
 
-    Optional<AkteResponse> get(@NotNull RequestContext context, @NotBlank String vorgangId, @NotNull Set<String> attributes);
+    Optional<AkteResponse> get(@NotNull RequestContext context, @NotBlank String akteId, @NotNull Set<String> attributes);
 
 }

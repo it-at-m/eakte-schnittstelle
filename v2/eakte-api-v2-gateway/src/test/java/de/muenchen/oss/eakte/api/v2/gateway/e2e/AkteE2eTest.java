@@ -83,7 +83,7 @@ public class AkteE2eTest extends AkteE2eSupport {
         }
 
         @Test
-        void givenUnknownAktenId_thenReturnNotFound() throws Exception {
+        void givenUnknownAkteId_thenReturnNotFound() throws Exception {
             stubGetAkteNotFoundResponse();
 
             mockMvc.perform(get("/api/v2/akten/COO.1.2.3")

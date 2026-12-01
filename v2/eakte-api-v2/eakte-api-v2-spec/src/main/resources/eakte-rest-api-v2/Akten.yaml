@@ -5,7 +5,7 @@ get:
   operationId: GetAkte
   parameters:
     - in: path
-      name: aktenId
+      name: akteId
       schema:
         type: string
       required: true

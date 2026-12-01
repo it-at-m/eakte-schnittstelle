@@ -28,8 +28,8 @@ public class AkteUseCase implements AkteInPort {
     }
 
     @Override
-    public Optional<AkteResponse> get(final RequestContext context, final String aktenId, final Set<String> attributes) {
+    public Optional<AkteResponse> get(final RequestContext context, final String akteId, final Set<String> attributes) {
         final Set<String> updatedAttrs = attributes.isEmpty() ? dfvOutPort.loadDfVAttributes(context, ObjectType.AKTE) : attributes;
-        return akteOutPort.get(context, aktenId, updatedAttrs);
+        return akteOutPort.get(context, akteId, updatedAttrs);
     }
 }

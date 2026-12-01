@@ -1,7 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.in.rest;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.in.AkteInPort;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.ResourceNotFoundException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
@@ -58,7 +57,7 @@ public class AkteController implements AkteApi {
 
     @Override
     public ResponseEntity<Akte> getAkte(
-            final String aktenId,
+            final String akteId,
             @Nullable final String eakteLoginName,
             @Nullable final Stelle eakteStelle,
             @Nullable final String eakteOrganisationseinheit,
@@ -68,10 +67,9 @@ public class AkteController implements AkteApi {
                 eakteLoginName,
                 eakteOrganisationseinheit,
                 commonMapper.toDomain(eakteStelle));
-        final AkteResponse result = akteInPort.get(requestContext,
-                aktenId,
+        return ResponseEntity.of(akteInPort.get(requestContext,
+                akteId,
                 eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
-                .orElseThrow(ResourceNotFoundException::new);
-        return ResponseEntity.of(Optional.of(akteMapper.fromDomain(result)));
+                .map(akteMapper::fromDomain));
     }
 }
