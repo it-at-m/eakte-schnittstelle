@@ -1,4 +1,4 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;

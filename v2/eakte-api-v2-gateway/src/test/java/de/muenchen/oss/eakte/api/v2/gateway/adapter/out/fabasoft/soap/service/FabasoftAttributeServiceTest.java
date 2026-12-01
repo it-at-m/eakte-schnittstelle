@@ -1,4 +1,4 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service;
 
 import static de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftTestFixtures.OBJECT_ID;
 import static de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftTestFixtures.REQUEST_CONTEXT;
@@ -10,10 +10,10 @@ import static org.mockito.Mockito.when;
 
 import com.fabasoft.schemas.universal.SetResponseType;
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftRequestHandler;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.RequestContextProvider;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftAttributeMapperImpl;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.FabasoftRequestHandler;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.RequestContextProvider;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,13 +1,13 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service;
 
 import com.fabasoft.schemas.bai.search.AttrListType;
 import com.fabasoft.schemas.bai.search.SOAPSearchRequestType;
 import com.fabasoft.schemas.bai.search.SOAPSearchResponseType;
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftObjectType;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftSearchMapper;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import java.util.List;

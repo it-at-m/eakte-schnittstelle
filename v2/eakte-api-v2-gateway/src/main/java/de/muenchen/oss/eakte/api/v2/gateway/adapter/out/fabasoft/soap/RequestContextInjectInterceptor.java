@@ -1,4 +1,4 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap;
 
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftRequestContextMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;

@@ -1,4 +1,4 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;

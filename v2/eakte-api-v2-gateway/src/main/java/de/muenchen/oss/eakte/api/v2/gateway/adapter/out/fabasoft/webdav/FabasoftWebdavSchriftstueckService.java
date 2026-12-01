@@ -5,6 +5,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import java.net.URI;
+import java.util.Map;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.io.InputStreamResource;
@@ -59,8 +60,9 @@ public class FabasoftWebdavSchriftstueckService {
         final URI base = URI.create(properties.getUrl());
         final UriComponentsBuilder builder = UriComponentsBuilder.fromUri(base)
                 .pathSegment("[%s]".formatted(schriftstueckId));
-        contextMapper.queryParameters(context).forEach(builder::queryParam);
-        return builder.build().toUri();
+        final Map<String, String> queryParameters = contextMapper.queryParameters(context);
+        queryParameters.keySet().forEach(key -> builder.queryParam(key, "{%s}".formatted(key)));
+        return builder.encode().buildAndExpand(queryParameters).toUri();
     }
 
 }
