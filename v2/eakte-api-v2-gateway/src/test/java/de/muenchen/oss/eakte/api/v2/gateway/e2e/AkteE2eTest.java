@@ -59,14 +59,13 @@ public class AkteE2eTest extends AkteE2eSupport {
     @Nested
     class GetAkte {
         @Test
-        //TODO: fix test givenAuthenticatedRequest_thenReturnAkteAndForwardSoapRequest()
         void givenAuthenticatedRequest_thenReturnAkteAndForwardSoapRequest() throws Exception {
             stubGetAkteResponse();
 
             mockMvc.perform(get("/api/v2/akten/COO.1.2.3")
                             .header("Authorization", "Bearer %s".formatted(USER_IMPERSONATE))
                             .header("EAkte-Login-Name", "login")
-                            .header("EAkte-Rolle", "role")
+                            .header("EAkte-Stelle", "Sachbearbeitung")
                             .header("EAkte-Organisationseinheit", "ou")
                             .queryParam("eigenschaften", "custom.attribute"))
                     .andExpect(status().isOk())
