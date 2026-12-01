@@ -32,7 +32,7 @@ public abstract class AbstractWireMockTest {
         final String keystoreLocation = createTestKeystore();
         registry.add("fabasoft.mtls-keystore-location", () -> keystoreLocation);
         registry.add("fabasoft.mtls-keystore-password", () -> "changeit");
-        registry.add("fabasoft.webdav.url", () -> "https://localhost/fsc/webdav");
+        registry.add("fabasoft.webdav.url", () -> "http://localhost:${wiremock.server.port}/fsc/webdav");
         registry.add("fabasoft.soap.connect-timeout", () -> "1s");
         registry.add("fabasoft.soap.read-timeout", () -> "5s");
     }

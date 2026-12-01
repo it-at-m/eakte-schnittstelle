@@ -35,6 +35,7 @@ public class FabasoftWebdavSchriftstueckService {
                 .uri(uri)
                 .headers(headers -> contextMapper.headers(context).forEach(headers::set))
                 .exchange((request, response) -> {
+                    // FIXME handle wrong http response for missing or wrong type (not 404)
                     final int status = response.getStatusCode().value();
                     if (status == HttpStatus.NOT_FOUND.value()) {
                         return null;

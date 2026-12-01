@@ -1,0 +1,22 @@
+meta {
+  name: WebDav
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://eakte26-k2-authldap.muenchen.de/fsc/webdav/COO.2150.8801.2.1338844
+  body: none
+  auth: inherit
+}
+
+body:xml {
+  <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fsc="http://schemas.fabasoft.com/websvc/FSCGOVXML_1_1001_DefaultWebServiceDefinition/" xmlns:urn="urn:schemas-fabasoft-com:bai:swadata">
+      <soap:Body>
+          <urn:SOAPGetContentSWARequest>
+              <urn:objaddress>COO.2150.8801.2.1110055</urn:objaddress>
+              <urn:encoding>utf8</urn:encoding>
+          </urn:SOAPGetContentSWARequest>
+      </soap:Body>
+  </soap:Envelope>
+}

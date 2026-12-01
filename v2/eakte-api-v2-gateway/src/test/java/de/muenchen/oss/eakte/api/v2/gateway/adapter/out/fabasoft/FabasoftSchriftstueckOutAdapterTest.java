@@ -12,7 +12,9 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.Schrifts
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftAttributeMapperImpl;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftSchriftstueckMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftSearchService;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.webdav.FabasoftWebdavSchriftstueckService;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import java.math.BigInteger;
@@ -25,6 +27,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.io.ByteArrayResource;
 
 @ExtendWith(MockitoExtension.class)
 class FabasoftSchriftstueckOutAdapterTest {
@@ -42,6 +45,9 @@ class FabasoftSchriftstueckOutAdapterTest {
     @Mock
     private FabasoftSearchService searchService;
 
+    @Mock
+    private FabasoftWebdavSchriftstueckService webdavSchriftstueckService;
+
     @Captor
     private ArgumentCaptor<SearchRequest> requestCaptor;
 
@@ -51,7 +57,7 @@ class FabasoftSchriftstueckOutAdapterTest {
         when(searchService.searchObject(eq(CONTEXT), eq(FabasoftObjectType.SCHRIFTSTUECK), requestCaptor.capture()))
                 .thenReturn(result);
 
-        final List<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, schriftstueckMapper)
+        final List<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
                 .searchBellowDokument(CONTEXT, DOKUMENT_ID, REQUEST);
 
         assertEquals(List.of(schriftstueckMapper.toDomain(result.getFirst())), actual);
@@ -68,7 +74,7 @@ class FabasoftSchriftstueckOutAdapterTest {
         when(searchService.searchObject(eq(CONTEXT), eq(FabasoftObjectType.SCHRIFTSTUECK), requestCaptor.capture()))
                 .thenReturn(List.of());
 
-        new FabasoftSchriftstueckOutAdapter(searchService, schriftstueckMapper)
+        new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
                 .searchBellowDokument(CONTEXT, DOKUMENT_ID, request);
 
         assertEquals(".COOELAK@1.1001:referrednumber = 'COO.1.2.3'", requestCaptor.getValue().query());
@@ -81,7 +87,7 @@ class FabasoftSchriftstueckOutAdapterTest {
                 eq(SchriftstueckAttribute.getReferences())))
                 .thenReturn(Optional.of(result));
 
-        final Optional<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, schriftstueckMapper)
+        final Optional<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
                 .get(CONTEXT, SCHRIFTSTUECK_ID);
 
         assertEquals(Optional.of(schriftstueckMapper.toDomain(result)), actual);
@@ -93,10 +99,24 @@ class FabasoftSchriftstueckOutAdapterTest {
                 eq(SchriftstueckAttribute.getReferences())))
                 .thenReturn(Optional.empty());
 
-        final Optional<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, schriftstueckMapper)
+        final Optional<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
                 .get(CONTEXT, SCHRIFTSTUECK_ID);
 
         assertTrue(actual.isEmpty());
+    }
+
+    @Test
+    void givenSchriftstueckId_thenGetContentFromWebdavService() {
+        final Optional<SchriftstueckContent> expected = Optional.of(SchriftstueckContent.builder()
+                .content(new ByteArrayResource(new byte[] { 1, 2, 3 }))
+                .contentType("application/pdf")
+                .build());
+        when(webdavSchriftstueckService.getContent(CONTEXT, SCHRIFTSTUECK_ID)).thenReturn(expected);
+
+        final Optional<SchriftstueckContent> actual = new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
+                .getContent(CONTEXT, SCHRIFTSTUECK_ID);
+
+        assertEquals(expected, actual);
     }
 
     private static ResultObject resultWithRequiredAttributes() {

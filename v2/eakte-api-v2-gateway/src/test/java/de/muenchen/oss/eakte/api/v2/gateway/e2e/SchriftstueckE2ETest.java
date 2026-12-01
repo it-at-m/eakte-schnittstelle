@@ -1,22 +1,32 @@
 package de.muenchen.oss.eakte.api.v2.gateway.e2e;
 
+import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
+import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static de.muenchen.oss.eakte.api.v2.gateway.TestConstants.SPRING_TEST_PROFILE;
 import static de.muenchen.oss.eakte.api.v2.gateway.TestSecurityConfiguration.USER;
 import static de.muenchen.oss.eakte.api.v2.gateway.TestSecurityConfiguration.USER_IMPERSONATE;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.github.tomakehurst.wiremock.client.WireMock;
 import de.muenchen.oss.eakte.api.v2.gateway.EAkteApiV2Gateway;
 import de.muenchen.oss.eakte.api.v2.gateway.TestSecurityConfiguration;
+import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -114,6 +124,64 @@ class SchriftstueckE2ETest extends SchriftstueckE2eSupport {
         @Test
         void givenNoAuthentication_thenRejectRequest() throws Exception {
             mockMvc.perform(get("/api/v2/schriftstuecke/COO.4.5.6"))
+                    .andExpect(status().isUnauthorized());
+        }
+    }
+
+    @Nested
+    class GetSchriftstueckInhalt {
+        private static final String SCHRIFTSTUECK_ID = "COO.4.5.6";
+        private static final String WEBDAV_PATH = "/fsc/webdav/%5BCOO.4.5.6%5D";
+        private static final byte[] CONTENT_BYTES = "%PDF-1.7 test content".getBytes(StandardCharsets.UTF_8);
+
+        @Test
+        void givenAuthenticatedRequest_thenReturnStreamedContentAndHeaders() throws Exception {
+            wireMock.stubFor(WireMock.get(urlPathEqualTo(WEBDAV_PATH))
+                    .willReturn(aResponse()
+                            .withStatus(200)
+                            .withHeader("Content-Type", MediaType.APPLICATION_PDF_VALUE)
+                            .withBody(CONTENT_BYTES)));
+
+            mockMvc.perform(get("/api/v2/schriftstuecke/%s/dateiinhalt".formatted(SCHRIFTSTUECK_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER)))
+                    .andExpect(status().isOk())
+                    .andExpect(content().contentType(MediaType.APPLICATION_PDF))
+                    .andExpect(header().string(HttpHeaders.CONTENT_DISPOSITION, "attachment"))
+                    .andExpect(content().bytes(CONTENT_BYTES));
+
+            wireMock.verify(getRequestedFor(urlEqualTo(WEBDAV_PATH))
+                    .withHeader("X-FSC-Authenticated-User", equalTo(USER)));
+        }
+
+        @Test
+        void givenContentWithoutContentType_thenReturnBinaryContentType() throws Exception {
+            wireMock.stubFor(WireMock.get(urlPathEqualTo(WEBDAV_PATH))
+                    .willReturn(aResponse()
+                            .withStatus(200)
+                            .withBody(CONTENT_BYTES)));
+
+            mockMvc.perform(get("/api/v2/schriftstuecke/%s/dateiinhalt".formatted(SCHRIFTSTUECK_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER)))
+                    .andExpect(status().isOk())
+                    .andExpect(content().contentType(MediaType.APPLICATION_OCTET_STREAM))
+                    .andExpect(content().bytes(CONTENT_BYTES));
+        }
+
+        @Test
+        void givenUnknownSchriftstueckId_thenReturnNotFound() throws Exception {
+            wireMock.stubFor(WireMock.get(urlPathEqualTo(WEBDAV_PATH))
+                    .willReturn(aResponse().withStatus(404)));
+
+            mockMvc.perform(get("/api/v2/schriftstuecke/%s/dateiinhalt".formatted(SCHRIFTSTUECK_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER)))
+                    .andExpect(status().isNotFound());
+
+            wireMock.verify(getRequestedFor(urlEqualTo(WEBDAV_PATH)));
+        }
+
+        @Test
+        void givenNoAuthentication_thenRejectRequest() throws Exception {
+            mockMvc.perform(get("/api/v2/schriftstuecke/%s/dateiinhalt".formatted(SCHRIFTSTUECK_ID)))
                     .andExpect(status().isUnauthorized());
         }
     }

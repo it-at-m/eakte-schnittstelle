@@ -1,4 +1,4 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fsc.webdav;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.webdav;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -12,8 +12,6 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftStelle;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftCommonMapperImpl;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftRequestContextMapper;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.webdav.FabasoftWebdavProperties;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.webdav.FabasoftWebdavSchriftstueckService;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
@@ -31,7 +29,7 @@ import org.springframework.mock.http.client.MockClientHttpResponse;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
-class FscWebdavSchriftstueckAdapterTest {
+class FabasoftWebdavSchriftstueckServiceTest {
     private static final String BASE_URL = "https://example.org/fsc/webdav";
     private static final String ID = "COO.1.2.3";
     private static final String OBJECT_URL = "https://example.org/fsc/webdav/%5BCOO.1.2.3%5D";
@@ -39,7 +37,7 @@ class FscWebdavSchriftstueckAdapterTest {
     private static final String CONTENT = "content";
 
     private MockRestServiceServer server;
-    private FabasoftWebdavSchriftstueckService adapter;
+    private FabasoftWebdavSchriftstueckService webdavService;
 
     @BeforeEach
     void setUp() {
@@ -47,7 +45,7 @@ class FscWebdavSchriftstueckAdapterTest {
         server = MockRestServiceServer.bindTo(builder).build();
         final FabasoftWebdavProperties properties = new FabasoftWebdavProperties();
         properties.setUrl(BASE_URL);
-        adapter = new FabasoftWebdavSchriftstueckService(builder.build(), properties,
+        webdavService = new FabasoftWebdavSchriftstueckService(builder.build(), properties,
                 new FabasoftRequestContextMapper(new FabasoftCommonMapperImpl()));
     }
 
@@ -57,7 +55,8 @@ class FscWebdavSchriftstueckAdapterTest {
         final RequestContext context = new RequestContext("user", "ou & one", Stelle.SACHBEARBEITUNG);
         server.expect(request -> {
             assertEquals("/fsc/webdav/%5BCOO.1.2.3%5D", request.getURI().getRawPath());
-            assertTrue(request.getURI().getRawQuery().contains("gx=ou%20%26%20one"));
+            assertTrue(request.getURI().getRawQuery().contains("gx=ou%20%26%20one"),
+                    () -> "Unexpected raw query: %s".formatted(request.getURI().getRawQuery()));
             assertTrue(request.getURI().getRawQuery().contains("px=%s".formatted(FabasoftStelle.SACHBEARBEITUNG.getId())));
         })
                 .andExpect(method(HttpMethod.GET))
@@ -68,7 +67,7 @@ class FscWebdavSchriftstueckAdapterTest {
                     return response;
                 });
 
-        final SchriftstueckContent result = adapter.getContent(context, ID).orElseThrow();
+        final SchriftstueckContent result = webdavService.getContent(context, ID).orElseThrow();
 
         assertEquals(MediaType.APPLICATION_PDF_VALUE, result.contentType());
         assertFalse(body.closed);
@@ -86,7 +85,7 @@ class FscWebdavSchriftstueckAdapterTest {
         server.expect(requestTo(OBJECT_URL))
                 .andRespond(request -> new MockClientHttpResponse(body, HttpStatus.OK));
 
-        final SchriftstueckContent result = adapter.getContent(CONTEXT, ID).orElseThrow();
+        final SchriftstueckContent result = webdavService.getContent(CONTEXT, ID).orElseThrow();
 
         assertNull(result.contentType());
         try (InputStream content = result.content().getInputStream()) {
@@ -102,7 +101,7 @@ class FscWebdavSchriftstueckAdapterTest {
         server.expect(requestTo(OBJECT_URL))
                 .andRespond(request -> new MockClientHttpResponse(body, HttpStatus.NOT_FOUND));
 
-        assertTrue(adapter.getContent(CONTEXT, ID).isEmpty());
+        assertTrue(webdavService.getContent(CONTEXT, ID).isEmpty());
         assertTrue(body.closed);
         server.verify();
     }
@@ -113,7 +112,7 @@ class FscWebdavSchriftstueckAdapterTest {
         server.expect(requestTo(OBJECT_URL))
                 .andRespond(request -> new MockClientHttpResponse(body, HttpStatus.INTERNAL_SERVER_ERROR));
 
-        assertThrows(DmsException.class, () -> adapter.getContent(CONTEXT, ID));
+        assertThrows(DmsException.class, () -> webdavService.getContent(CONTEXT, ID));
         assertTrue(body.closed);
         server.verify();
     }
