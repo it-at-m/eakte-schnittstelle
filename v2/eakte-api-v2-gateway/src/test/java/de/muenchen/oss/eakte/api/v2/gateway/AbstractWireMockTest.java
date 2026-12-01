@@ -16,7 +16,7 @@ import org.wiremock.spring.EnableWireMock;
 import org.wiremock.spring.InjectWireMock;
 import org.wiremock.spring.WireMockConfigurationCustomizer;
 
-@EnableWireMock(@ConfigureWireMock(baseUrlProperties = "fabasoft.url", configurationCustomizers = AbstractWireMockTest.WireMockHttpConfiguration.class))
+@EnableWireMock(@ConfigureWireMock(baseUrlProperties = "fabasoft.soap.url", configurationCustomizers = AbstractWireMockTest.WireMockHttpConfiguration.class))
 public abstract class AbstractWireMockTest {
 
     @InjectWireMock
@@ -30,10 +30,11 @@ public abstract class AbstractWireMockTest {
     @DynamicPropertySource
     protected static void registerProperties(final DynamicPropertyRegistry registry) {
         final String keystoreLocation = createTestKeystore();
-        registry.add("fabasoft.keystore-location", () -> keystoreLocation);
-        registry.add("fabasoft.keystore-password", () -> "changeit");
-        registry.add("fabasoft.connect-timeout", () -> "1s");
-        registry.add("fabasoft.read-timeout", () -> "5s");
+        registry.add("fabasoft.mtls-keystore-location", () -> keystoreLocation);
+        registry.add("fabasoft.mtls-keystore-password", () -> "changeit");
+        registry.add("fabasoft.webdav.url", () -> "https://localhost/fsc/webdav");
+        registry.add("fabasoft.soap.connect-timeout", () -> "1s");
+        registry.add("fabasoft.soap.read-timeout", () -> "5s");
     }
 
     public static class WireMockHttpConfiguration implements WireMockConfigurationCustomizer {

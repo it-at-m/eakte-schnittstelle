@@ -5,8 +5,10 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultOb
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SchriftstueckAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftSchriftstueckMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service.FabasoftSearchService;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.webdav.FabasoftWebdavSchriftstueckService;
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.out.SchriftstueckOutPort;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import java.util.List;
@@ -18,6 +20,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class FabasoftSchriftstueckOutAdapter implements SchriftstueckOutPort {
     private final FabasoftSearchService searchService;
+    private final FabasoftWebdavSchriftstueckService webdavSchriftstueckService;
     private final FabasoftSchriftstueckMapper schriftstueckMapper;
 
     @Override
@@ -35,5 +38,10 @@ public class FabasoftSchriftstueckOutAdapter implements SchriftstueckOutPort {
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.SCHRIFTSTUECK, schriftstueckId,
                 SchriftstueckAttribute.getReferences());
         return result.map(schriftstueckMapper::toDomain);
+    }
+
+    @Override
+    public Optional<SchriftstueckContent> getContent(final RequestContext context, final String schriftstueckId) {
+        return webdavSchriftstueckService.getContent(context, schriftstueckId);
     }
 }

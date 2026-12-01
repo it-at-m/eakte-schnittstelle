@@ -1,6 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.config.FabasoftProperties;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.config.FabasoftSoapProperties;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.DefaultAttributeMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftAttributeMapperImpl;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftDokumentMapper;
@@ -19,8 +19,8 @@ public final class FabasoftTestFixtures {
     }
 
     public static DefaultAttributeMapper defaultAttributeMapper() {
-        final FabasoftProperties properties = new FabasoftProperties();
-        properties.setZugriffsdefinitionen(List.of(new FabasoftProperties.MappingEntry(
+        final FabasoftSoapProperties properties = new FabasoftSoapProperties();
+        properties.setZugriffsdefinitionen(List.of(new FabasoftSoapProperties.MappingEntry(
                 ACCESS_DEFINITION_TEXT, ACCESS_DEFINITION_ID)));
         return new DefaultAttributeMapper(properties);
     }

@@ -1,6 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.config.FabasoftProperties;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.config.FabasoftSoapProperties;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.BadInputException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -14,7 +14,7 @@ import org.springframework.util.StringUtils;
 public class DefaultAttributeMapper {
     public static final String UNKNOWN_ZUGRIFFSDEFINITION = "UNBEKANNTE ZUGRIFFSDEFINITION";
 
-    private final FabasoftProperties fabasoftProperties;
+    private final FabasoftSoapProperties fabasoftProperties;
 
     /**
      * Find Zugriffsdefinition text by id.
@@ -28,7 +28,7 @@ public class DefaultAttributeMapper {
         }
         return fabasoftProperties.getZugriffsdefinitionen().stream()
                 .filter(i -> i.id().equals(id))
-                .map(FabasoftProperties.MappingEntry::text)
+                .map(FabasoftSoapProperties.MappingEntry::text)
                 .findFirst().orElse(UNKNOWN_ZUGRIFFSDEFINITION);
     }
 
@@ -45,7 +45,7 @@ public class DefaultAttributeMapper {
         }
         return fabasoftProperties.getZugriffsdefinitionen().stream()
                 .filter(i -> i.text().equals(text))
-                .map(FabasoftProperties.MappingEntry::id)
+                .map(FabasoftSoapProperties.MappingEntry::id)
                 .findFirst()
                 .orElseThrow(() -> new BadInputException("'%s' is no valid Zugriffsdefinition".formatted(text)));
     }

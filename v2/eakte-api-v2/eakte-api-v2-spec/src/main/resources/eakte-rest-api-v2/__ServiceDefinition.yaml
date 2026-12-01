@@ -79,6 +79,8 @@ paths:
     $ref: 'DokumentSchriftstuecke.yaml'
   '/api/v2/schriftstuecke/{schriftstueckId}':
     $ref: 'Schriftstueck.yaml'
+  '/api/v2/schriftstuecke/{schriftstueckId}/dateiinhalt':
+    $ref: 'SchriftstueckInhalt.yaml'
   # Benutzer
   '/api/v2/benutzer/ich':
     $ref: 'Benutzer.yaml'
