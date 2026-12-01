@@ -63,11 +63,11 @@ public class AkteE2eTest extends AkteE2eSupport {
             stubGetAkteResponse();
 
             mockMvc.perform(get("/api/v2/akten/COO.1.2.3")
-                            .header("Authorization", "Bearer %s".formatted(USER_IMPERSONATE))
-                            .header("EAkte-Login-Name", "login")
-                            .header("EAkte-Stelle", "Sachbearbeitung")
-                            .header("EAkte-Organisationseinheit", "ou")
-                            .queryParam("eigenschaften", "custom.attribute"))
+                    .header("Authorization", "Bearer %s".formatted(USER_IMPERSONATE))
+                    .header("EAkte-Login-Name", "login")
+                    .header("EAkte-Stelle", "Sachbearbeitung")
+                    .header("EAkte-Organisationseinheit", "ou")
+                    .queryParam("eigenschaften", "custom.attribute"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value("COO.1.2.3"))
                     .andExpect(jsonPath("$.aktenplaneintragId").value("subjectArea-id"))
@@ -87,8 +87,8 @@ public class AkteE2eTest extends AkteE2eSupport {
             stubGetAkteNotFoundResponse();
 
             mockMvc.perform(get("/api/v2/akten/COO.1.2.3")
-                            .header("Authorization", "Bearer %s".formatted(USER))
-                            .queryParam("eigenschaften", "custom.attribute"))
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .queryParam("eigenschaften", "custom.attribute"))
                     .andExpect(status().isNotFound());
         }
 

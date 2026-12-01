@@ -14,7 +14,6 @@ public class AkteE2eSupport extends FabasoftE2eSupport {
         stubSearchRequestContaining("COOSYSTEM@1.1:objaddress", emptySearchResponse());
     }
 
-
     private String akteResponse() {
         return soapEnvelope("""
                 <urn:SOAPSearchResponse>

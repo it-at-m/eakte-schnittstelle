@@ -6,7 +6,6 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.akte.AkteResponse;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.controllers.AkteApi;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.Akte;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.AkteListeResponse;
@@ -70,8 +69,8 @@ public class AkteController implements AkteApi {
                 eakteOrganisationseinheit,
                 commonMapper.toDomain(eakteStelle));
         final AkteResponse result = akteInPort.get(requestContext,
-                        aktenId,
-                        eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
+                aktenId,
+                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
                 .orElseThrow(ResourceNotFoundException::new);
         return ResponseEntity.of(Optional.of(akteMapper.fromDomain(result)));
     }

@@ -11,8 +11,6 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.model.akte.AkteResponse;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-
-import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
