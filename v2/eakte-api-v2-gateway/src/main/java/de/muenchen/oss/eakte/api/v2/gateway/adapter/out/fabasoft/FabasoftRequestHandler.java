@@ -10,6 +10,7 @@ import java.util.concurrent.Callable;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.cxf.binding.soap.SoapFault;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.w3c.dom.NodeList;
 
@@ -59,12 +60,13 @@ public class FabasoftRequestHandler {
     private DmsException handleSoapFault(final String name, final WebServiceException e) {
         return switch (e.getCause()) {
         case SoapFault sf -> {
+            final HttpStatus httpStatus = HttpStatus.resolve(sf.getStatusCode());
             if (sf.getDetail() == null) {
-                yield new DmsResponseException(null, sf.getMessage(), e);
+                yield new DmsResponseException(httpStatus, null, sf.getMessage(), e);
             }
             final NodeList codeNodes = sf.getDetail().getElementsByTagNameNS(FS_NAMESPACE, TAG_ERROR_REFERENCE);
             final String code = codeNodes.getLength() == 1 ? codeNodes.item(0).getTextContent() : null;
-            yield new DmsResponseException(code, sf.getMessage(), e);
+            yield new DmsResponseException(httpStatus, code, sf.getMessage(), e);
         }
         case HttpConnectTimeoutException ignored -> new DmsTimeoutException(e);
         case null, default -> fallbackEx(name, e);

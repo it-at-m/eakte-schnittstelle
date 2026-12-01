@@ -17,7 +17,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 @ControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
-    private static final Set<String> DMS_CODES_400 = Set.of("COOSYSTEM@1.1:COOERR_INVOBJADDR");
+    private static final Set<String> DMS_CODES_400 = Set.of("COOSYSTEM@1.1:COOERR_INVOBJADDR", "COOSYSTEM@1.1:COOERR_NOLOGIN");
 
     @ExceptionHandler(
         {
@@ -28,6 +28,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         final HttpStatusCode statusCode = DMS_CODES_400.contains(ex.getCode()) ? HttpStatus.BAD_REQUEST : HttpStatus.INTERNAL_SERVER_ERROR;
         final ProblemDetail problemDetail = ProblemDetail.forStatus(statusCode);
         problemDetail.setDetail(ex.getMessage());
+        problemDetail.setProperty("dmsResponseStatus", ex.getStatusCode().value());
         problemDetail.setProperty("dmsErrorReference", ex.getCode());
         return ErrorResponse.builder(ex, problemDetail).build();
     }
