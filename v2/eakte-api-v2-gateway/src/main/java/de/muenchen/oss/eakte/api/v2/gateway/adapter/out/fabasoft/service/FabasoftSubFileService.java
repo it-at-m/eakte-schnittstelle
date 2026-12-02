@@ -7,7 +7,7 @@ import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +37,6 @@ public class FabasoftSubFileService {
             log.info("#createSubFile created {} {}", request.type().getFabasoftReference(), objectId);
             return objectId;
         }
-        throw new DmsException("#createSubFile empty response");
+        throw new EAkteException("#createSubFile empty response");
     }
 }

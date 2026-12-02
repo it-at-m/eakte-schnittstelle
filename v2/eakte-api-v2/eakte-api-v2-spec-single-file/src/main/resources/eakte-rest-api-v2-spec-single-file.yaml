@@ -868,7 +868,7 @@ components:
           type: string
         detail:
           type: string
-        dmsErrorReference:
+        eAkteErrorReference:
           type: string
     BaseVorgang:
       type: object

@@ -3,7 +3,7 @@ package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service;
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsAbortException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteAbortException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +26,7 @@ public class FabasoftTransactionService {
      * @param task The task to execute with the transaction.
      * @param <T> The task result type.
      * @return The task result after a successful commit.
-     * @throws DmsAbortException If the task fails and the transaction cannot be aborted.
+     * @throws EAkteAbortException If the task fails and the transaction cannot be aborted.
      * @throws RuntimeException The original task exception, if abort succeeds.
      */
     public <T> T execute(final RequestContext context, final Function<FabasoftTransaction, T> task) {
@@ -39,7 +39,7 @@ public class FabasoftTransactionService {
                 this.abort(context, transaction);
             } catch (final RuntimeException abortException) {
                 log.warn("Aborting transaction failed");
-                throw new DmsAbortException(
+                throw new EAkteAbortException(
                         transaction.getHolder().value.getTransaction(),
                         abortException, exception);
             }

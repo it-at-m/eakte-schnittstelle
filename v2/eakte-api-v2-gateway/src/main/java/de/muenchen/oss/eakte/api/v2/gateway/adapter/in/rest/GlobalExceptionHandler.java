@@ -1,11 +1,11 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.in.rest;
 
 import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.BadInputException;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsResponseException;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsTimeoutException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteResponseException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteTimeoutException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
-import java.util.Set;
+
 import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -17,24 +17,26 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 @ControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
-    private static final Set<String> DMS_CODES_400 = Set.of("COOSYSTEM@1.1:COOERR_INVOBJADDR", "COOSYSTEM@1.1:COOERR_NOLOGIN");
-
     @ExceptionHandler(
         {
-                DmsResponseException.class
+                EAkteResponseException.class
         }
     )
-    public ErrorResponse handleDmsException(final DmsResponseException ex) {
-        final HttpStatusCode statusCode = DMS_CODES_400.contains(ex.getCode()) ? HttpStatus.BAD_REQUEST : HttpStatus.INTERNAL_SERVER_ERROR;
+    public ErrorResponse handleEAkteException(final EAkteResponseException ex) {
+        final HttpStatusCode statusCode = switch (ex.getEakteErrorReference()) {
+        case "COOSYSTEM@1.1:COOERR_INVOBJADDR" -> HttpStatus.BAD_REQUEST;
+        case "COOSYSTEM@1.1:COOERR_NOLOGIN" -> HttpStatus.UNAUTHORIZED;
+        default -> HttpStatus.INTERNAL_SERVER_ERROR;
+        };
         final ProblemDetail problemDetail = ProblemDetail.forStatus(statusCode);
         problemDetail.setDetail(ex.getMessage());
-        problemDetail.setProperty("dmsResponseStatus", ex.getStatusCode().value());
-        problemDetail.setProperty("dmsErrorReference", ex.getCode());
+        problemDetail.setProperty("eAkteHttpStatusCode", ex.getEakteHttpStatusCode().value());
+        problemDetail.setProperty("eAkteErrorReference", ex.getEakteErrorReference());
         return ErrorResponse.builder(ex, problemDetail).build();
     }
 
-    @ExceptionHandler({ DmsTimeoutException.class })
-    public ErrorResponse handleDmsTimeoutException(final DmsTimeoutException ex) {
+    @ExceptionHandler({ EAkteTimeoutException.class })
+    public ErrorResponse handleEAkteTimeoutException(final EAkteTimeoutException ex) {
         return ErrorResponse.builder(ex, ProblemDetail.forStatusAndDetail(HttpStatus.GATEWAY_TIMEOUT, ex.getMessage())).build();
     }
 
