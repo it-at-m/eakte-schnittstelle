@@ -85,7 +85,7 @@ public class SchriftstueckController implements SchriftstueckApi {
         final Optional<SchriftstueckContent> response = schriftstueckInPort.getContent(requestContext, schriftstueckId);
         return response.map(content -> ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment")
-                .contentType(content.contentType() != null ? MediaType.parseMediaType(content.contentType()) : MediaType.APPLICATION_OCTET_STREAM)
+                .contentType(content.contentType() != null ? content.contentType() : MediaType.APPLICATION_OCTET_STREAM)
                 .body(content.content()))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }

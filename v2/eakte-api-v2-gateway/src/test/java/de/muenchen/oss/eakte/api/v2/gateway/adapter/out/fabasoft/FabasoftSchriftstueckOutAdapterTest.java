@@ -28,6 +28,7 @@ import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.MediaType;
 
 @ExtendWith(MockitoExtension.class)
 class FabasoftSchriftstueckOutAdapterTest {
@@ -109,7 +110,7 @@ class FabasoftSchriftstueckOutAdapterTest {
     void givenSchriftstueckId_thenGetContentFromWebdavService() {
         final Optional<SchriftstueckContent> expected = Optional.of(SchriftstueckContent.builder()
                 .content(new ByteArrayResource(new byte[] { 1, 2, 3 }))
-                .contentType("application/pdf")
+                .contentType(MediaType.APPLICATION_PDF)
                 .build());
         when(webdavSchriftstueckService.getContent(CONTEXT, SCHRIFTSTUECK_ID)).thenReturn(expected);
 

@@ -35,7 +35,6 @@ public class FabasoftWebdavSchriftstueckService {
                 .uri(uri)
                 .headers(headers -> contextMapper.headers(context).forEach(headers::set))
                 .exchange((request, response) -> {
-                    // FIXME handle wrong http response for missing or wrong type (not 404)
                     final int status = response.getStatusCode().value();
                     if (status == HttpStatus.NOT_FOUND.value()) {
                         return null;
@@ -44,6 +43,13 @@ public class FabasoftWebdavSchriftstueckService {
                         throw new DmsException("WebDAV download failed with status %s".formatted(status));
                     }
                     final MediaType contentType = response.getHeaders().getContentType();
+                    // FIXME workaround HTML WebDAV Collection page is returned for non existing id or wrong resource type
+                    if (contentType != null
+                            && (MediaType.TEXT_HTML.isCompatibleWith(contentType)
+                                    || MediaType.APPLICATION_XHTML_XML.isCompatibleWith(contentType))) {
+                        // TODO also check content?
+                        return null;
+                    }
                     final ResponseEntity.BodyBuilder builder = ResponseEntity.ok();
                     if (contentType != null) {
                         builder.contentType(contentType);
@@ -53,7 +59,7 @@ public class FabasoftWebdavSchriftstueckService {
                 });
         return Optional.ofNullable(content).map(response -> SchriftstueckContent.builder()
                 .content(response.getBody())
-                .contentType(response.getHeaders().getContentType() != null ? response.getHeaders().getContentType().toString() : null)
+                .contentType(response.getHeaders().getContentType())
                 .build());
     }
 
