@@ -109,7 +109,7 @@ class FabasoftWebdavSchriftstueckServiceTest {
     @Test
     void givenWebdavCollectionPage_thenReturnEmptyAndCloseResponse() {
         final TrackingInputStream body = new TrackingInputStream(
-                "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>WebDAV Collection</html>");
+                "\uFEFF<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>WebDAV Collection</html>");
         server.expect(requestTo(OBJECT_URL))
                 .andRespond(request -> {
                     final MockClientHttpResponse response = new MockClientHttpResponse(body, HttpStatus.OK);
@@ -118,6 +118,27 @@ class FabasoftWebdavSchriftstueckServiceTest {
                 });
 
         assertTrue(webdavService.getContent(CONTEXT, ID).isEmpty());
+        assertTrue(body.closed);
+        server.verify();
+    }
+
+    @Test
+    void givenDifferentHtmlPage_thenReturnContentAndCloseResponse() throws IOException {
+        final String htmlContent = "<html>%s</html>".formatted("other response ".repeat(20));
+        final TrackingInputStream body = new TrackingInputStream(htmlContent);
+        server.expect(requestTo(OBJECT_URL))
+                .andRespond(request -> {
+                    final MockClientHttpResponse response = new MockClientHttpResponse(body, HttpStatus.OK);
+                    response.getHeaders().setContentType(MediaType.TEXT_HTML);
+                    return response;
+                });
+
+        final SchriftstueckContent result = webdavService.getContent(CONTEXT, ID).orElseThrow();
+
+        assertEquals(MediaType.TEXT_HTML, result.contentType());
+        try (InputStream content = result.content().getInputStream()) {
+            assertEquals(htmlContent, new String(content.readAllBytes(), StandardCharsets.UTF_8));
+        }
         assertTrue(body.closed);
         server.verify();
     }

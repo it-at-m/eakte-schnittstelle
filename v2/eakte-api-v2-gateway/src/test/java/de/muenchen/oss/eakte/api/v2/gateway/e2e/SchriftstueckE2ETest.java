@@ -173,7 +173,7 @@ class SchriftstueckE2ETest extends SchriftstueckE2eSupport {
                     .willReturn(aResponse()
                             .withStatus(200)
                             .withHeader("Content-Type", MediaType.TEXT_HTML_VALUE)
-                            .withBody("<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>WebDAV Collection</html>")));
+                            .withBody("\uFEFF<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>WebDAV Collection</html>")));
 
             mockMvc.perform(get("/api/v2/schriftstuecke/%s/dateiinhalt".formatted(SCHRIFTSTUECK_ID))
                     .header("Authorization", "Bearer %s".formatted(USER)))
