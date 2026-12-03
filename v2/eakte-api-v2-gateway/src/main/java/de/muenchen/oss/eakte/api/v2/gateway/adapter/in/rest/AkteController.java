@@ -56,6 +56,33 @@ public class AkteController implements AkteApi {
     }
 
     @Override
+    public ResponseEntity<AkteListeResponse> searchAkten(
+            @Nullable final String eakteLoginName,
+            @Nullable final Stelle eakteStelle,
+            @Nullable final String eakteOrganisationseinheit,
+            final Integer limit,
+            @Nullable final String bedingungen,
+            final List<String> eigenschaften,
+            final HttpServletRequest servletRequest) {
+        // call
+        final RequestContext requestContext = requestContextFactory.create(
+                eakteLoginName,
+                eakteOrganisationseinheit,
+                commonMapper.toDomain(eakteStelle));
+        final SearchRequest request = SearchRequest.builder()
+                .limit(limit)
+                .query(bedingungen)
+                .attributes(eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of()).build();
+        final List<AkteResponse> result = akteInPort.search(requestContext, request);
+        // respond
+        final AkteListeResponse response = AkteListeResponse.builder()
+                .anzahl(result.size())
+                .elemente(akteMapper.fromDomain(result))
+                .build();
+        return ResponseEntity.of(Optional.of(response));
+    }
+
+    @Override
     public ResponseEntity<Akte> getAkte(
             final String akteId,
             @Nullable final String eakteLoginName,

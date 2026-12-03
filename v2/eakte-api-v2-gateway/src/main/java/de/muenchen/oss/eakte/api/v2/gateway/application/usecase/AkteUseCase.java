@@ -28,6 +28,12 @@ public class AkteUseCase implements AkteInPort {
     }
 
     @Override
+    public List<AkteResponse> search(final RequestContext context, final SearchRequest request) {
+        final SearchRequest enrichedRequest = dfvHelper.enrichWithDfv(context, ObjectType.AKTE, request);
+        return akteOutPort.search(context, enrichedRequest);
+    }
+
+    @Override
     public Optional<AkteResponse> get(final RequestContext context, final String akteId, final Set<String> attributes) {
         final Set<String> updatedAttrs = attributes.isEmpty() ? dfvOutPort.loadDfVAttributes(context, ObjectType.AKTE) : attributes;
         return akteOutPort.get(context, akteId, updatedAttrs);
