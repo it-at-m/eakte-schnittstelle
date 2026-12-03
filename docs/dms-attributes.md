@@ -67,22 +67,21 @@ and the property name in the V2 API is given.
 
 ## Dokument (Incoming / Outgoing / Internal)
 
-| Reference                                          | Label                                | V1  | V1 (Operations restrictions in parentheses)                                            | V2                   |
-| -------------------------------------------------- | ------------------------------------ | --- | -------------------------------------------------------------------------------------- | -------------------- |
-| COOSYSTEM@1.1:objclass.COOSYSTEM@1.1:fullreference | Objektklasse                         | -   | -                                                                                      | klasse               |
-| COOELAK@1.1001:referrednumber                      | Vorgang                              | CR  | referrednumber (R: Incoming/Outgoing)                                                  | vorgangId            |
-| COOELAK@1.1001:objmlname.langstring                | Titel                                | CRU | shortname (RU: Incoming/Outgoing)                                                      | titel                |
-| COOSYSTEM@1.1:objname                              | Name (Übersicht)                     | R   | objname (R: Incoming/Outgoing)                                                         | name                 |
-| COOELAK@1.1001:filesubj                            | Betreff                              | CRU | filesubj (RU: Incoming/Outgoing)                                                       | betreff              |
-| DEPRECONFIG@15.1001:fileaddsubj                    | Hinweis                              | CRU | documentremarks (CRU: Incoming)                                                        | hinweis              |
-| COOELAK@1.1001:subfiletype.name                    | Dokumententyp                        | CR  | subfiletype (C: Outgoing/Internal, R: Outgoing)                                        | dokumententyp        |
-| FSCTERM@1.1001:objterms.name                       | Schlagworte                          | CRU | objterms (RU: Incoming/Outgoing)                                                       | -                    |
-| COOELAK@1.1001:delivery                            | Datum                                | CRU | delivery (CRU: Incoming), deliverydate (C: Internal), outgoingdate (CRU: Outgoing)     | datum                |
-| FSCFOLIO@1.1001:objaccdef.name                     | Zugriffsdefinition                   | CR  | accdef (R: Incoming/Outgoing)                                                          | zugriffsdefinition   |
-| COOEALK@1.1001:attachments                         | (untergeordnete Schriftstücke)       | CRU | giattachmenttype (C: all; U: Incoming/Outgoing), gimetadatatype (R: Incoming/Outgoing) | -                    |
-| COOELAK@1.1001:incattachments                      | Alternative Beschreibung der Anlagen | CRU | incattachments (RU: Incoming/Outgoing)                                                 | anlagenBeschreibung  |
-| EGOVTEMPLATE@15.1001:createdfromdefinition         | Definition für Verfahren             | C   | definition                                                                             | dfvId                |
-|                                                    | (DfV Daten)                          | C   | userformsdata                                                                          | weitereEigenschaften |
+| Reference                                          | Label                          | V1  | V1 (Operations restrictions in parentheses)                                            | V2                   |
+| -------------------------------------------------- | ------------------------------ | --- | -------------------------------------------------------------------------------------- | -------------------- |
+| COOSYSTEM@1.1:objclass.COOSYSTEM@1.1:fullreference | Objektklasse                   | -   | -                                                                                      | klasse               |
+| COOELAK@1.1001:referrednumber                      | Vorgang                        | CR  | referrednumber (R: Incoming/Outgoing)                                                  | vorgangId            |
+| COOELAK@1.1001:objmlname.langstring                | Titel                          | CRU | shortname (RU: Incoming/Outgoing)                                                      | titel                |
+| COOSYSTEM@1.1:objname                              | Name (Übersicht)               | R   | objname (R: Incoming/Outgoing)                                                         | name                 |
+| COOELAK@1.1001:filesubj                            | Betreff                        | CRU | filesubj (RU: Incoming/Outgoing)                                                       | betreff              |
+| DEPRECONFIG@15.1001:fileaddsubj                    | Hinweis                        | CRU | documentremarks (CRU: Incoming)                                                        | hinweis              |
+| COOELAK@1.1001:subfiletype.name                    | Dokumententyp                  | CR  | subfiletype (C: Outgoing/Internal, R: Outgoing)                                        | dokumententyp        |
+| FSCTERM@1.1001:objterms.name                       | Schlagworte                    | CRU | objterms (RU: Incoming/Outgoing)                                                       | -                    |
+| COOELAK@1.1001:delivery                            | Datum                          | CRU | delivery (CRU: Incoming), deliverydate (C: Internal), outgoingdate (CRU: Outgoing)     | datum                |
+| FSCFOLIO@1.1001:objaccdef.name                     | Zugriffsdefinition             | CR  | accdef (R: Incoming/Outgoing)                                                          | zugriffsdefinition   |
+| COOEALK@1.1001:attachments                         | (untergeordnete Schriftstücke) | CRU | giattachmenttype (C: all; U: Incoming/Outgoing), gimetadatatype (R: Incoming/Outgoing) | -                    |
+| EGOVTEMPLATE@15.1001:createdfromdefinition         | Definition für Verfahren       | C   | definition                                                                             | dfvId                |
+|                                                    | (DfV Daten)                    | C   | userformsdata                                                                          | weitereEigenschaften |
 
 ### Eingangsdokument (Incoming)
 
@@ -91,21 +90,24 @@ and the property name in the V2 API is given.
 | COOELAK@1.1001:foreignnr                  | Fremdes Geschäftszeichen             | CRU | foreignnr        | fremdesGeschaeftszeichen |
 | COOELAK@1.1001:incharge.COOWF@1.1:wfpuser |                                      | C   | useou            |                          |
 |                                           | Betreffs der mitgesendeten Dokumente | C   | documentFilesubj | -                        |
+| COOELAK@1.1001:incattachments             | Alternative Beschreibung der Anlagen | CRU | incattachments   | -                        |
 
 ### Erledigung / Ausgang (Outgoing)
 
-| Reference                          | Label                     | V1  | V1               | V2           |
-| ---------------------------------- | ------------------------- | --- | ---------------- | ------------ |
-| CFGBAYERN@15.1400:referredincoming | Bezug zu Eingangsdokument | CRU | referredincoming | bezugEingang |
-| COOELAK@1.1001:doctemplate         | Vorlage                   | C   | doctemplate      | -            |
-|                                    |                           | R   | searchalso       | -            |
-|                                    |                           | R   | businessapp      | -            |
+| Reference                          | Label                                | V1  | V1               | V2                    |
+| ---------------------------------- | ------------------------------------ | --- | ---------------- | --------------------- |
+| CFGBAYERN@15.1400:referredincoming | Bezug zu Eingangsdokument            | CRU | referredincoming | bezugEingangsdokument |
+| COOELAK@1.1001:doctemplate         | Vorlage                              | C   | doctemplate      | -                     |
+| COOELAK@1.1001:incattachments      | Alternative Beschreibung der Anlagen | CRU | incattachments   | anlagenBeschreibung   |
+|                                    |                                      | R   | searchalso       | -                     |
+|                                    |                                      | R   | businessapp      | -                     |
 
 ### Internes Dokument (Internal)
 
-| Reference                  | Label   | V1  | V1          | V2  |
-| -------------------------- | ------- | --- | ----------- | --- |
-| COOELAK@1.1001:doctemplate | Vorlage | C   | doctemplate | -   |
+| Reference                     | Label                                | V1  | V1             | V2                  |
+| ----------------------------- | ------------------------------------ | --- | -------------- | ------------------- |
+| COOELAK@1.1001:doctemplate    | Vorlage                              | C   | doctemplate    | -                   |
+| COOELAK@1.1001:incattachments | Alternative Beschreibung der Anlagen | C   | incattachments | anlagenBeschreibung |
 
 ## Schriftstück (ContentObject)
 
