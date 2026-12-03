@@ -6,6 +6,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.akte.AkteResponse;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.controllers.AkteApi;
+import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.Akte;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.AkteListeResponse;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.Stelle;
 import jakarta.servlet.http.HttpServletRequest;
@@ -52,5 +53,23 @@ public class AkteController implements AkteApi {
                 .elemente(akteMapper.fromDomain(result))
                 .build();
         return ResponseEntity.of(Optional.of(response));
+    }
+
+    @Override
+    public ResponseEntity<Akte> getAkte(
+            final String akteId,
+            @Nullable final String eakteLoginName,
+            @Nullable final Stelle eakteStelle,
+            @Nullable final String eakteOrganisationseinheit,
+            final List<String> eigenschaften,
+            final HttpServletRequest servletRequest) {
+        final RequestContext requestContext = requestContextFactory.create(
+                eakteLoginName,
+                eakteOrganisationseinheit,
+                commonMapper.toDomain(eakteStelle));
+        return ResponseEntity.of(akteInPort.get(requestContext,
+                akteId,
+                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
+                .map(akteMapper::fromDomain));
     }
 }
