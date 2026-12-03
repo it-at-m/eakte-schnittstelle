@@ -8,104 +8,112 @@ and the property name in the V2 API is given.
 
 | Reference                                 | Label                             | V1  | V1                    | V2  |
 | ----------------------------------------- | --------------------------------- | --- | --------------------- | --- |
-| ELAKGGOV@1.1001:apentry                   | (übergeordneter Aktenplaneintrag) | W   | objaddress            |     |
-| COOELAK@1.1001:basenr                     | Aktenplankennzeichen              | W   | basenr                |     |
-| DEPRECONFIG@15.1001:subjareaspecreference | Ableitung                         | W   | subjareaspecreference |     |
-| COOELAK@1.1001:shortterm                  | Kurzbezeichnung                   | W   | shortterm             |     |
-| ELAKGOV@1.1001:subjarchiveschedule        | Transferfrist                     | W   | subjarchiveschedule   |     |
-| ELAKGOV@1.1001:subjschedule               | Aufbewahrungsfrist                | W   | subjschedule          |     |
-| ELAKGOV@1.1001:subjdispstate              | Aussonderungsart                  | W   | subjdispstate         |     |
-| COOELAK@1.1001:fileaccessdefinition       | Zugriffsdefinition für Akten      | W   | fileaccessdefinition  |     |
+| ELAKGGOV@1.1001:apentry                   | (übergeordneter Aktenplaneintrag) | C   | objaddress            |     |
+| COOELAK@1.1001:basenr                     | Aktenplankennzeichen              | C   | basenr                |     |
+| DEPRECONFIG@15.1001:subjareaspecreference | Ableitung                         | C   | subjareaspecreference |     |
+| COOELAK@1.1001:shortterm                  | Kurzbezeichnung                   | C   | shortterm             |     |
+| ELAKGOV@1.1001:subjarchiveschedule        | Transferfrist                     | C   | subjarchiveschedule   |     |
+| ELAKGOV@1.1001:subjschedule               | Aufbewahrungsfrist                | C   | subjschedule          |     |
+| ELAKGOV@1.1001:subjdispstate              | Aussonderungsart                  | C   | subjdispstate         |     |
+| COOELAK@1.1001:fileaccessdefinition       | Zugriffsdefinition für Akten      | C   | fileaccessdefinition  |     |
+|                                           | (untergeordnete Einträge/Akten)   | R   | giobjecttype          |     |
+|                                           | Aktenplaneintragstyp              | U   | subjareascope         |     |
 
 ## Akte (File)
 
-| Reference                                   | Label                           | V1  | V1              | V2                        |
-| ------------------------------------------- | ------------------------------- | --- | --------------- | ------------------------- |
-| ELAKGGOV@1.1001:apentry                     | Aktenplaneintrag                | RW  | apentry         | aktenplaneintragId        |
-| COOELAK@1.1001:objmlname.langstring         | Titel                           | RW  | shortname       | titel                     |
-| COOSYSTEM@1.1:objname                       | Name (Übersicht)                | R   | objname         | name                      |
-| COOELAK@1.1001:filesubj                     | Betreff                         | RW  | filesubj        | betreff                   |
-| FSCTERM@1.1001:objterms.name                | Schlagworte                     | RW  | objterms        | -                         |
-| FSCFOLIO@1.1001:objaccdef.name              | Zugriffsdefinition              | RW  | accdef          | zugriffsdefinition        |
-| DEPRECONFIG@15.1001:fileruntimefrom         |                                 | RW  | fileruntimefrom | -                         |
-| DEPRECONFIG@15.1001:fileruntimetill         |                                 | RW  | fileruntimetill | -                         |
-| COOELAK@1.1001:fileouobj                    |                                 | RW  | fileouobj       |                           |
-| CFGBAYERN@15.1400:procedureaccessdefinition | Zugriffsdefinition für Vorgänge | RW  | procedureaccdef | zugriffsdefinitionVorgang |
-| COOEALK@1.1001:attachments                  | (untergeordnete Vorgänge)       | R   | giobjecttype    | -                         |
-| EGOVTEMPLATE@15.1001:createdfromdefinition  | Definition für Verfahren        | W   | definition      | dfvId                     |
-|                                             | (DfV Daten)                     | W   | userformsdata   | weitereEigenschaften      |
+| Reference                                   | Label                           | V1  | V1                           | V2                        |
+| ------------------------------------------- | ------------------------------- | --- | ---------------------------- | ------------------------- |
+| ELAKGGOV@1.1001:apentry                     | Aktenplaneintrag                | CR  | apentry                      | aktenplaneintragId        |
+| COOELAK@1.1001:objmlname.langstring         | Titel                           | CRU | shortname                    | titel                     |
+| COOSYSTEM@1.1:objname                       | Name (Übersicht)                | R   | objname                      | name                      |
+| COOELAK@1.1001:filesubj                     | Betreff                         | CRU | filesubj                     | betreff                   |
+| FSCTERM@1.1001:objterms.name                | Schlagworte                     | CRU | objterms                     | -                         |
+| FSCFOLIO@1.1001:objaccdef.name              | Zugriffsdefinition              | CR  | accdef                       | zugriffsdefinition        |
+| DEPRECONFIG@15.1001:fileruntimefrom         |                                 | CRU | fileruntimefrom              | -                         |
+| DEPRECONFIG@15.1001:fileruntimetill         |                                 | CRU | fileruntimetill              | -                         |
+| COOELAK@1.1001:fileouobj                    |                                 | CR  | fileouobj                    |                           |
+| CFGBAYERN@15.1400:procedureaccessdefinition | Zugriffsdefinition für Vorgänge | CRU | procedureaccdef              | zugriffsdefinitionVorgang |
+|                                             | Transferfrist                   | U   | filearchivetimeOffltdeadline | -                         |
+|                                             | Aufbewahrungsfrist              | U   | filelifetimeOffltdeadline    | -                         |
+|                                             | Aussonderungsart                | U   | offltdispstate               | -                         |
+| COOEALK@1.1001:attachments                  | (untergeordnete Vorgänge)       | R   | giobjecttype                 | -                         |
+| EGOVTEMPLATE@15.1001:createdfromdefinition  | Definition für Verfahren        | C   | definition                   | dfvId                     |
+|                                             | (DfV Daten)                     | C   | userformsdata                | weitereEigenschaften      |
 
 ## Vorgang (Procedure)
 
-| Reference                                  | Label                                            | V1   | V1              | V2                   |
-| ------------------------------------------ | ------------------------------------------------ | ---- | --------------- | -------------------- |
-| COOELAK@1.1001:referrednumber              | Akte                                             | RW   | referrednumber  | akteId               |
-| COOELAK@1.1001:objmlname.langstring        | Titel                                            | RW   | shortname       | titel                |
-| COOSYSTEM@1.1:objname                      | Name (Übersicht)                                 | R    | objname         | name                 |
-| COOELAK@1.1001:filesubj                    | Betreff                                          | RW   | filesubj        | betreff              |
-| DEPRECONFIG@15.1001:procsubject            | Hinweis                                          | RW   | -               | hinweis              |
-| FSCTERM@1.1001:objterms.name               | Schlagworte                                      | RW   | objterms        | -                    |
-| DEPRECONFIG@15.1001:fileruntimefrom        |                                                  | RW   | fileruntimefrom | -                    |
-| DEPRECONFIG@15.1001:fileruntimetill        |                                                  | RW   | fileruntimetill | -                    |
-| COOELAK@1.1001:inchargeremark              | Geschäftsgangvermerk für Prozessverantwortlichen | RW   | procremark      | -                    |
-| COOELAK@1.1001:filetype                    | Original                                         | RW   | filetype        | originalMedium       |
-| FSCFOLIO@1.1001:objdocstate                | Status                                           | R    | objdocstate     | status               |
-| FSCFOLIO@1.1001:bostate.name               | Bearbeitungsstatus                               | R    | bostate         | bearbeitungsstatus   |
-| FSCFOLIO@1.1001:objaccdef.name             | Zugriffsdefinition                               | RW   | accdef          | zugriffsdefinition   |
-| COOSYSTEM@1.1:objowngroup.name             | Organisationseinheit                             | R    | objowngroup     | organisationseinheit |
-| COOEALK@1.1001:attachments                 | (untergeordnete Dokumente)                       | R(W) | giobjecttype    | -                    |
-| EGOVTEMPLATE@15.1001:createdfromdefinition | Definition für Verfahren                         | W    | definition      | dfvId                |
-|                                            | (DfV Daten)                                      | W    | userformsdata   | weitereEigenschaften |
+| Reference                                  | Label                                            | V1  | V1                           | V2                   |
+| ------------------------------------------ | ------------------------------------------------ | --- | ---------------------------- | -------------------- |
+| COOELAK@1.1001:referrednumber              | Akte                                             | CR  | referrednumber               | akteId               |
+| COOELAK@1.1001:objmlname.langstring        | Titel                                            | CRU | shortname                    | titel                |
+| COOSYSTEM@1.1:objname                      | Name (Übersicht)                                 | R   | objname                      | name                 |
+| COOELAK@1.1001:filesubj                    | Betreff                                          | CRU | filesubj                     | betreff              |
+| DEPRECONFIG@15.1001:procsubject            | Hinweis                                          | -   | -                            | hinweis              |
+| FSCTERM@1.1001:objterms.name               | Schlagworte                                      | CRU | objterms                     | -                    |
+| DEPRECONFIG@15.1001:fileruntimefrom        |                                                  | CRU | fileruntimefrom              | -                    |
+| DEPRECONFIG@15.1001:fileruntimetill        |                                                  | CRU | fileruntimetill              | -                    |
+| COOELAK@1.1001:inchargeremark              | Geschäftsgangvermerk für Prozessverantwortlichen | CRU | procremark                   | -                    |
+| COOELAK@1.1001:filetype                    | Original                                         | CRU | filetype                     | originalMedium       |
+| FSCFOLIO@1.1001:objdocstate                | Status                                           | R   | objdocstate                  | status               |
+| FSCFOLIO@1.1001:bostate.name               | Bearbeitungsstatus                               | R   | bostate                      | bearbeitungsstatus   |
+| FSCFOLIO@1.1001:objaccdef.name             | Zugriffsdefinition                               | CRU | accdef                       | zugriffsdefinition   |
+| COOSYSTEM@1.1:objowngroup.name             | Organisationseinheit                             | R   | objowngroup                  | organisationseinheit |
+|                                            | Transferfrist                                    | U   | filearchivetimeOffltdeadline | -                    |
+|                                            | Aufbewahrungsfrist                               | U   | filelifetimeOffltdeadline    | -                    |
+|                                            | Aussonderungsart                                 | U   | offltdispstate               | -                    |
+| COOEALK@1.1001:attachments                 | (untergeordnete Dokumente)                       | R   | giobjecttype                 | -                    |
+| EGOVTEMPLATE@15.1001:createdfromdefinition | Definition für Verfahren                         | C   | definition                   | dfvId                |
+|                                            | (DfV Daten)                                      | C   | userformsdata                | weitereEigenschaften |
 
 ## Dokument (Incoming / Outgoing / Internal)
 
-| Reference                                          | Label                          | V1   | V1                                            | V2                   |
-| -------------------------------------------------- | ------------------------------ | ---- | --------------------------------------------- | -------------------- |
-| COOSYSTEM@1.1:objclass.COOSYSTEM@1.1:fullreference | Objektklasse                   | R    |                                               | klasse               |
-| COOELAK@1.1001:referrednumber                      | Vorgang                        | RW   | referrednumber                                | vorgangId            |
-| COOELAK@1.1001:objmlname.langstring                | Titel                          | RW   | shortname                                     | titel                |
-| COOSYSTEM@1.1:objname                              | Name (Übersicht)               | R    | objname                                       | name                 |
-| COOELAK@1.1001:filesubj                            | Betreff                        | RW   | filesubj                                      | betreff              |
-| DEPRECONFIG@15.1001:fileaddsubj                    | Hinweis                        | RW   | documentremarks (only Incoming)               | hinweis              |
-| COOELAK@1.1001:subfiletype.name                    | Dokumententyp                  | RW   | subfiletype (only Outoging & Internal)        | dokumententyp        |
-| FSCTERM@1.1001:objterms.name                       | Schlagworte                    | RW   | objterms                                      | -                    |
-| COOELAK@1.1001:delivery                            | Datum                          | RW   | delivery (Incoming) & deliverydate (Internal) | datum                |
-| FSCFOLIO@1.1001:objaccdef.name                     | Zugriffsdefinition             | RW   | accdef                                        | zugriffsdefinition   |
-| COOEALK@1.1001:attachments                         | (untergeordnete Schriftstücke) | R(W) | gimetadatatype                                | -                    |
-| EGOVTEMPLATE@15.1001:createdfromdefinition         | Definition für Verfahren       | W    | definition                                    | dfvId                |
-|                                                    | (DfV Daten)                    | W    | userformsdata                                 | weitereEigenschaften |
+| Reference                                          | Label                                | V1  | V1 (Operations restrictions in parentheses)                                            | V2                   |
+| -------------------------------------------------- | ------------------------------------ | --- | -------------------------------------------------------------------------------------- | -------------------- |
+| COOSYSTEM@1.1:objclass.COOSYSTEM@1.1:fullreference | Objektklasse                         | -   | -                                                                                      | klasse               |
+| COOELAK@1.1001:referrednumber                      | Vorgang                              | CR  | referrednumber (R: Incoming/Outgoing)                                                  | vorgangId            |
+| COOELAK@1.1001:objmlname.langstring                | Titel                                | CRU | shortname (RU: Incoming/Outgoing)                                                      | titel                |
+| COOSYSTEM@1.1:objname                              | Name (Übersicht)                     | R   | objname (R: Incoming/Outgoing)                                                         | name                 |
+| COOELAK@1.1001:filesubj                            | Betreff                              | CRU | filesubj (RU: Incoming/Outgoing)                                                       | betreff              |
+| DEPRECONFIG@15.1001:fileaddsubj                    | Hinweis                              | CRU | documentremarks (CRU: Incoming)                                                        | hinweis              |
+| COOELAK@1.1001:subfiletype.name                    | Dokumententyp                        | CR  | subfiletype (C: Outgoing/Internal, R: Outgoing)                                        | dokumententyp        |
+| FSCTERM@1.1001:objterms.name                       | Schlagworte                          | CRU | objterms (RU: Incoming/Outgoing)                                                       | -                    |
+| COOELAK@1.1001:delivery                            | Datum                                | CRU | delivery (CRU: Incoming), deliverydate (C: Internal), outgoingdate (CRU: Outgoing)     | datum                |
+| FSCFOLIO@1.1001:objaccdef.name                     | Zugriffsdefinition                   | CR  | accdef (R: Incoming/Outgoing)                                                          | zugriffsdefinition   |
+| COOEALK@1.1001:attachments                         | (untergeordnete Schriftstücke)       | CRU | giattachmenttype (C: all; U: Incoming/Outgoing), gimetadatatype (R: Incoming/Outgoing) | -                    |
+| COOELAK@1.1001:incattachments                      | Alternative Beschreibung der Anlagen | CRU | incattachments (RU: Incoming/Outgoing)                                                 | anlagenBeschreibung  |
+| EGOVTEMPLATE@15.1001:createdfromdefinition         | Definition für Verfahren             | C   | definition                                                                             | dfvId                |
+|                                                    | (DfV Daten)                          | C   | userformsdata                                                                          | weitereEigenschaften |
 
 ### Eingangsdokument (Incoming)
 
-| Reference                                 | Label                    | V1  | V1        | V2                       |
-| ----------------------------------------- | ------------------------ | --- | --------- | ------------------------ |
-| COOELAK@1.1001:foreignnr                  | Fremdes Geschäftszeichen | RW  | foreignnr | fremdesGeschaeftszeichen |
-| COOELAK@1.1001:incharge.COOWF@1.1:wfpuser |                          | W   | useou     |                          |
+| Reference                                 | Label                                | V1  | V1               | V2                       |
+| ----------------------------------------- | ------------------------------------ | --- | ---------------- | ------------------------ |
+| COOELAK@1.1001:foreignnr                  | Fremdes Geschäftszeichen             | CRU | foreignnr        | fremdesGeschaeftszeichen |
+| COOELAK@1.1001:incharge.COOWF@1.1:wfpuser |                                      | C   | useou            |                          |
+|                                           | Betreffs der mitgesendeten Dokumente | C   | documentFilesubj | -                        |
 
 ### Erledigung / Ausgang (Outgoing)
 
-| Reference                          | Label                                | V1  | V1               | V2                  |
-| ---------------------------------- | ------------------------------------ | --- | ---------------- | ------------------- |
-| CFGBAYERN@15.1400:referredincoming | Bezug zu Eingangsdokument            | RW  | referredincoming | bezugEingang        |
-| COOELAK@1.1001:doctemplate         | Vorlage                              | W   | doctemplate      | vorlage             |
-| COOELAK@1.1001:incattachments      | Alternative Beschreibung der Anlagen | RW  | incattachments   | anlagenBeschreibung |
-|                                    |                                      | -   | searchalso       | -                   |
-|                                    |                                      | -   | businessapp      | -                   |
+| Reference                          | Label                     | V1  | V1               | V2           |
+| ---------------------------------- | ------------------------- | --- | ---------------- | ------------ |
+| CFGBAYERN@15.1400:referredincoming | Bezug zu Eingangsdokument | CRU | referredincoming | bezugEingang |
+| COOELAK@1.1001:doctemplate         | Vorlage                   | C   | doctemplate      | -            |
+|                                    |                           | R   | searchalso       | -            |
+|                                    |                           | R   | businessapp      | -            |
 
 ### Internes Dokument (Internal)
 
-| Reference                     | Label                                | V1  | V1             | V2                  |
-| ----------------------------- | ------------------------------------ | --- | -------------- | ------------------- |
-| COOELAK@1.1001:doctemplate    | Vorlage                              | W   | doctemplate    | vorlage             |
-| COOELAK@1.1001:incattachments | Alternative Beschreibung der Anlagen | RW  | incattachments | anlagenBeschreibung |
+| Reference                  | Label   | V1  | V1          | V2  |
+| -------------------------- | ------- | --- | ----------- | --- |
+| COOELAK@1.1001:doctemplate | Vorlage | C   | doctemplate | -   |
 
 ## Schriftstück (ContentObject)
 
-| Reference                           |     | Label                | V1             | V2                  |
-| ----------------------------------- | --- | -------------------- | -------------- | ------------------- |
-| COOELAK@1.1001:referrednumber       | RW  | Dokument             | referrednumber | dokumentId          |
-| COOSYSTEM@1.1:objname               | RW  | Name                 | fileName       | name                |
-| COOSYSTEM@1.1:content.contextension | R   | Datei -> Dateiendung | fileExtention  | dateiEndung         |
-| COOSYSTEM@1.1:content.contcontent   | RW  | Datei -> Inhalt      | fileContent    | (separate Endpoint) |
-| COOSYSTEM@1.1:content.contsize      | R   | Datei -> Größe       | fileContsize   | dateiGroesse        |
-| COOELAK@1.1001:filesubj             | RW  | Betreff              | filesubj       | betreff             |
+| Reference                           | Label                | V1  | V1             | V2                  |
+| ----------------------------------- | -------------------- | --- | -------------- | ------------------- |
+| COOELAK@1.1001:referrednumber       | Dokument             | CR  | referrednumber | dokumentId          |
+| COOSYSTEM@1.1:objname               | Name                 | CRU | fileName       | name                |
+| COOSYSTEM@1.1:content.contextension | Datei -> Dateiendung | CRU | fileExtention  | dateiEndung         |
+| COOSYSTEM@1.1:content.contcontent   | Datei -> Inhalt      | CRU | fileContent    | (separate Endpoint) |
+| COOSYSTEM@1.1:content.contsize      | Datei -> Größe       | R   | fileContsize   | dateiGroesse        |
+| COOELAK@1.1001:filesubj             | Betreff              | CRU | filesubj       | betreff             |
