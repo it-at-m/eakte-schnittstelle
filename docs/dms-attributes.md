@@ -115,7 +115,7 @@ and the property name in the V2 API is given.
 | ----------------------------------- | -------------------- | --- | -------------- | ------------------- |
 | COOELAK@1.1001:referrednumber       | Dokument             | CR  | referrednumber | dokumentId          |
 | COOSYSTEM@1.1:objname               | Name                 | CRU | fileName       | name                |
-| COOSYSTEM@1.1:content.contextension | Datei -> Dateiendung | CRU | fileExtention  | dateiEndung         |
+| COOSYSTEM@1.1:content.contextension | Datei -> Dateiendung | CRU | fileExtention  | dateiendung         |
 | COOSYSTEM@1.1:content.contcontent   | Datei -> Inhalt      | CRU | fileContent    | (separate Endpoint) |
-| COOSYSTEM@1.1:content.contsize      | Datei -> Größe       | R   | fileContsize   | dateiGroesse        |
+| COOSYSTEM@1.1:content.contsize      | Datei -> Größe       | R   | fileContsize   | dateigroesse        |
 | COOELAK@1.1001:filesubj             | Betreff              | CRU | filesubj       | betreff             |

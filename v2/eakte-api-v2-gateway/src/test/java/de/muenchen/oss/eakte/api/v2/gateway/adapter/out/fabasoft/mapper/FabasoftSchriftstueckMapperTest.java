@@ -27,8 +27,8 @@ class FabasoftSchriftstueckMapperTest {
         assertEquals("dokument", mapped.dokumentId());
         assertEquals("name", mapped.name());
         assertEquals("subject", mapped.betreff());
-        assertEquals("pdf", mapped.dateiEndung());
-        assertEquals(BigInteger.valueOf(1234), mapped.dateiGroesse());
+        assertEquals("pdf", mapped.dateiendung());
+        assertEquals(BigInteger.valueOf(1234), mapped.dateigroesse());
     }
 
     @Test

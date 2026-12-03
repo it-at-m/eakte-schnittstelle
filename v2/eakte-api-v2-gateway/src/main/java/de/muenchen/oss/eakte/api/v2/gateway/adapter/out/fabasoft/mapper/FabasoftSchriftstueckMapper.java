@@ -26,8 +26,8 @@ public class FabasoftSchriftstueckMapper {
                 .dokumentId(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DOKUMENT_ID.getReference(), String.class).orElse(null))
                 .name(result.name())
                 .betreff(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.BETREFF.getReference(), String.class).orElse(null))
-                .dateiEndung(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_ENDUNG.getReference(), String.class).orElse(null))
-                .dateiGroesse(
+                .dateiendung(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_ENDUNG.getReference(), String.class).orElse(null))
+                .dateigroesse(
                         attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_GROESSE.getReference(), BigInteger.class).orElse(null))
                 .build();
     }
