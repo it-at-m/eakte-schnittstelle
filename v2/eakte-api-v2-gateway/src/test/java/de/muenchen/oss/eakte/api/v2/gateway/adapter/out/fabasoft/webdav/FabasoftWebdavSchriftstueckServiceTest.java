@@ -12,7 +12,7 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftStelle;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftCommonMapperImpl;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftRequestContextMapper;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Stelle;
@@ -149,7 +149,7 @@ class FabasoftWebdavSchriftstueckServiceTest {
         server.expect(requestTo(OBJECT_URL))
                 .andRespond(request -> new MockClientHttpResponse(body, HttpStatus.INTERNAL_SERVER_ERROR));
 
-        assertThrows(DmsException.class, () -> webdavService.getContent(CONTEXT, ID));
+        assertThrows(EAkteException.class, () -> webdavService.getContent(CONTEXT, ID));
         assertTrue(body.closed);
         server.verify();
     }
