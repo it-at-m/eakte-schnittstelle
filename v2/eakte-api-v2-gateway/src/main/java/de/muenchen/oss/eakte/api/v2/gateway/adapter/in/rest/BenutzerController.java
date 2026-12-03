@@ -6,6 +6,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Benutzer;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.controllers.BenutzerApi;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +28,7 @@ public class BenutzerController implements BenutzerApi {
                 eakteLoginName,
                 null,
                 null);
-        final Benutzer response = userInPort.get(requestContext.impersonationUser());
-        return ResponseEntity.ofNullable(benutzerMapper.fromDomain(response));
+        final Optional<Benutzer> response = userInPort.get(requestContext, requestContext.impersonationUser());
+        return ResponseEntity.of(response.map(benutzerMapper::fromDomain));
     }
 }

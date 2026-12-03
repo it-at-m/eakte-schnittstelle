@@ -18,7 +18,7 @@ components:
           type: string
         detail:
           type: string
-        dmsErrorReference:
+        eAkteErrorReference:
           type: string
 
     Stelle:

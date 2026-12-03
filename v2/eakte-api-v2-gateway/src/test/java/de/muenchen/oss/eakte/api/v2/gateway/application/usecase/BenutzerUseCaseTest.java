@@ -8,6 +8,9 @@ import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.out.BenutzerOutPort;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Benutzer;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Stelle;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -15,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 class BenutzerUseCaseTest {
+    private static final RequestContext CONTEXT = new RequestContext("user", "ou", Stelle.SACHBEARBEITUNG);
     private static final Benutzer USER = Benutzer.builder().id(BENUTZER_ID).username(BENUTZER_USERNAME).build();
 
     @Mock
@@ -22,11 +26,11 @@ class BenutzerUseCaseTest {
 
     @Test
     void givenUsername_thenReturnUserFromOutPort() {
-        when(benutzerOutPort.get(BENUTZER_USERNAME)).thenReturn(USER);
+        when(benutzerOutPort.get(CONTEXT, BENUTZER_USERNAME)).thenReturn(Optional.of(USER));
 
-        final Benutzer result = new BenutzerUseCase(benutzerOutPort).get(BENUTZER_USERNAME);
+        final Optional<Benutzer> result = new BenutzerUseCase(benutzerOutPort).get(CONTEXT, BENUTZER_USERNAME);
 
-        assertEquals(USER, result);
-        verify(benutzerOutPort).get(BENUTZER_USERNAME);
+        assertEquals(Optional.of(USER), result);
+        verify(benutzerOutPort).get(CONTEXT, BENUTZER_USERNAME);
     }
 }

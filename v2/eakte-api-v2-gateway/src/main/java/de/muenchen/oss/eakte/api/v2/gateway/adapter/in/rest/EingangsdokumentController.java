@@ -1,7 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.in.rest;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.in.EingangsdokumentInPort;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.ResourceNotFoundException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
@@ -41,11 +40,10 @@ public class EingangsdokumentController implements EingangsdokumentApi {
                 eakteLoginName,
                 eakteOrganisationseinheit,
                 commonMapper.toDomain(eakteStelle));
-        final EingangsdokumentResponse result = eingangsdokumentInPort.get(requestContext,
+        final Optional<EingangsdokumentResponse> result = eingangsdokumentInPort.get(requestContext,
                 eingangsdokumentId,
-                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
-                .orElseThrow(ResourceNotFoundException::new);
-        return ResponseEntity.of(Optional.of(eingangsdokumentMapper.fromDomain(result)));
+                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of());
+        return ResponseEntity.of(result.map(eingangsdokumentMapper::fromDomain));
     }
 
     @Override

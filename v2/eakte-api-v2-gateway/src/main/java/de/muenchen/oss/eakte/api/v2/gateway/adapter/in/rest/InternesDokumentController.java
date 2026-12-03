@@ -1,7 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.in.rest;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.in.InternesDokumentInPort;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.ResourceNotFoundException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
@@ -41,11 +40,10 @@ public class InternesDokumentController implements InternesDokumentApi {
                 eakteLoginName,
                 eakteOrganisationseinheit,
                 commonMapper.toDomain(eakteStelle));
-        final InternesDokumentResponse result = internesDokumentInPort.get(requestContext,
+        final Optional<InternesDokumentResponse> result = internesDokumentInPort.get(requestContext,
                 dokumentId,
-                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
-                .orElseThrow(ResourceNotFoundException::new);
-        return ResponseEntity.of(Optional.of(internesDokumentMapper.fromDomain(result)));
+                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of());
+        return ResponseEntity.of(result.map(internesDokumentMapper::fromDomain));
     }
 
     @Override
