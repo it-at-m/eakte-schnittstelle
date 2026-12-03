@@ -1,11 +1,11 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service;
 
 import com.fabasoft.editions.schemas.gov.getuserinformation.GetUserInformationRequestType;
 import com.fabasoft.editions.schemas.gov.getuserinformation.GetUserInformationResponseType;
 import com.fabasoft.editions.schemas.gov.getuserinformation.UserRequestType;
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftBenutzerMapper;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Benutzer;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import lombok.RequiredArgsConstructor;
