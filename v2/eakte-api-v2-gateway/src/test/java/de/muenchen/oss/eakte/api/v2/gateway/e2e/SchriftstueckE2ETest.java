@@ -57,8 +57,8 @@ class SchriftstueckE2ETest extends SchriftstueckE2eSupport {
                     .andExpect(jsonPath("$.elemente[0].dokumentId").value("COO.1.2.3"))
                     .andExpect(jsonPath("$.elemente[0].name").value("name"))
                     .andExpect(jsonPath("$.elemente[0].betreff").value("subject"))
-                    .andExpect(jsonPath("$.elemente[0].dateiEndung").value("pdf"))
-                    .andExpect(jsonPath("$.elemente[0].dateiGroesse").value(1234));
+                    .andExpect(jsonPath("$.elemente[0].dateiendung").value("pdf"))
+                    .andExpect(jsonPath("$.elemente[0].dateigroesse").value(1234));
 
             verifySearchRequest("document query", "COOELAK@1.1001:referrednumber", true);
             wireMock.verify(1, postRequestedFor(urlPathEqualTo("/")));
@@ -106,8 +106,8 @@ class SchriftstueckE2ETest extends SchriftstueckE2eSupport {
                     .andExpect(jsonPath("$.dokumentId").value("COO.1.2.3"))
                     .andExpect(jsonPath("$.name").value("name"))
                     .andExpect(jsonPath("$.betreff").value("subject"))
-                    .andExpect(jsonPath("$.dateiEndung").value("pdf"))
-                    .andExpect(jsonPath("$.dateiGroesse").value(1234));
+                    .andExpect(jsonPath("$.dateiendung").value("pdf"))
+                    .andExpect(jsonPath("$.dateigroesse").value(1234));
 
             verifySearchRequest("COOSYSTEM@1.1:objaddress", "COOELAK@1.1001:referrednumber", true);
         }

@@ -15,9 +15,9 @@ components:
           type: string
         betreff:
           type: string
-        dateiEndung:
+        dateiendung:
           type: string
-        dateiGroesse:
+        dateigroesse:
           type: integer
 
     SchriftstueckListeResponse:

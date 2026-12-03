@@ -9,6 +9,6 @@ public record SchriftstueckResponse(
         String id,
         String name,
         String betreff,
-        String dateiEndung,
-        BigInteger dateiGroesse) {
+        String dateiendung,
+        BigInteger dateigroesse) {
 }

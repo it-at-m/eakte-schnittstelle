@@ -18,8 +18,8 @@ class SchriftstueckMapperTest {
                 .dokumentId("dokument")
                 .name("name")
                 .betreff("subject")
-                .dateiEndung("pdf")
-                .dateiGroesse(BigInteger.valueOf(1234))
+                .dateiendung("pdf")
+                .dateigroesse(BigInteger.valueOf(1234))
                 .build();
 
         final Schriftstueck result = MAPPER.fromDomain(response);
@@ -28,8 +28,8 @@ class SchriftstueckMapperTest {
         assertEquals("dokument", result.getDokumentId());
         assertEquals("name", result.getName());
         assertEquals("subject", result.getBetreff());
-        assertEquals("pdf", result.getDateiEndung());
-        assertEquals(1234, result.getDateiGroesse());
+        assertEquals("pdf", result.getDateiendung());
+        assertEquals(1234, result.getDateigroesse());
     }
 
     @Test
