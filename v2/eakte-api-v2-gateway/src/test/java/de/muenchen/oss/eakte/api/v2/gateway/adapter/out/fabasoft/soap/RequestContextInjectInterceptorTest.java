@@ -1,4 +1,4 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -8,8 +8,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftCommonMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftCommonMapperImpl;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftRequestContextMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Stelle;
 import java.util.List;
@@ -26,12 +26,12 @@ class RequestContextInjectInterceptorTest {
     private static final String SACHBEARBEITUNG_ID = "COO.1.1001.1.4328";
 
     private final RequestContextProvider contextProvider = new RequestContextProvider();
-    private final FabasoftCommonMapper commonMapper = new FabasoftCommonMapperImpl();
+    private final FabasoftRequestContextMapper contextMapper = new FabasoftRequestContextMapper(new FabasoftCommonMapperImpl());
     private RequestContextInjectInterceptor interceptor;
 
     @BeforeEach
     void setUp() {
-        interceptor = new RequestContextInjectInterceptor(contextProvider, commonMapper);
+        interceptor = new RequestContextInjectInterceptor(contextProvider, contextMapper);
         contextProvider.clear();
     }
 

@@ -1,6 +1,7 @@
 package de.muenchen.oss.eakte.api.v2.gateway.application.port.out;
 
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import jakarta.validation.Valid;
@@ -15,4 +16,6 @@ public interface SchriftstueckOutPort {
     List<SchriftstueckResponse> searchBellowDokument(@NotNull RequestContext context, @NotBlank String dokumentId, @NotNull @Valid SearchRequest request);
 
     Optional<SchriftstueckResponse> get(@NotNull RequestContext context, @NotBlank String schriftstueckId);
+
+    Optional<SchriftstueckContent> getContent(@NotNull RequestContext context, @NotBlank String schriftstueckId);
 }

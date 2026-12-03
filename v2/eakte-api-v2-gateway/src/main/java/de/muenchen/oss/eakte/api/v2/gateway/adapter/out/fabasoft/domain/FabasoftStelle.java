@@ -25,7 +25,7 @@ public enum FabasoftStelle {
      * Find {@link FabasoftStelle} by {@link FabasoftStelle#id}.
      *
      * @param fabasoftId The id to find.
-     * @return If found the {@link FabasoftObjectType}, else {@code null}.
+     * @return If found the {@link FabasoftStelle}, else {@code null}.
      */
     public static FabasoftStelle fromFabasoftId(final String fabasoftId) {
         return Arrays.stream(values())

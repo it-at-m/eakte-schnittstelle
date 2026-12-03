@@ -1,6 +1,6 @@
-package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
+package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftCommonMapper;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftRequestContextMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 
 import java.net.URLEncoder;
@@ -25,18 +25,14 @@ import org.springframework.util.StringUtils;
  */
 @Component
 public class RequestContextInjectInterceptor extends AbstractPhaseInterceptor<Message> {
-    private static final String USER_HEADER = "X-FSC-Authenticated-User";
-    private static final String ROLE_QUERY_PARAM = "px";
-    private static final String OU_QUERY_PARAM = "gx";
-
     private final RequestContextProvider contextProvider;
-    private final FabasoftCommonMapper commonMapper;
+    private final FabasoftRequestContextMapper contextMapper;
 
     protected RequestContextInjectInterceptor(final RequestContextProvider contextProvider,
-            final FabasoftCommonMapper commonMapper) {
+            final FabasoftRequestContextMapper contextMapper) {
         super(Phase.PREPARE_SEND);
         this.contextProvider = contextProvider;
-        this.commonMapper = commonMapper;
+        this.contextMapper = contextMapper;
     }
 
     @Override
@@ -60,9 +56,9 @@ public class RequestContextInjectInterceptor extends AbstractPhaseInterceptor<Me
             headers = new HashMap<>();
             message.put(Message.PROTOCOL_HEADERS, headers);
         }
-        headers.put(
-                USER_HEADER,
-                List.of(context.impersonationUser()));
+        for (final Map.Entry<String, String> header : contextMapper.headers(context).entrySet()) {
+            headers.put(header.getKey(), List.of(header.getValue()));
+        }
     }
 
     private void injectQueryParameters(final Message message, final RequestContext context) {
@@ -70,15 +66,7 @@ public class RequestContextInjectInterceptor extends AbstractPhaseInterceptor<Me
         if (!StringUtils.hasText(uri)) {
             throw new IllegalStateException("CXF endpoint URI needs to be present");
         }
-        final Map<String, String> params = new HashMap<>();
-        if (context.stelle() != null) {
-            final String roleId = commonMapper.fromDomain(context.stelle()).getId();
-            params.put(ROLE_QUERY_PARAM, roleId);
-        }
-        if (StringUtils.hasText(context.organisationseinheit())) {
-            params.put(OU_QUERY_PARAM, context.organisationseinheit());
-
-        }
+        final Map<String, String> params = contextMapper.queryParameters(context);
         if (!params.isEmpty()) {
             final String separator = uri.contains("?") ? "&" : "?";
             final String additionalParams = String.join("&", params.entrySet().stream()

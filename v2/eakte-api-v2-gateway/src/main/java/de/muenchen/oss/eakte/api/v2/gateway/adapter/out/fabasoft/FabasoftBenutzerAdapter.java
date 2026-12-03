@@ -1,6 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.service.FabasoftUserService;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftUserService;
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.out.BenutzerOutPort;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Benutzer;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;

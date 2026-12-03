@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.out.SchriftstueckOutPort;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Stelle;
@@ -17,6 +18,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.MediaType;
 
 @ExtendWith(MockitoExtension.class)
 class SchriftstueckUseCaseTest {
@@ -62,6 +65,22 @@ class SchriftstueckUseCaseTest {
             when(schriftstueckOutPort.get(CONTEXT, SCHRIFTSTUECK_ID)).thenReturn(expected);
 
             final Optional<SchriftstueckResponse> result = useCase.get(CONTEXT, SCHRIFTSTUECK_ID);
+
+            assertEquals(expected, result);
+        }
+    }
+
+    @Nested
+    class GetContent {
+        @Test
+        void givenSchriftstueckId_thenDelegateToContentOutPort() {
+            final Optional<SchriftstueckContent> expected = Optional.of(SchriftstueckContent.builder()
+                    .content(new ByteArrayResource(new byte[0]))
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .build());
+            when(schriftstueckOutPort.getContent(CONTEXT, SCHRIFTSTUECK_ID)).thenReturn(expected);
+
+            final Optional<SchriftstueckContent> result = useCase.getContent(CONTEXT, SCHRIFTSTUECK_ID);
 
             assertEquals(expected, result);
         }
