@@ -7,7 +7,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.Fabasoft
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftAttributeMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.FabasoftRequestHandler;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +31,7 @@ public class FabasoftAttributeService {
                 () -> soapClient.soapGenericSetProperties(request, transaction != null ? transaction.getHolder() : null));
         // Check for failed
         if (response.getFailed() != null && !response.getFailed().getAttr().isEmpty()) {
-            throw new DmsException("#setAttributes failed. Failed attributes: %s".formatted(response.getFailed().getAttr()));
+            throw new EAkteException("#setAttributes failed. Failed attributes: %s".formatted(response.getFailed().getAttr()));
         }
         log.info("#setAttributes on {}", objectId);
     }

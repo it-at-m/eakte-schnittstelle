@@ -1,7 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.in.rest;
 
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.in.VorgangInPort;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.ResourceNotFoundException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
@@ -71,11 +70,10 @@ public class VorgangController implements VorgangApi {
                 eakteLoginName,
                 eakteOrganisationseinheit,
                 commonMapper.toDomain(eakteStelle));
-        final VorgangResponse result = vorgangInPort.get(requestContext,
+        final Optional<VorgangResponse> result = vorgangInPort.get(requestContext,
                 vorgangId,
-                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of())
-                .orElseThrow(ResourceNotFoundException::new);
-        return ResponseEntity.of(Optional.of(vorgangMapper.fromDomain(result)));
+                eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of());
+        return ResponseEntity.of(result.map(vorgangMapper::fromDomain));
     }
 
     @Override

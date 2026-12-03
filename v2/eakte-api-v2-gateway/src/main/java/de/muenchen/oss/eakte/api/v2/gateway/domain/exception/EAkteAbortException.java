@@ -4,12 +4,12 @@ import lombok.Getter;
 
 @SuppressWarnings("PMD.MissingSerialVersionUID")
 @Getter
-public class DmsAbortException extends DmsException {
+public class EAkteAbortException extends EAkteException {
     private final Throwable abortCause;
     private final Throwable originalCause;
 
-    public DmsAbortException(final String dmsTransaction, final Throwable abortCause, final Throwable originalCause) {
-        super("Aborting transaction failed: %s".formatted(dmsTransaction), abortCause);
+    public EAkteAbortException(final String eAkteTransaction, final Throwable abortCause, final Throwable originalCause) {
+        super("Aborting transaction failed: %s".formatted(eAkteTransaction), abortCause);
         this.abortCause = abortCause;
         this.originalCause = originalCause;
     }

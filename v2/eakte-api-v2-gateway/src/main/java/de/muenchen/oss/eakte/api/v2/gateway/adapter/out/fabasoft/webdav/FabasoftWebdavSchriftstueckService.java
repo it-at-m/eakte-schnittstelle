@@ -1,7 +1,7 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.webdav;
 
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftRequestContextMapper;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SchriftstueckContent;
 import java.io.ByteArrayInputStream;
@@ -48,7 +48,7 @@ public class FabasoftWebdavSchriftstueckService {
                         return null;
                     }
                     if (status < 200 || status >= 300) {
-                        throw new DmsException("WebDAV download failed with status %s".formatted(status));
+                        throw new EAkteException("WebDAV download failed with status %s".formatted(status));
                     }
                     final MediaType contentType = response.getHeaders().getContentType();
                     InputStream body = response.getBody();

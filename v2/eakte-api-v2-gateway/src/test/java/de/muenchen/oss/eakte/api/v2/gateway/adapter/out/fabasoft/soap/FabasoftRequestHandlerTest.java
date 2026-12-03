@@ -7,8 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsException;
-import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.DmsResponseException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteException;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteResponseException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Stelle;
 import jakarta.xml.ws.WebServiceException;
@@ -48,7 +48,7 @@ class FabasoftRequestHandlerTest {
     void givenGenericFailure_thenWrapWithCallNameAndClearContext() {
         final Exception cause = new Exception("failure");
 
-        final DmsException exception = assertThrows(DmsException.class,
+        final EAkteException exception = assertThrows(EAkteException.class,
                 () -> errorHandler.handleRequest(CALL_NAME, REQUEST_CONTEXT, () -> {
                     throw cause;
                 }));
@@ -63,12 +63,12 @@ class FabasoftRequestHandlerTest {
         final SoapFault fault = soapFaultWithDetails("FS-123");
         final WebServiceException cause = new WebServiceException("web service failure", fault);
 
-        final DmsResponseException exception = assertThrows(DmsResponseException.class,
+        final EAkteResponseException exception = assertThrows(EAkteResponseException.class,
                 () -> errorHandler.handleRequest(CALL_NAME, REQUEST_CONTEXT, () -> {
                     throw cause;
                 }));
 
-        assertEquals("FS-123", exception.getCode());
+        assertEquals("FS-123", exception.getEakteErrorReference());
         assertEquals(fault.getMessage(), exception.getMessage());
         assertSame(cause, exception.getCause());
         assertNull(contextProvider.get());
@@ -79,12 +79,12 @@ class FabasoftRequestHandlerTest {
         final SoapFault fault = new SoapFault("soap failure", Soap11.getInstance().getFault());
         final WebServiceException cause = new WebServiceException("web service failure", fault);
 
-        final DmsResponseException exception = assertThrows(DmsResponseException.class,
+        final EAkteResponseException exception = assertThrows(EAkteResponseException.class,
                 () -> errorHandler.handleRequest(CALL_NAME, REQUEST_CONTEXT, () -> {
                     throw cause;
                 }));
 
-        assertNull(exception.getCode());
+        assertNull(exception.getEakteErrorReference());
     }
 
     @Test
@@ -92,19 +92,19 @@ class FabasoftRequestHandlerTest {
         final SoapFault fault = soapFaultWithDetails("FS-123", "FS-456");
         final WebServiceException cause = new WebServiceException("web service failure", fault);
 
-        final DmsResponseException exception = assertThrows(DmsResponseException.class,
+        final EAkteResponseException exception = assertThrows(EAkteResponseException.class,
                 () -> errorHandler.handleRequest(CALL_NAME, REQUEST_CONTEXT, () -> {
                     throw cause;
                 }));
 
-        assertNull(exception.getCode());
+        assertNull(exception.getEakteErrorReference());
     }
 
     @Test
     void givenWebServiceFailureWithoutSoapFault_thenUseFallbackException() {
         final WebServiceException cause = new WebServiceException("web service failure");
 
-        final DmsException exception = assertThrows(DmsException.class,
+        final EAkteException exception = assertThrows(EAkteException.class,
                 () -> errorHandler.handleRequest(CALL_NAME, REQUEST_CONTEXT, () -> {
                     throw cause;
                 }));
