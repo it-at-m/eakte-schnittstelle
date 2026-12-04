@@ -10,4 +10,4 @@ jobs:
     if: github.event_name != 'schedule' || github.ref == 'refs/heads/main'
     steps:
       - name: Run Trivy security check on repository
-        uses: it-at-m/lhm_actions/action-templates/actions/action-trivy@7cb754b2056cebda6c36db344434f85be398c493 # v1.0.25
+        uses: it-at-m/lhm_actions/action-templates/actions/action-trivy@e09379ce5903563b0b9e30dde43a359119c1cf3a # v1.8.0
