@@ -28,7 +28,7 @@ Will not be implemented: `PUT /accessDefinitions/{objaddress}` (property `authin
 C: Only for Betreffseinheit
 
 | Reference                                 | Label                             | V1                         | V2                     |
-|-------------------------------------------|-----------------------------------|----------------------------|------------------------|
+| ----------------------------------------- | --------------------------------- | -------------------------- | ---------------------- |
 | ELAKGGOV@1.1001:apentry                   | (übergeordneter Aktenplaneintrag) | C: `objaddress`            | R                      |
 | COOELAK@1.1001:basenr                     | Aktenplankennzeichen              | C: `basenr`                | CRU                    |
 | DEPRECONFIG@15.1001:subjareaspecreference | Ableitung                         | C: `subjareaspecreference` | CRU                    |
@@ -45,7 +45,7 @@ V1-Endpoints: `GET /apentries/{objaddress}`, `POST /apentries/search`, `PUT /sub
 ## Akte (File)
 
 | Reference                                                   | Label                              | V1                                | V2                               |
-|-------------------------------------------------------------|------------------------------------|-----------------------------------|----------------------------------|
+| ----------------------------------------------------------- | ---------------------------------- | --------------------------------- | -------------------------------- |
 | ELAKGGOV@1.1001:apentry                                     | Aktenplaneintrag                   | CR: `apentry`                     | R: `aktenplaneintragId`          |
 | COOELAK@1.1001:objmlname.langstring                         | Titel                              | CRU: `shortname`                  | CRU: `titel`                     |
 | COOSYSTEM@1.1:objname                                       | Name (Übersicht)                   | R: `objname`                      | R: `name`                        |
@@ -68,7 +68,7 @@ V1-Endpoints: `POST /files`, `GET/PUT /files/{objaddress}`, `POST /files/search`
 ## Vorgang (Procedure)
 
 | Reference                                                   | Label                                            | V1                                | V2                          |
-|-------------------------------------------------------------|--------------------------------------------------|-----------------------------------|-----------------------------|
+| ----------------------------------------------------------- | ------------------------------------------------ | --------------------------------- | --------------------------- |
 | COOELAK@1.1001:referrednumber                               | Akte                                             | CR: `referrednumber`              | R: `akteId`                 |
 | COOELAK@1.1001:objmlname.langstring                         | Titel                                            | CRU: `shortname`                  | CRU: `titel`                |
 | COOSYSTEM@1.1:objname                                       | Name (Übersicht)                                 | R: `objname`                      | R: `name`                   |
@@ -95,7 +95,7 @@ V1-Endpoints: `POST /procedures`, `GET/PUT /procedures/{objaddress}`, `POST /pro
 ## Dokument (Incoming / Outgoing / Internal)
 
 | Reference                                          | Label                          | V1                                                                                      | V2                          |
-|----------------------------------------------------|--------------------------------|-----------------------------------------------------------------------------------------|-----------------------------|
+| -------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------- | --------------------------- |
 | COOSYSTEM@1.1:objclass.COOSYSTEM@1.1:fullreference | Objektklasse                   | -                                                                                       | R: `klasse`                 |
 | COOELAK@1.1001:referrednumber                      | Vorgang                        | CR (R: Incoming/Outgoing): `referrednumber`                                             | R: `vorgangId`              |
 | COOELAK@1.1001:objmlname.langstring                | Titel                          | CRU (RU: Incoming/Outgoing): `shortname`                                                | CRU: `titel`                |
@@ -115,7 +115,7 @@ V1-Endpoints: `GET /procedureObjects/{objaddress}`, `GET /readProcedureObjectsMe
 ### Eingangsdokument (Incoming)
 
 | Reference                                 | Label                                | V1                    | V2                              |
-|-------------------------------------------|--------------------------------------|-----------------------|---------------------------------|
+| ----------------------------------------- | ------------------------------------ | --------------------- | ------------------------------- |
 | COOELAK@1.1001:foreignnr                  | Fremdes Geschäftszeichen             | CRU: `foreignnr`      | CRU: `fremdesGeschaeftszeichen` |
 | COOELAK@1.1001:incharge.COOWF@1.1:wfpuser |                                      | C: `useou`            | (Laufweg Endpoint?)             |
 | COOELAK@1.1001:incattachments             | Alternative Beschreibung der Anlagen | CRU: `incattachments` | - (not available anymore)       |
@@ -146,7 +146,7 @@ V1-Endpoints: `POST /internal`
 ## Schriftstück (ContentObject)
 
 | Reference                           | Label                | V1                   | V2                     |
-|-------------------------------------|----------------------|----------------------|------------------------|
+| ----------------------------------- | -------------------- | -------------------- | ---------------------- |
 | COOELAK@1.1001:referrednumber       | Dokument             | CR: `referrednumber` | R: `dokumentId`        |
 | COOSYSTEM@1.1:objname               | Name                 | CRU: `fileName`      | CRU: `name`            |
 | COOSYSTEM@1.1:content.contextension | Datei -> Dateiendung | CRU: `fileExtention` | R: `dateiendung`       |
