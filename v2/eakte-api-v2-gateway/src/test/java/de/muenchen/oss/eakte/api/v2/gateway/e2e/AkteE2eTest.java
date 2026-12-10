@@ -86,7 +86,6 @@ public class AkteE2eTest extends AkteE2eSupport {
             verifySearchRequest("where query", "custom.attribute", true);
         }
 
-        //FIXME: fix test for search Akten
         @Test
         void givenNoClientAttributes_thenLoadDfVAttributesAndSearchAkten() throws Exception {
             stubDfVAndAkteResponse();
