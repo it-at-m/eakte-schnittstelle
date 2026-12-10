@@ -36,6 +36,13 @@ public class FabasoftAkteOutAdapter implements AkteOutPort {
     }
 
     @Override
+    public List<AkteResponse> search(final RequestContext context, final SearchRequest request) {
+        final SearchRequest enrichedRequest = request.addAttributes(AkteAttribute.getReferences());
+        final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.AKTE, enrichedRequest);
+        return akteMapper.toDomain(result);
+    }
+
+    @Override
     public Optional<AkteResponse> get(final RequestContext context, final String akteId, final Set<String> attributes) {
         final Set<String> attributesWithDefault = AttributeHelper.combineAttributes(attributes, AkteAttribute.getReferences());
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.AKTE, akteId, attributesWithDefault);

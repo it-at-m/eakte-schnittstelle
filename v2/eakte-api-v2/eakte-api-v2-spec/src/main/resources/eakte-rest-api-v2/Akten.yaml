@@ -1,17 +1,18 @@
 get:
   tags:
     - Akte
-  summary: Akte lesen
-  operationId: GetAkte
+  summary: Akten suchen
+  description: |
+    Mit diesem Aufruf können Akten gesucht werden auf Basis von Bedingungen, die sich auf beliebige
+    Attribute der Akte beziehen (Standard-Metadaten der eGov-Suite oder auch Attribute aus der 
+    "Definition von Verfahren").
+  operationId: SearchAkten
   parameters:
-    - in: path
-      name: akteId
-      schema:
-        type: string
-      required: true
     - $ref: '_HttpStandardParameter.yaml#/components/parameters/LoginName'
     - $ref: '_HttpStandardParameter.yaml#/components/parameters/Stelle'
     - $ref: '_HttpStandardParameter.yaml#/components/parameters/Organisationseinheit'
+    - $ref: '_SucheDatentypen.yaml#/components/parameters/Limit'
+    - $ref: '_SucheDatentypen.yaml#/components/parameters/Bedingungen'
     - $ref: '_SucheDatentypen.yaml#/components/parameters/Eigenschaften'
   responses:
     '200':
@@ -19,9 +20,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: 'Akten_Datentypen.yaml#/components/schemas/Akte'
-    '404':
-      description: Akte konnte nicht gefunden werden.
+            $ref: 'Akten_Datentypen.yaml#/components/schemas/AkteListeResponse'
     '400':
       description: Aufruf ans DMS ist gescheitert. Im Body sind Details enthalten.
       content:

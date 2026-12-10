@@ -57,6 +57,79 @@ public class AkteE2eTest extends AkteE2eSupport {
     }
 
     @Nested
+    class GetAkten {
+        @Test
+        void givenAuthenticatedRequest_thenReturnAktenAndForwardSoapRequest() throws Exception {
+            stubAkteResponse();
+
+            mockMvc.perform(get("/api/v2/akten")
+                    .header("Authorization", "Bearer %s".formatted(USER_IMPERSONATE))
+                    .header("EAkte-Login-Name", "login")
+                    .header("EAkte-Stelle", "Sachbearbeitung")
+                    .header("EAkte-Organisationseinheit", "ou")
+                    .queryParam("limit", "123")
+                    .queryParam("bedingungen", "where query")
+                    .queryParam("eigenschaften", "custom.attribute"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.anzahl").value(1))
+                    .andExpect(jsonPath("$.elemente[0].id").value("COO.1.2.3"))
+                    .andExpect(jsonPath("$.elemente[0].aktenplaneintragId").value("subjectArea-id"))
+                    .andExpect(jsonPath("$.elemente[0].name").value("name"))
+                    .andExpect(jsonPath("$.elemente[0].titel").value("titel"))
+                    .andExpect(jsonPath("$.elemente[0].betreff").value("subject"))
+                    .andExpect(jsonPath("$.elemente[0].zugriffsdefinition")
+                            .value("acl"))
+                    .andExpect(jsonPath("$.elemente[0].zugriffsdefinitionVorgang").value("acl-procedure"))
+                    .andExpect(jsonPath("$.elemente[0].weitereEigenschaften[?(@.reference=='custom.attribute')].value")
+                            .value("custom-value"));
+
+            verifySearchRequest("where query", "custom.attribute", true);
+        }
+
+        @Test
+        void givenNoClientAttributes_thenLoadDfVAttributesAndSearchAkten() throws Exception {
+            stubDfVAndAkteResponse();
+
+            mockMvc.perform(get("/api/v2/akten")
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .queryParam("bedingungen", "where query"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.anzahl").value(1))
+                    .andExpect(jsonPath("$.elemente[0].weitereEigenschaften[?(@.reference=='custom.attribute')].value")
+                            .value("custom-value"));
+
+            verifySearchRequest("availabledefinitions is not null", "fullreference", false);
+            verifySearchRequest("where query", AkteE2eSupport.DFV_ATTRIBUTE, false);
+        }
+
+        @Test
+        void givenNoAuthentication_thenRejectRequest() throws Exception {
+            mockMvc.perform(get("/api/v2/akten").queryParam("bedingungen", "where query"))
+                    .andExpect(status().isUnauthorized());
+        }
+
+        @Test
+        void givenImpersonationHeaderButNoRole_thenRejectRequest() throws Exception {
+            mockMvc.perform(get("/api/v2/akten")
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .header("EAkte-Login-Name", "login")
+                    .queryParam("bedingungen", "where query"))
+                    .andExpect(status().isForbidden());
+        }
+
+        @Test
+        void givenFabasoftFailure_thenReturnServerError() throws Exception {
+            stubSoapFailure();
+
+            mockMvc.perform(get("/api/v2/akten")
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .queryParam("bedingungen", "where query")
+                    .queryParam("eigenschaften", "custom.attribute"))
+                    .andExpect(status().isInternalServerError());
+        }
+    }
+
+    @Nested
     class GetAkte {
         @Test
         void givenAuthenticatedRequest_thenReturnAkteAndForwardSoapRequest() throws Exception {
