@@ -3,10 +3,15 @@ package hooks;
 
 import helper.RequestHelper;
 import io.cucumber.java.Before;
+import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
 import io.restassured.RestAssured;
 import services.DataServiceSingleton;
 import steps.resteai.CommonRequests;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
 public class BeforeScenarioHook {
 
@@ -32,6 +37,17 @@ public class BeforeScenarioHook {
         commonRequests.hookInitialisieren();
     }
 
+    @BeforeAll
+    public static void createTestFile() throws IOException
+    {
+        File file = new File("src/test/resources/testdocuments/Test_520MB.dat");
+        if (!file.exists()) {
+            try (RandomAccessFile raf = new RandomAccessFile(file, "rw")) {
+                raf.setLength(520L * 1024 * 1024);
+            }
+        }
+    }
+
     /**
      * Get the input tag and extract the key value pair. The key and value pair was saved in brackets
      * e.g. @SpeichereDaten(example,12345567789)
@@ -46,6 +62,8 @@ public class BeforeScenarioHook {
         }
         return null;
     }
+
+
 }
 
 
