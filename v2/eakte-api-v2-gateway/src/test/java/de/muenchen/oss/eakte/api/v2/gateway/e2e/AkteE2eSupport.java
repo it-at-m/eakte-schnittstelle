@@ -5,7 +5,7 @@ public class AkteE2eSupport extends FabasoftE2eSupport {
     public static final String DFV_ATTRIBUTE = "custom.dfv.attribute";
 
     private static final String FULL_REFERENCE = "EGOVTEMPLATE@15.1001:availabledefinitions[0].EGOVTEMPLATE@15.1001:"
-            + "availabledefinitions[0].EGOVTEMPLATE@15.1001:definitionuseform."
+            + "definitionuseform."
             + "FSCUSERFORMS@1.1001:releasecategory.COOTC@1.1001:categoryattributes."
             + "COOSYSTEM@1.1:fullreference";
 
