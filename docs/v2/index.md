@@ -132,8 +132,8 @@ spring:
             client-id: ${EAKTE_OAUTH_CLIENT_ID}
             client-secret: ${EAKTE_OAUTH_CLIENT_SECRET}
             scope:
-               - roles
-               - service_account
+              - roles
+              - service_account
         provider:
           eakte:
             issuer-uri: https://identity.example/realms/eakte
