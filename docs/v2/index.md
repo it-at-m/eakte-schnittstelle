@@ -30,7 +30,7 @@ The following steps may change in the future.
 1. Get an OpenId-Connect client (optional if already present)
    - Internally: use ServiceNow formular [Applikation an SSO anbinden](https://it-services.muenchen.de/sp?id=sc_cat_item&sys_id=c82aeff91b072050948e657f7b4bcb40)
    - Use client_credentials for authentication
-2. The client name must be communicated to the eAkte-API team (communication channel still unclear)
+2. The client name must be communicated to the eAkte-API team (communication channel TBD)
    - Add `aud`-claim `eakte-apigw-v2`
    - Add `impersonate` role to the client (if technical client_credentials)
 3. Update client user mappings (if impersonation is used) (WIP)
@@ -92,6 +92,9 @@ The starter forwards that access token and fails without making the API request 
 no JWT is present. The application must configure Spring Security to authenticate
 incoming JWTs.
 
+The JWT must have the `preferred_username` claim set, which is used to identify the user the token was issued to.
+With Keycloak this can be archived with the `profile` scope.
+
 ```yaml
 eaktev2:
   base-url: https://eakte.example
@@ -107,6 +110,9 @@ must retain the caller's identity, propagate the security context to the executo
 Use this mode for service/background calls. `client-registration-id` defaults to
 `eakte` and must match the Spring OAuth2 client registration. Keep the client
 secret in an external secret store or environment variable.
+
+The `client_credentials` JWT must have the `impersonate` role in the `resource_access.<API gateway client id>.roles` claim.
+With Keycloak this can be archived with the `roles` scope.
 
 ```yaml
 eaktev2:
@@ -125,6 +131,9 @@ spring:
             authorization-grant-type: client_credentials
             client-id: ${EAKTE_OAUTH_CLIENT_ID}
             client-secret: ${EAKTE_OAUTH_CLIENT_SECRET}
+            scope:
+              - roles
+              - service_account
         provider:
           eakte:
             issuer-uri: https://identity.example/realms/eakte
