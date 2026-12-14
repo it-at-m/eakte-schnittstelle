@@ -23,12 +23,15 @@ public class FabasoftSchriftstueckMapper {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
         return SchriftstueckResponse.builder()
                 .id(result.coo())
-                .dokumentId(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DOKUMENT_ID.getReference(), String.class).orElse(null))
+                .dokumentId(
+                        attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DOKUMENT_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .betreff(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.BETREFF.getReference(), String.class).orElse(null))
-                .dateiendung(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_ENDUNG.getReference(), String.class).orElse(null))
+                .betreff(attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
+                .dateiendung(
+                        attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_ENDUNG.getSearchReference(), String.class).orElse(null))
                 .dateigroesse(
-                        attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_GROESSE.getReference(), BigInteger.class).orElse(null))
+                        attributeMapper.getTypedSingle(referenceValueMap, SchriftstueckAttribute.DATEI_GROESSE.getSearchReference(), BigInteger.class)
+                                .orElse(null))
                 .build();
     }
 }

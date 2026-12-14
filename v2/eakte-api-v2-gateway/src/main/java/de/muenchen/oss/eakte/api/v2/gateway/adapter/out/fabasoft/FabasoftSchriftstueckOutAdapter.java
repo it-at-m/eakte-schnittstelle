@@ -27,7 +27,7 @@ public class FabasoftSchriftstueckOutAdapter implements SchriftstueckOutPort {
     public List<SchriftstueckResponse> searchBellowDokument(final RequestContext context, final String dokumentId, final SearchRequest request) {
         final String dokumentParentQuery = FabasoftDokumentOutAdapter.getBellowDokumentQuery(dokumentId);
         final SearchRequest enrichedRequest = request
-                .addAttributes(SchriftstueckAttribute.getReferences())
+                .addAttributes(SchriftstueckAttribute.getSearchReferences())
                 .concatQuery(dokumentParentQuery);
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.SCHRIFTSTUECK, enrichedRequest);
         return schriftstueckMapper.toDomain(result);
@@ -36,7 +36,7 @@ public class FabasoftSchriftstueckOutAdapter implements SchriftstueckOutPort {
     @Override
     public Optional<SchriftstueckResponse> get(final RequestContext context, final String schriftstueckId) {
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.SCHRIFTSTUECK, schriftstueckId,
-                SchriftstueckAttribute.getReferences());
+                SchriftstueckAttribute.getSearchReferences());
         return result.map(schriftstueckMapper::toDomain);
     }
 

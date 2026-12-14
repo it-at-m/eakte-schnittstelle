@@ -54,8 +54,8 @@ public abstract class FabasoftAttributeMapper {
             case ENUM -> objectType.getENUM().add(mapEnum(attribute));
             case CONTENT -> objectType.getCONTENT().add(mapContent(attribute));
             case OBJECT -> objectType.getOBJECT().add(mapObject(attribute));
-            // TODO aggregate
-            case AGGREGATE -> throw new IllegalStateException("Not implemented");
+            // TODO
+            case STRINGLIST, AGGREGATE -> throw new IllegalStateException("Not implemented");
             }
         }
         return objectType;

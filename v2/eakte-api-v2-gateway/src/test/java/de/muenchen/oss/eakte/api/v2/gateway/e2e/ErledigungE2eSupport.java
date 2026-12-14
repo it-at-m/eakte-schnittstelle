@@ -44,7 +44,7 @@ abstract class ErledigungE2eSupport extends FabasoftE2eSupport {
                                 <urn:STRING urn:reference="COOSYSTEM@1.1:objclass.COOSYSTEM@1.1:fullreference" urn:index="1">COOELAK@1.1001:Outgoing</urn:STRING>
                                 <urn:OBJECT urn:reference="COOELAK@1.1001:referrednumber" urn:index="1">COO.1.2.3</urn:OBJECT>
                                 <urn:STRING urn:reference="COOELAK@1.1001:referrednumber.objclass.fullreference" urn:index="1">DEPRECONFIG@15.1001:Procedure</urn:STRING>
-                                <urn:STRING urn:reference="COOELAK@1.1001:objmlname.langstring" urn:index="1">titel</urn:STRING>
+                                <urn:STRING urn:reference="COOELAK@1.1001:objmlname.COOSYSTEM@1.1:langstring" urn:index="1">titel</urn:STRING>
                                 <urn:STRING urn:reference="COOELAK@1.1001:filesubj" urn:index="1">subject</urn:STRING>
                                 <urn:STRING urn:reference="DEPRECONFIG@15.1001:fileaddsubj" urn:index="1">document note</urn:STRING>
                                 <urn:DATE urn:reference="COOELAK@1.1001:delivery" urn:index="1">2025-01-02</urn:DATE>

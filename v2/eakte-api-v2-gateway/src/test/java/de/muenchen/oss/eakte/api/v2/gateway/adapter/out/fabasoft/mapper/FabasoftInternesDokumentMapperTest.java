@@ -50,23 +50,23 @@ class FabasoftInternesDokumentMapperTest {
 
     private static ResultObject resultWithAttributes() {
         return new ResultObject("name", DOKUMENT_ID, List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:InternalFile"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:InternalFile"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
-                attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
+                attribute(DokumentAttribute.DOKUMENTENTYP_NAME, "letter"),
                 attribute(InternesDokumentAttribute.ANLAGEN_BESCHREIBUNG, "additional enclosure"),
                 new FabasoftAttribute(AttributeType.STRING, "custom", null, "value")));
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
     private static FabasoftAttribute attribute(final InternesDokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 }

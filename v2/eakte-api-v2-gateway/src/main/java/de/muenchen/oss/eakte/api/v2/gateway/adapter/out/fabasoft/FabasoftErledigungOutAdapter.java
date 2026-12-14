@@ -26,16 +26,16 @@ public class FabasoftErledigungOutAdapter implements ErledigungOutPort {
     @Override
     public List<ErledigungResponse> search(final RequestContext context, final SearchRequest request) {
         final SearchRequest enrichedRequest = request
-                .addAttributes(DokumentAttribute.getReferences())
-                .addAttributes(ErledigungAttribute.getReferences());
+                .addAttributes(DokumentAttribute.getSearchReferences())
+                .addAttributes(ErledigungAttribute.getSearchReferences());
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.ERLEDIGUNG, enrichedRequest);
         return erledigungMapper.toDomain(result);
     }
 
     @Override
     public Optional<ErledigungResponse> get(final RequestContext context, final String erledigungId, final Set<String> attributes) {
-        final Set<String> attrs = AttributeHelper.combineAttributes(attributes, DokumentAttribute.getReferences());
-        final Set<String> attrsWithErledigung = AttributeHelper.combineAttributes(attrs, ErledigungAttribute.getReferences());
+        final Set<String> attrs = AttributeHelper.combineAttributes(attributes, DokumentAttribute.getSearchReferences());
+        final Set<String> attrsWithErledigung = AttributeHelper.combineAttributes(attrs, ErledigungAttribute.getSearchReferences());
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.ERLEDIGUNG, erledigungId, attrsWithErledigung);
         return result.map(erledigungMapper::toDomain);
     }

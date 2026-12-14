@@ -26,7 +26,7 @@ public class FabasoftDokumentOutAdapter implements DokumentOutPort {
     public List<DokumentResponse> searchBellowVorgang(final RequestContext context, final String vorgangId, final SearchRequest request) {
         final String vorgangParentQuery = FabasoftVorgangOutAdapter.getParentQuery(vorgangId);
         final SearchRequest enrichedRequest = request
-                .addAttributes(DokumentAttribute.getReferences())
+                .addAttributes(DokumentAttribute.getSearchReferences())
                 .concatQuery(vorgangParentQuery);
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.DOKUMENT, enrichedRequest);
         return dokumentMapper.toDomain(result);

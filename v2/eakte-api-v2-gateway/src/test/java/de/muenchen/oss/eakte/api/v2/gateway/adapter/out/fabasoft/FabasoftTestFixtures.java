@@ -1,6 +1,9 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
 
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.config.FabasoftProperties;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.AttributeReferenceI;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.AttributeType;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.DefaultAttributeMapper;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftAttributeMapperImpl;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftDokumentMapper;
@@ -33,5 +36,10 @@ public final class FabasoftTestFixtures {
 
     public static FabasoftDokumentMapper dokumentMapper() {
         return new FabasoftDokumentMapper(new FabasoftAttributeMapperImpl(), defaultAttributeMapper());
+    }
+
+    public static FabasoftAttribute searchAttribute(final AttributeReferenceI attribute, final Object value) {
+        final AttributeType searchResultType = attribute.getType() == AttributeType.STRINGLIST ? AttributeType.STRING : attribute.getType();
+        return new FabasoftAttribute(searchResultType, attribute.getSearchReference(), null, value);
     }
 }

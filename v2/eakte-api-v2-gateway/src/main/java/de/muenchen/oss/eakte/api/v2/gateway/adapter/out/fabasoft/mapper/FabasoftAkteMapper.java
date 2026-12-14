@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class FabasoftAkteMapper {
     private final FabasoftAttributeMapper attributeMapper;
+    private final DefaultAttributeMapper defaultAttributeMapper;
 
     public List<AkteResponse> toDomain(final List<ResultObject> results) {
         return results.stream().map(this::toDomain).toList();
@@ -21,16 +22,20 @@ public class FabasoftAkteMapper {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
         return AkteResponse.builder()
                 .id(result.coo())
-                .aktenplaneintragId(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.PARENT_ID.getReference(), String.class).orElse(null))
+                .aktenplaneintragId(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.PARENT_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .titel(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.TITEL.getReference(), String.class).orElseThrow())
-                .betreff(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.BETREFF.getReference(), String.class).orElse(null))
+                .titel(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.TITEL_STRING.getSearchReference(), String.class).orElseThrow())
+                .betreff(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
                 .zugriffsdefinition(
-                        attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.ZUGRIFFSDEFINITION.getReference(), String.class).orElse(null))
+                        defaultAttributeMapper.zugriffsdefinitionToText(
+                                attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.ZUGRIFFSDEFINITION.getSearchReference(), String.class)
+                                        .orElse(null)))
                 .zugriffsdefinitionVorgang(
-                        attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.ZUGRIFFSDEFINITION_VORGANG.getReference(), String.class).orElse(null))
-                .dfvId(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.DFV_ID.getReference(), String.class).orElse(null))
-                .weitereEigenschaften(attributeMapper.toDomain(result.attributes(), AkteAttribute.getReferences()))
+                        defaultAttributeMapper.zugriffsdefinitionToText(
+                                attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.ZUGRIFFSDEFINITION_VORGANG.getSearchReference(), String.class)
+                                        .orElse(null)))
+                .dfvId(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.DFV_ID.getSearchReference(), String.class).orElse(null))
+                .weitereEigenschaften(attributeMapper.toDomain(result.attributes(), AkteAttribute.getSearchReferences()))
                 .build();
     }
 }

@@ -23,12 +23,13 @@ public class FabasoftEingangsdokumentMapper {
 
     public EingangsdokumentResponse toDomain(final ResultObject result) {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
-        final Set<String> defaultAttributes = AttributeHelper.combineAttributes(DokumentAttribute.getReferences(), EingangsdokumentAttribute.getReferences());
+        final Set<String> defaultAttributes = AttributeHelper.combineAttributes(DokumentAttribute.getSearchReferences(),
+                EingangsdokumentAttribute.getSearchReferences());
         final EingangsdokumentResponse.EingangsdokumentResponseBuilder<?, ?> builder = EingangsdokumentResponse.builder();
         fabasoftDokumentMapper.mapDokumentFields(builder, result, referenceValueMap, defaultAttributes);
         return builder
                 .fremdesGeschaeftszeichen(attributeMapper
-                        .getTypedSingle(referenceValueMap, EingangsdokumentAttribute.FREMDES_GESCHAEFTSZEICHEN.getReference(), String.class).orElse(null))
+                        .getTypedSingle(referenceValueMap, EingangsdokumentAttribute.FREMDES_GESCHAEFTSZEICHEN.getSearchReference(), String.class).orElse(null))
                 .build();
     }
 }

@@ -85,7 +85,7 @@ class FabasoftVorgangOutAdapterTest {
         assertEquals(REQUEST.limit(), forwardedRequest.limit());
         assertEquals(REQUEST.query(), forwardedRequest.query());
         assertTrue(forwardedRequest.attributes().containsAll(REQUEST.attributes()));
-        assertTrue(forwardedRequest.attributes().containsAll(VorgangAttribute.getReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(VorgangAttribute.getSearchReferences()));
     }
 
     @Test
@@ -102,7 +102,7 @@ class FabasoftVorgangOutAdapterTest {
         assertEquals(REQUEST.limit(), forwardedRequest.limit());
         assertEquals("(where) AND (.COOELAK@1.1001:referrednumber = 'COO.1.2.3')", forwardedRequest.query());
         assertTrue(forwardedRequest.attributes().containsAll(REQUEST.attributes()));
-        assertTrue(forwardedRequest.attributes().containsAll(VorgangAttribute.getReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(VorgangAttribute.getSearchReferences()));
     }
 
     @Test
@@ -127,7 +127,7 @@ class FabasoftVorgangOutAdapterTest {
                 .get(CONTEXT, "COO.1.2.3", Set.of("custom.attribute"));
 
         assertEquals(Optional.of(vorgangMapper.toDomain(result)), actual);
-        assertTrue(attributesCaptor.getValue().containsAll(VorgangAttribute.getReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(VorgangAttribute.getSearchReferences()));
     }
 
     @Test
@@ -177,15 +177,15 @@ class FabasoftVorgangOutAdapterTest {
 
     private static ResultObject resultWithRequiredAttributes() {
         return new ResultObject("name", "COO.1.2.3", List.of(
-                attribute(VorgangAttribute.TITEL, "titel"),
+                attribute(VorgangAttribute.TITEL_STRING, "titel"),
                 attribute(VorgangAttribute.STATUS, BigInteger.TEN),
-                attribute(VorgangAttribute.BEARBEITUNGSSTATUS, "processing"),
+                attribute(VorgangAttribute.BEARBEITUNGSSTATUS_NAME, "processing"),
                 attribute(VorgangAttribute.ORIGINAL_MEDIUM, BigInteger.ONE),
                 attribute(VorgangAttribute.HINWEIS, "note")));
     }
 
     private static FabasoftAttribute attribute(final VorgangAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
     private FabasoftVorgangOutAdapter adapter() {

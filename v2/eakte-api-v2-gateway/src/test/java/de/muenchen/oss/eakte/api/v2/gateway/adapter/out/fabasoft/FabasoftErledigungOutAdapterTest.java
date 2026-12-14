@@ -69,8 +69,8 @@ class FabasoftErledigungOutAdapterTest {
         assertEquals(REQUEST.limit(), forwardedRequest.limit());
         assertEquals(REQUEST.query(), forwardedRequest.query());
         assertTrue(forwardedRequest.attributes().containsAll(REQUEST_ATTRIBUTES));
-        assertTrue(forwardedRequest.attributes().containsAll(DokumentAttribute.getReferences()));
-        assertTrue(forwardedRequest.attributes().containsAll(ErledigungAttribute.getReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(DokumentAttribute.getSearchReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(ErledigungAttribute.getSearchReferences()));
     }
 
     @Test
@@ -85,8 +85,8 @@ class FabasoftErledigungOutAdapterTest {
         assertEquals(Optional.of(erledigungMapper.toDomain(result)), actual);
         assertEquals("note", actual.orElseThrow().getHinweis());
         assertTrue(attributesCaptor.getValue().containsAll(REQUEST_ATTRIBUTES));
-        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getReferences()));
-        assertTrue(attributesCaptor.getValue().containsAll(ErledigungAttribute.getReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getSearchReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(ErledigungAttribute.getSearchReferences()));
     }
 
     @Test
@@ -98,30 +98,30 @@ class FabasoftErledigungOutAdapterTest {
                 .get(CONTEXT, ERLEDIGUNG_ID, Set.of());
 
         assertTrue(actual.isEmpty());
-        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getReferences()));
-        assertTrue(attributesCaptor.getValue().containsAll(ErledigungAttribute.getReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getSearchReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(ErledigungAttribute.getSearchReferences()));
     }
 
     private static ResultObject resultWithRequiredAttributes() {
         return new ResultObject("name", ERLEDIGUNG_ID, List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Outgoing"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:Outgoing"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, "access"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(ErledigungAttribute.BEZUG_EINGANGSDOKUMENT, "incoming-id"),
-                attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
+                attribute(DokumentAttribute.DOKUMENTENTYP_NAME, "letter"),
                 attribute(ErledigungAttribute.ANLAGEN_BESCHREIBUNG, "enclosures"),
                 new FabasoftAttribute(AttributeType.STRING, "custom.attribute", null, "value")));
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
     private static FabasoftAttribute attribute(final ErledigungAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 }

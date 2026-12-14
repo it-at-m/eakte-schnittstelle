@@ -36,14 +36,14 @@ public class FabasoftVorgangOutAdapter implements VorgangOutPort {
 
     @Override
     public List<VorgangResponse> search(final RequestContext context, final SearchRequest request) {
-        final SearchRequest enrichedRequest = request.addAttributes(VorgangAttribute.getReferences());
+        final SearchRequest enrichedRequest = request.addAttributes(VorgangAttribute.getSearchReferences());
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.VORGANG, enrichedRequest);
         return vorgangMapper.toDomain(result);
     }
 
     @Override
     public Optional<VorgangResponse> get(final RequestContext context, final String vorgangId, final Set<String> attributes) {
-        final Set<String> attributesWithDefault = AttributeHelper.combineAttributes(attributes, VorgangAttribute.getReferences());
+        final Set<String> attributesWithDefault = AttributeHelper.combineAttributes(attributes, VorgangAttribute.getSearchReferences());
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.VORGANG, vorgangId, attributesWithDefault);
         return result.map(vorgangMapper::toDomain);
     }
@@ -52,7 +52,7 @@ public class FabasoftVorgangOutAdapter implements VorgangOutPort {
     public List<VorgangResponse> searchBellowAkte(final RequestContext context, final String akteId, final SearchRequest request) {
         final String vorgangParentQuery = FabasoftAkteOutAdapter.getParentQuery(akteId);
         final SearchRequest enrichedRequest = request
-                .addAttributes(VorgangAttribute.getReferences())
+                .addAttributes(VorgangAttribute.getSearchReferences())
                 .concatQuery(vorgangParentQuery);
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.VORGANG, enrichedRequest);
         return vorgangMapper.toDomain(result);

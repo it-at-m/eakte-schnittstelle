@@ -26,7 +26,7 @@ public class FabasoftDokumentMapper {
     public DokumentResponse toDomain(final ResultObject result) {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
         final DokumentResponse.DokumentResponseBuilder<?, ?> builder = DokumentResponse.builder();
-        this.mapDokumentFields(builder, result, referenceValueMap, DokumentAttribute.getReferences());
+        this.mapDokumentFields(builder, result, referenceValueMap, DokumentAttribute.getSearchReferences());
         return builder.build();
     }
 
@@ -38,15 +38,15 @@ public class FabasoftDokumentMapper {
         builder
                 .id(result.coo())
                 .klasse(this.mapKlasse(referenceValueMap))
-                .vorgangId(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.VORGANG_ID.getReference(), String.class).orElse(null))
+                .vorgangId(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.VORGANG_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .titel(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.TITEL.getReference(), String.class).orElseThrow())
-                .betreff(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.BETREFF.getReference(), String.class).orElse(null))
-                .hinweis(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.HINWEIS.getReference(), String.class).orElse(null))
+                .titel(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.TITEL_STRING.getSearchReference(), String.class).orElseThrow())
+                .betreff(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
+                .hinweis(attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.HINWEIS.getSearchReference(), String.class).orElse(null))
                 .dokumententyp(
-                        attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.DOKUMENTENTYP.getReference(), String.class).orElse(null))
+                        attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.DOKUMENTENTYP_NAME.getSearchReference(), String.class).orElse(null))
                 .datum(
-                        attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.DATUM.getReference(), LocalDate.class).orElse(null))
+                        attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.DATUM.getSearchReference(), LocalDate.class).orElse(null))
                 .zugriffsdefinition(
                         defaultAttributeMapper.zugriffsdefinitionToText(
                                 attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.ZUGRIFFSDEFINITION.getReference(), String.class)
@@ -55,7 +55,8 @@ public class FabasoftDokumentMapper {
     }
 
     protected DokumentKlasse mapKlasse(final Map<String, List<Object>> referenceValueMap) {
-        final String referenceStr = attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.KLASSE.getReference(), String.class).orElse(null);
+        final String referenceStr = attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.KLASSE_REFERENCE.getSearchReference(), String.class)
+                .orElse(null);
         final FabasoftObjectType fabasoftType = FabasoftObjectType.fromFabasoftReference(referenceStr);
         return switch (fabasoftType) {
         case EINGANGSDOKUMENT -> DokumentKlasse.EINGANGSDOKUMENT;

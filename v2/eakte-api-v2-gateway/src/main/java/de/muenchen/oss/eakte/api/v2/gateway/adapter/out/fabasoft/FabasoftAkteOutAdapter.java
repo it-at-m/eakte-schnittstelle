@@ -10,9 +10,11 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.AttributeHelper;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.akte.AkteResponse;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -29,7 +31,7 @@ public class FabasoftAkteOutAdapter implements AkteOutPort {
     public List<AkteResponse> searchBellowAktenplan(final RequestContext context, final String aktenplaneintragId, final SearchRequest request) {
         final String akteParentQuery = FabasoftAktenplanOutAdapter.getParentQuery(aktenplaneintragId);
         final SearchRequest enrichedRequest = request
-                .addAttributes(AkteAttribute.getReferences())
+                .addAttributes(AkteAttribute.getSearchReferences())
                 .concatQuery(akteParentQuery);
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.AKTE, enrichedRequest);
         return akteMapper.toDomain(result);
@@ -37,14 +39,14 @@ public class FabasoftAkteOutAdapter implements AkteOutPort {
 
     @Override
     public List<AkteResponse> search(final RequestContext context, final SearchRequest request) {
-        final SearchRequest enrichedRequest = request.addAttributes(AkteAttribute.getReferences());
+        final SearchRequest enrichedRequest = request.addAttributes(AkteAttribute.getSearchReferences());
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.AKTE, enrichedRequest);
         return akteMapper.toDomain(result);
     }
 
     @Override
     public Optional<AkteResponse> get(final RequestContext context, final String akteId, final Set<String> attributes) {
-        final Set<String> attributesWithDefault = AttributeHelper.combineAttributes(attributes, AkteAttribute.getReferences());
+        final Set<String> attributesWithDefault = AttributeHelper.combineAttributes(attributes, AkteAttribute.getSearchReferences());
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.AKTE, akteId, attributesWithDefault);
         return result.map(akteMapper::toDomain);
     }

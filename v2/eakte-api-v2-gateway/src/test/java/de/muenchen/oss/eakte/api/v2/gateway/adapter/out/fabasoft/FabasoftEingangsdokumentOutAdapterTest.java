@@ -68,8 +68,8 @@ class FabasoftEingangsdokumentOutAdapterTest {
         assertEquals(REQUEST.limit(), forwardedRequest.limit());
         assertEquals(REQUEST.query(), forwardedRequest.query());
         assertTrue(forwardedRequest.attributes().containsAll(REQUEST_ATTRIBUTES));
-        assertTrue(forwardedRequest.attributes().containsAll(DokumentAttribute.getReferences()));
-        assertTrue(forwardedRequest.attributes().containsAll(EingangsdokumentAttribute.getReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(DokumentAttribute.getSearchReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(EingangsdokumentAttribute.getSearchReferences()));
     }
 
     @Test
@@ -83,8 +83,8 @@ class FabasoftEingangsdokumentOutAdapterTest {
 
         assertEquals(Optional.of(eingangsdokumentMapper.toDomain(result)), actual);
         assertTrue(attributesCaptor.getValue().containsAll(REQUEST_ATTRIBUTES));
-        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getReferences()));
-        assertTrue(attributesCaptor.getValue().containsAll(EingangsdokumentAttribute.getReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getSearchReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(EingangsdokumentAttribute.getSearchReferences()));
     }
 
     @Test
@@ -96,18 +96,18 @@ class FabasoftEingangsdokumentOutAdapterTest {
                 .get(CONTEXT, EINGANGSDOKUMENT_ID, Set.of());
 
         assertTrue(actual.isEmpty());
-        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getReferences()));
-        assertTrue(attributesCaptor.getValue().containsAll(EingangsdokumentAttribute.getReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(DokumentAttribute.getSearchReferences()));
+        assertTrue(attributesCaptor.getValue().containsAll(EingangsdokumentAttribute.getSearchReferences()));
     }
 
     private static ResultObject resultWithRequiredAttributes() {
         return new ResultObject("name", EINGANGSDOKUMENT_ID, List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Incoming"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:Incoming"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
-                attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
+                attribute(DokumentAttribute.DOKUMENTENTYP_NAME, "letter"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, "access"),
                 attribute(EingangsdokumentAttribute.FREMDES_GESCHAEFTSZEICHEN, "external-reference"),
@@ -115,10 +115,10 @@ class FabasoftEingangsdokumentOutAdapterTest {
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
     private static FabasoftAttribute attribute(final EingangsdokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 }

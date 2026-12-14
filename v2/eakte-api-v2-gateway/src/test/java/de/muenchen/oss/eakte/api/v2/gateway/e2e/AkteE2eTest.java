@@ -78,8 +78,8 @@ public class AkteE2eTest extends AkteE2eSupport {
                     .andExpect(jsonPath("$.elemente[0].titel").value("titel"))
                     .andExpect(jsonPath("$.elemente[0].betreff").value("subject"))
                     .andExpect(jsonPath("$.elemente[0].zugriffsdefinition")
-                            .value("acl"))
-                    .andExpect(jsonPath("$.elemente[0].zugriffsdefinitionVorgang").value("acl-procedure"))
+                            .value("Standard Zugriffsdefinition für Dokumente"))
+                    .andExpect(jsonPath("$.elemente[0].zugriffsdefinitionVorgang").value("Zugriffsdefinition zur Vorgangsbearbeitung"))
                     .andExpect(jsonPath("$.elemente[0].weitereEigenschaften[?(@.reference=='custom.attribute')].value")
                             .value("custom-value"));
 
@@ -147,8 +147,8 @@ public class AkteE2eTest extends AkteE2eSupport {
                     .andExpect(jsonPath("$.name").value("name"))
                     .andExpect(jsonPath("$.titel").value("titel"))
                     .andExpect(jsonPath("$.betreff").value("subject"))
-                    .andExpect(jsonPath("$.zugriffsdefinition").value("acl"))
-                    .andExpect(jsonPath("$.zugriffsdefinitionVorgang").value("acl-procedure"))
+                    .andExpect(jsonPath("$.zugriffsdefinition").value("Standard Zugriffsdefinition für Dokumente"))
+                    .andExpect(jsonPath("$.zugriffsdefinitionVorgang").value("Zugriffsdefinition zur Vorgangsbearbeitung"))
                     .andExpect(jsonPath("$.weitereEigenschaften[?(@.reference=='custom.attribute')].value")
                             .value("custom-value"));
 

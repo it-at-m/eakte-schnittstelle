@@ -39,10 +39,10 @@ public class AkteE2eSupport extends FabasoftE2eSupport {
                       <urn:objaddress>COO.1.2.3</urn:objaddress>
                       <urn:attrlist>
                         <urn:OBJECT urn:reference="ELAKGOV@1.1001:apentry" urn:index="1">subjectArea-id</urn:OBJECT>
-                        <urn:STRING urn:reference="COOELAK@1.1001:objmlname.langstring" urn:index="1">titel</urn:STRING>
+                        <urn:STRING urn:reference="COOELAK@1.1001:objmlname.COOSYSTEM@1.1:langstring" urn:index="1">titel</urn:STRING>
                         <urn:STRING urn:reference="COOELAK@1.1001:filesubj" urn:index="1">subject</urn:STRING>
-                        <urn:STRING urn:reference="FSCFOLIO@1.1001:objaccdef.name" urn:index="1">acl</urn:STRING>
-                        <urn:STRING urn:reference="CFGBAYERN@15.1400:procedureaccessdefinition" urn:index="1">acl-procedure</urn:STRING>
+                        <urn:OBJECT urn:reference="FSCFOLIO@1.1001:objaccdef" urn:index="1">COO.1.1001.1.182601</urn:OBJECT>
+                        <urn:OBJECT urn:reference="CFGBAYERN@15.1400:procedureaccessdefinition" urn:index="1">COO.15.1001.1.100514</urn:OBJECT>
                         <urn:STRING urn:reference="custom.attribute" urn:index="1">custom-value</urn:STRING>
                       </urn:attrlist>
                     </urn:object>

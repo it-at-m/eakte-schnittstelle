@@ -23,8 +23,8 @@ abstract class SchriftstueckE2eSupport extends FabasoftE2eSupport {
                       <urn:attrlist>
                         <urn:OBJECT urn:reference="COOELAK@1.1001:referrednumber" urn:index="1">COO.1.2.3</urn:OBJECT>
                         <urn:STRING urn:reference="COOELAK@1.1001:filesubj" urn:index="1">subject</urn:STRING>
-                        <urn:STRING urn:reference="COOSYSTEM@1.1:content.contextension" urn:index="1">pdf</urn:STRING>
-                        <urn:INTEGER urn:reference="COOSYSTEM@1.1:content.contsize" urn:index="1">1234</urn:INTEGER>
+                        <urn:STRING urn:reference="COOSYSTEM@1.1:content.COOSYSTEM@1.1:contextension" urn:index="1">pdf</urn:STRING>
+                        <urn:INTEGER urn:reference="COOSYSTEM@1.1:content.COOSYSTEM@1.1:contsize" urn:index="1">1234</urn:INTEGER>
                         <urn:STRING urn:reference="custom.attribute" urn:index="1">custom-value</urn:STRING>
                       </urn:attrlist>
                     </urn:object>
