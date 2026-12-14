@@ -6,6 +6,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.EAkteTimeoutExcepti
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import jakarta.xml.ws.WebServiceException;
 import java.net.http.HttpConnectTimeoutException;
+import java.net.http.HttpTimeoutException;
 import java.util.concurrent.Callable;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -69,6 +70,7 @@ public class FabasoftRequestHandler {
             yield new EAkteResponseException(httpStatus, code, sf.getMessage(), e);
         }
         case HttpConnectTimeoutException ignored -> new EAkteTimeoutException(e);
+        case HttpTimeoutException ignored -> new EAkteTimeoutException(e);
         case null, default -> fallbackEx(name, e);
         };
     }
