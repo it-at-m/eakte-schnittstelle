@@ -45,3 +45,9 @@ components:
           type: string
         name:
           type: string
+
+    WeitereEigenschaftenMap:
+      type: object
+      description: Map von DfV-Attributreferenzen auf die jeweiligen Attributwerte.
+      additionalProperties:
+        type: object

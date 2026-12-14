@@ -348,6 +348,54 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+    patch:
+      tags:
+        - Vorgang
+      summary: Vorgang aktualisieren
+      description: Aktualisiert nur die im Request angegebenen Attribute. Bei weitereEigenschaften werden nur die angegebenen Attributreferenzen aktualisiert.
+      operationId: PatchVorgang
+      parameters:
+        - in: path
+          name: vorgangId
+          schema:
+            type: string
+          required: true
+        - $ref: '#/components/parameters/LoginName'
+        - $ref: '#/components/parameters/Stelle'
+        - $ref: '#/components/parameters/Organisationseinheit'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchVorgang'
+      responses:
+        '200':
+          description: Vorgang wurde aktualisiert.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vorgang'
+        '400':
+          description: Aufruf ans DMS ist gescheitert. Im Body sind Details enthalten.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Falsche oder fehlende Anmeldeinformationen.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Vorgang konnte nicht gefunden werden.
+        '500':
+          description: Ein unerwarteter Fehler innerhalb der EAI ist aufgetreten.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /api/v2/vorgaenge/{vorgangId}/dokumente:
     get:
       tags:
@@ -1000,13 +1048,6 @@ components:
           type: string
     BaseVorgang:
       type: object
-      required:
-        - titel
-        - originalMedium
-        - status
-        - bearbeitungsstatus
-        - zugriffsdefinition
-        - weitereEigenschaften
       properties:
         titel:
           type: string
@@ -1027,11 +1068,13 @@ components:
       type: object
       required:
         - id
+        - titel
         - name
+        - originalMedium
         - status
         - bearbeitungsstatus
-        - eigenschaftenMap
-        - eigenschaftenListe
+        - zugriffsdefinition
+        - weitereEigenschaften
       allOf:
         - $ref: '#/components/schemas/BaseVorgang'
       properties:
@@ -1065,13 +1108,22 @@ components:
           description: Liste von Vorgängen
           items:
             $ref: '#/components/schemas/Vorgang'
+    WeitereEigenschaftenMap:
+      type: object
+      description: Map von DfV-Attributreferenzen auf die jeweiligen Attributwerte.
+      additionalProperties:
+        type: object
     CreateVorgang:
       type: object
+      required:
+        - titel
       allOf:
         - $ref: '#/components/schemas/BaseVorgang'
       properties:
         dfvId:
           type: string
+        weitereEigenschaften:
+          $ref: '#/components/schemas/WeitereEigenschaftenMap'
     CreateVorgangResponse:
       type: object
       required:
@@ -1079,7 +1131,14 @@ components:
       properties:
         id:
           type: string
-    DokumentBase:
+    PatchVorgang:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/BaseVorgang'
+      properties:
+        weitereEigenschaften:
+          $ref: '#/components/schemas/WeitereEigenschaftenMap'
+    BaseDokument:
       type: object
       required:
         - titel
@@ -1101,7 +1160,7 @@ components:
     Dokument:
       type: object
       allOf:
-        - $ref: '#/components/schemas/DokumentBase'
+        - $ref: '#/components/schemas/BaseDokument'
       required:
         - klasse
         - id

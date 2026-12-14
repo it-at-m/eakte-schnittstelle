@@ -1,6 +1,6 @@
 components:
   schemas:
-    DokumentBase:
+    BaseDokument:
       type: object
       required:
         - titel
@@ -23,7 +23,7 @@ components:
     Dokument:
       type: object
       allOf:
-        - $ref: '#/components/schemas/DokumentBase'
+        - $ref: '#/components/schemas/BaseDokument'
       required:
         - klasse
         - id

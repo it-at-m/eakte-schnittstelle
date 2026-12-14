@@ -45,3 +45,54 @@ get:
         application/json:
           schema:
             $ref: '_GlobaleDatentypen.yaml#/components/schemas/ErrorResponse'
+
+patch:
+  tags:
+    - Vorgang
+  summary: Vorgang aktualisieren
+  description: >-
+    Aktualisiert nur die im Request angegebenen Attribute. Bei weitereEigenschaften
+    werden nur die angegebenen Attributreferenzen aktualisiert.
+  operationId: PatchVorgang
+  parameters:
+    - in: path
+      name: vorgangId
+      schema:
+        type: string
+      required: true
+    - $ref: '_HttpStandardParameter.yaml#/components/parameters/LoginName'
+    - $ref: '_HttpStandardParameter.yaml#/components/parameters/Stelle'
+    - $ref: '_HttpStandardParameter.yaml#/components/parameters/Organisationseinheit'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: 'Vorgaenge_Datentypen.yaml#/components/schemas/PatchVorgang'
+  responses:
+    '200':
+      description: Vorgang wurde aktualisiert.
+      content:
+        application/json:
+          schema:
+            $ref: 'Vorgaenge_Datentypen.yaml#/components/schemas/Vorgang'
+    '400':
+      description: Aufruf ans DMS ist gescheitert. Im Body sind Details enthalten.
+      content:
+        application/json:
+          schema:
+            $ref: '_GlobaleDatentypen.yaml#/components/schemas/ErrorResponse'
+    '401':
+      description: Falsche oder fehlende Anmeldeinformationen.
+      content:
+        application/json:
+          schema:
+            $ref: '_GlobaleDatentypen.yaml#/components/schemas/ErrorResponse'
+    '404':
+      description: Vorgang konnte nicht gefunden werden.
+    '500':
+      description: Ein unerwarteter Fehler innerhalb der EAI ist aufgetreten.
+      content:
+        application/json:
+          schema:
+            $ref: '_GlobaleDatentypen.yaml#/components/schemas/ErrorResponse'

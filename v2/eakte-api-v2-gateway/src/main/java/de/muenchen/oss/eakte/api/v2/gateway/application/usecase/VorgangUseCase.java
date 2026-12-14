@@ -8,6 +8,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.model.ObjectType;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import java.util.List;
 import java.util.Optional;
@@ -43,5 +44,16 @@ public class VorgangUseCase implements VorgangInPort {
     @Override
     public String createAkteVorgang(final RequestContext requestContext, final CreateVorgangRequest vorgang) {
         return vorgangOutPort.createAkteVorgang(requestContext, vorgang);
+    }
+
+    @Override
+    public Optional<VorgangResponse> updateVorgang(
+            final RequestContext requestContext,
+            final String vorgangId,
+            final UpdateVorgangRequest vorgang) {
+        if (!vorgangOutPort.updateVorgang(requestContext, vorgangId, vorgang)) {
+            return Optional.empty();
+        }
+        return get(requestContext, vorgangId, Set.of());
     }
 }

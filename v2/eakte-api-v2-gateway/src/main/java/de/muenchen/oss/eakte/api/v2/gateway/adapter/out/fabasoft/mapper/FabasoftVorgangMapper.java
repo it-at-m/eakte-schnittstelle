@@ -5,6 +5,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultOb
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangStatus;
@@ -33,6 +34,27 @@ public abstract class FabasoftVorgangMapper {
 
     public GenericWriteObject toCreateWriteObject(final String vorgangId, final CreateVorgangRequest request) {
         final GenericWriteObject writeObject = new GenericWriteObject(vorgangId);
+        if (request.originalMedium() != null) {
+            writeObject.setEnum(VorgangAttribute.ORIGINAL_MEDIUM, mapOriginalMedium(request.originalMedium()));
+        }
+        if (request.zugriffsdefinition() != null) {
+            writeObject.setObject(VorgangAttribute.ZUGRIFFSDEFINITION, defaultAttributeMapper.zugriffsdefinitionToId(request.zugriffsdefinition()));
+        }
+        if (request.hinweis() != null) {
+            writeObject.setString(VorgangAttribute.HINWEIS, request.hinweis());
+        }
+        // TODO dfv
+        return writeObject;
+    }
+
+    public GenericWriteObject toUpdateWriteObject(final String vorgangId, final UpdateVorgangRequest request) {
+        final GenericWriteObject writeObject = new GenericWriteObject(vorgangId);
+        if (request.titel() != null) {
+            writeObject.setMlNameDe(request.titel());
+        }
+        if (request.betreff() != null) {
+            writeObject.setStringListAsString(VorgangAttribute.BETREFF, request.betreff());
+        }
         if (request.originalMedium() != null) {
             writeObject.setEnum(VorgangAttribute.ORIGINAL_MEDIUM, mapOriginalMedium(request.originalMedium()));
         }
