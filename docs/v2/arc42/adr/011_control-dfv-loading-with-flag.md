@@ -19,8 +19,8 @@ The alternatives are:
 
 ## Decision
 
-Use a `load-dfv` flag to control DfV loading for reads. The flag replaces the previous DfV attribute-list input. 
-When enabled, DfV value types are loaded. 
+Use a `load-dfv` flag to control DfV loading for reads. The flag replaces the previous DfV attribute-list input.
+When enabled, DfV value types are loaded.
 When disabled, DfV data is not loaded for the read, reducing performance overhead.
 The default value should be `false` because of performance optimization.
 
