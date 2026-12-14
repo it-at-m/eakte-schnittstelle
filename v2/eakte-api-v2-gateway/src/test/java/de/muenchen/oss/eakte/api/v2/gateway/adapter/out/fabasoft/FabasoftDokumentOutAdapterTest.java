@@ -77,7 +77,8 @@ class FabasoftDokumentOutAdapterTest {
                 attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Incoming"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang-id"),
                 attribute(DokumentAttribute.TITEL, "titel"),
-                attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2))));
+                attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
+                attribute(DokumentAttribute.ZUGRIFFSDEFINITION, "access")));
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
