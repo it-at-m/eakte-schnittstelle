@@ -13,3 +13,4 @@ Each ADR describes the context, decision and consequences to make all decisions 
 - [007 - Polymorphic Parent References (DEPRECATED)](./adr/007_polymorph-parent-references.md)
 - [008 - Document Resources vs Subtype Resources](./adr/008_document-vs-subtype-resources.md)
 - [010 - Group Outbound Adapters by External System](./adr/010_outbound-adapter-organization.md)
+- [011 - Control DfV Loading with a Flag](./adr/011_control-dfv-loading-with-flag.md)

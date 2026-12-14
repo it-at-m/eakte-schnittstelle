@@ -1,7 +1,7 @@
 # 009 - Role and OU Mapping
 
 Status: Accepted
-Date: 2026-09-
+Date: 2026-09
 
 ## Context
 

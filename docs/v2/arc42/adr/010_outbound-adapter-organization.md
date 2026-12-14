@@ -1,7 +1,7 @@
 # 010 - Group Outbound Adapters by External System
 
-Status:
-Date:
+Status: Accepted
+Date: 2026-12-03
 
 ## Context
 
