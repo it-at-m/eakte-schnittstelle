@@ -52,7 +52,6 @@ class DokumenteE2ETest extends DokumenteE2eSupport {
                     .andExpect(jsonPath("$.elemente[0].datum").value("2025-01-02"))
                     .andExpect(jsonPath("$.elemente[0].zugriffsdefinition")
                             .value("Standard Zugriffsdefinition für Dokumente"))
-                    .andExpect(jsonPath("$.elemente[0].organisationseinheit").value("ou"))
                     .andExpect(jsonPath("$.elemente[0].weitereEigenschaften[?(@.reference=='custom.attribute')].value")
                             .value("custom-value"));
 

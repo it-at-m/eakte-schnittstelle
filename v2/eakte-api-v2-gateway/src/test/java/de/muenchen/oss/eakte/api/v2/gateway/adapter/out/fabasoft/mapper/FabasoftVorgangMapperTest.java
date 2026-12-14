@@ -29,7 +29,6 @@ class FabasoftVorgangMapperTest {
                 attribute(VorgangAttribute.STATUS, BigInteger.valueOf(30)),
                 attribute(VorgangAttribute.BEARBEITUNGSSTATUS, "processing"),
                 attribute(VorgangAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                attribute(VorgangAttribute.ORGANISATIONSEINHEIT, "ou"),
                 attribute(VorgangAttribute.ORIGINAL_MEDIUM, BigInteger.valueOf(2)),
                 new FabasoftAttribute(AttributeType.STRING, "custom", null, "value")));
 
@@ -45,7 +44,6 @@ class FabasoftVorgangMapperTest {
         assertEquals(VorgangStatus.ABGESCHLOSSEN, mapped.status());
         assertEquals("processing", mapped.bearbeitungsstatus());
         assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT, mapped.zugriffsdefinition());
-        assertEquals("ou", mapped.organisationseinheit());
         assertEquals(List.of(new Attribute("custom", "value")), mapped.weitereEigenschaften());
     }
 
@@ -73,7 +71,6 @@ class FabasoftVorgangMapperTest {
                 attribute(VorgangAttribute.TITEL, "titel"),
                 attribute(VorgangAttribute.STATUS, BigInteger.TEN),
                 attribute(VorgangAttribute.BEARBEITUNGSSTATUS, "processing"),
-                attribute(VorgangAttribute.ORGANISATIONSEINHEIT, "ou"),
                 attribute(VorgangAttribute.ORIGINAL_MEDIUM, BigInteger.ONE)));
     }
 

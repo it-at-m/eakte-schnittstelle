@@ -16,7 +16,6 @@ public enum VorgangAttribute {
     STATUS("FSCFOLIO@1.1001:objdocstate", AttributeType.ENUM),
     BEARBEITUNGSSTATUS("FSCFOLIO@1.1001:bostate.name", AttributeType.STRING),
     ZUGRIFFSDEFINITION("FSCFOLIO@1.1001:objaccdef", AttributeType.OBJECT),
-    ORGANISATIONSEINHEIT("COOSYSTEM@1.1:objowngroup.name", AttributeType.STRING),
     ORIGINAL_MEDIUM("COOELAK@1.1001:filetype", AttributeType.ENUM);
 
     private final String reference;

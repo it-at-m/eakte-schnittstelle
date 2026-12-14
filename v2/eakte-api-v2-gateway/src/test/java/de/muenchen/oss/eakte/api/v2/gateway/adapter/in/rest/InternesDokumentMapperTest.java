@@ -25,7 +25,6 @@ class InternesDokumentMapperTest {
                 .betreff("subject")
                 .hinweis("note")
                 .zugriffsdefinition("access")
-                .organisationseinheit("ou")
                 .weitereEigenschaften(List.of(new Attribute("custom", "value")))
                 .datum(LocalDate.of(2025, 1, 2))
                 .dokumententyp("letter")
@@ -42,7 +41,6 @@ class InternesDokumentMapperTest {
         assertEquals("subject", result.getBetreff());
         assertEquals("note", result.getHinweis());
         assertEquals("access", result.getZugriffsdefinition());
-        assertEquals("ou", result.getOrganisationseinheit());
         assertEquals("custom", result.getWeitereEigenschaften().getFirst().getReference());
         assertEquals("value", result.getWeitereEigenschaften().getFirst().getValue());
         assertEquals("2025-01-02", result.getDatum());

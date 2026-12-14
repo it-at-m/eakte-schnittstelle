@@ -52,7 +52,6 @@ class InternesDokumentE2ETest extends InternesDokumentE2eSupport {
                     .andExpect(jsonPath("$.elemente[0].hinweis").value("internal note"))
                     .andExpect(jsonPath("$.elemente[0].zugriffsdefinition")
                             .value(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT))
-                    .andExpect(jsonPath("$.elemente[0].organisationseinheit").value("ou"))
                     .andExpect(jsonPath("$.elemente[0].datum").value("2025-01-02"))
                     .andExpect(jsonPath("$.elemente[0].dokumententyp").value("letter"))
                     .andExpect(jsonPath("$.elemente[0].anlagenBeschreibung").value("additional enclosure"))

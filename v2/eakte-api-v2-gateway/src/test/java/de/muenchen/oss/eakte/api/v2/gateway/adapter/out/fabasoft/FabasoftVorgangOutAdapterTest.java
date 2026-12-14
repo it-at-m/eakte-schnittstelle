@@ -180,7 +180,6 @@ class FabasoftVorgangOutAdapterTest {
                 attribute(VorgangAttribute.TITEL, "titel"),
                 attribute(VorgangAttribute.STATUS, BigInteger.TEN),
                 attribute(VorgangAttribute.BEARBEITUNGSSTATUS, "processing"),
-                attribute(VorgangAttribute.ORGANISATIONSEINHEIT, "ou"),
                 attribute(VorgangAttribute.ORIGINAL_MEDIUM, BigInteger.ONE),
                 attribute(VorgangAttribute.HINWEIS, "note")));
     }
