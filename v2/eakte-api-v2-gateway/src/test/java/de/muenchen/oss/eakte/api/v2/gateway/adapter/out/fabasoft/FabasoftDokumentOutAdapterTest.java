@@ -78,8 +78,7 @@ class FabasoftDokumentOutAdapterTest {
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang-id"),
                 attribute(DokumentAttribute.TITEL, "titel"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
-                attribute(DokumentAttribute.ZUGRIFFSDEFINITION, "access"),
-                attribute(DokumentAttribute.ORGANISATIONSEINHEIT, "ou")));
+                attribute(DokumentAttribute.ZUGRIFFSDEFINITION, "access")));
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {

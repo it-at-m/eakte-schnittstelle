@@ -34,7 +34,6 @@ class FabasoftInternesDokumentMapperTest {
         assertEquals("name", mapped.getName());
         assertEquals("subject", mapped.getBetreff());
         assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT, mapped.getZugriffsdefinition());
-        assertEquals("ou", mapped.getOrganisationseinheit());
         assertEquals(LocalDate.of(2025, 1, 2), mapped.getDatum());
         assertEquals("letter", mapped.getDokumententyp());
         assertEquals("additional enclosure", mapped.getAnlagenBeschreibung());
@@ -57,7 +56,6 @@ class FabasoftInternesDokumentMapperTest {
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                attribute(DokumentAttribute.ORGANISATIONSEINHEIT, "ou"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
                 attribute(InternesDokumentAttribute.ANLAGEN_BESCHREIBUNG, "additional enclosure"),

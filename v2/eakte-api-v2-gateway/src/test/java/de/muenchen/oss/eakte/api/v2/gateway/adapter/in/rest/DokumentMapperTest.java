@@ -25,7 +25,6 @@ class DokumentMapperTest {
                 .hinweis("note")
                 .dokumententyp("letter")
                 .zugriffsdefinition("access")
-                .organisationseinheit("ou")
                 .weitereEigenschaften(List.of(new Attribute("custom", "value")))
                 .build();
 
@@ -40,7 +39,6 @@ class DokumentMapperTest {
         assertEquals("note", result.getHinweis());
         assertEquals("letter", result.getDokumententyp());
         assertEquals("access", result.getZugriffsdefinition());
-        assertEquals("ou", result.getOrganisationseinheit());
         assertEquals("custom", result.getWeitereEigenschaften().getFirst().getReference());
     }
 

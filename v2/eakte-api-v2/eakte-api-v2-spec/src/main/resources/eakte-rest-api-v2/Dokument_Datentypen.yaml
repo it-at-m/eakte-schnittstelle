@@ -19,8 +19,6 @@ components:
           type: string
         zugriffsdefinition:
           type: string
-        organisationseinheit:
-          type: string
 
     Dokument:
       type: object

@@ -56,7 +56,6 @@ class VorgangE2ETest extends VorgangE2eSupport {
                     .andExpect(jsonPath("$.elemente[0].bearbeitungsstatus").value("processing"))
                     .andExpect(jsonPath("$.elemente[0].zugriffsdefinition")
                             .value("Standard Zugriffsdefinition für Dokumente"))
-                    .andExpect(jsonPath("$.elemente[0].organisationseinheit").value("ou"))
                     .andExpect(jsonPath("$.elemente[0].weitereEigenschaften[?(@.reference=='custom.attribute')].value")
                             .value("custom-value"));
 
@@ -129,7 +128,6 @@ class VorgangE2ETest extends VorgangE2eSupport {
                     .andExpect(jsonPath("$.bearbeitungsstatus").value("processing"))
                     .andExpect(jsonPath("$.zugriffsdefinition")
                             .value("Standard Zugriffsdefinition für Dokumente"))
-                    .andExpect(jsonPath("$.organisationseinheit").value("ou"))
                     .andExpect(jsonPath("$.weitereEigenschaften[?(@.reference=='custom.attribute')].value")
                             .value("custom-value"));
 

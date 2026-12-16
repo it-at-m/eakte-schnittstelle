@@ -28,7 +28,6 @@ class FabasoftDokumentMapperTest {
                 attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                attribute(DokumentAttribute.ORGANISATIONSEINHEIT, "ou"),
                 new FabasoftAttribute(AttributeType.STRING, "custom", null, "value")));
 
         final DokumentResponse mapped = mapper.toDomain(result);
@@ -43,7 +42,6 @@ class FabasoftDokumentMapperTest {
         assertEquals("letter", mapped.getDokumententyp());
         assertEquals(LocalDate.of(2025, 1, 2), mapped.getDatum());
         assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT, mapped.getZugriffsdefinition());
-        assertEquals("ou", mapped.getOrganisationseinheit());
         assertEquals(List.of(new Attribute("custom", "value")), mapped.getWeitereEigenschaften());
     }
 
@@ -53,8 +51,7 @@ class FabasoftDokumentMapperTest {
                 attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Incoming"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
                 attribute(DokumentAttribute.TITEL, "titel"),
-                attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                attribute(DokumentAttribute.ORGANISATIONSEINHEIT, "ou")));
+                attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID)));
 
         assertEquals(List.of(mapper.toDomain(result)), mapper.toDomain(List.of(result)));
     }

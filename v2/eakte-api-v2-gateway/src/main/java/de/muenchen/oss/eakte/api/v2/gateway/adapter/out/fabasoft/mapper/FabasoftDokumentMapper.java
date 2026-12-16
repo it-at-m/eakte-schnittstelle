@@ -51,8 +51,6 @@ public class FabasoftDokumentMapper {
                         defaultAttributeMapper.zugriffsdefinitionToText(
                                 attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.ZUGRIFFSDEFINITION.getReference(), String.class)
                                         .orElseThrow()))
-                .organisationseinheit(
-                        attributeMapper.getTypedSingle(referenceValueMap, DokumentAttribute.ORGANISATIONSEINHEIT.getReference(), String.class).orElseThrow())
                 .weitereEigenschaften(attributeMapper.toDomain(result.attributes(), attributes));
     }
 

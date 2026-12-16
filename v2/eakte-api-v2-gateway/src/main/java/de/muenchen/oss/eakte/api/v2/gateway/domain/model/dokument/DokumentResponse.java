@@ -25,6 +25,5 @@ public class DokumentResponse {
     private final String dokumententyp;
     private final LocalDate datum;
     private final String zugriffsdefinition;
-    private final String organisationseinheit;
     private final List<Attribute> weitereEigenschaften;
 }

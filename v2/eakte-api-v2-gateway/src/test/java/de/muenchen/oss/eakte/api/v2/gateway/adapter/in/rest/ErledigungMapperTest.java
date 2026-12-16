@@ -24,7 +24,6 @@ class ErledigungMapperTest {
                 .betreff("subject")
                 .hinweis("note")
                 .zugriffsdefinition("access")
-                .organisationseinheit("ou")
                 .weitereEigenschaften(List.of(new Attribute("custom", "value")))
                 .bezugEingangsdokument("incoming-id")
                 .dokumententyp("letter")
@@ -41,7 +40,6 @@ class ErledigungMapperTest {
         assertEquals("subject", result.getBetreff());
         assertEquals("note", result.getHinweis());
         assertEquals("access", result.getZugriffsdefinition());
-        assertEquals("ou", result.getOrganisationseinheit());
         assertEquals("custom", result.getWeitereEigenschaften().getFirst().getReference());
         assertEquals("incoming-id", result.getBezugEingangsdokument());
         assertEquals("letter", result.getDokumententyp());

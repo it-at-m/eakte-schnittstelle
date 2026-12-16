@@ -35,7 +35,6 @@ class FabasoftErledigungMapperTest {
         assertEquals("subject", mapped.getBetreff());
         assertEquals("note", mapped.getHinweis());
         assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT, mapped.getZugriffsdefinition());
-        assertEquals("ou", mapped.getOrganisationseinheit());
         assertEquals("incoming-id", mapped.getBezugEingangsdokument());
         assertEquals("letter", mapped.getDokumententyp());
         assertEquals(LocalDate.of(2025, 1, 2), mapped.getDatum());
@@ -58,7 +57,6 @@ class FabasoftErledigungMapperTest {
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                attribute(DokumentAttribute.ORGANISATIONSEINHEIT, "ou"),
                 attribute(ErledigungAttribute.BEZUG_EINGANGSDOKUMENT, "incoming-id"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),

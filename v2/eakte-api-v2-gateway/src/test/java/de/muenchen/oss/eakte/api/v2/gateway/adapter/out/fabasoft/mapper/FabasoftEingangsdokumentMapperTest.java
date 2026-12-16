@@ -35,7 +35,6 @@ class FabasoftEingangsdokumentMapperTest {
         assertEquals("subject", mapped.getBetreff());
         assertEquals("letter", mapped.getDokumententyp());
         assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT, mapped.getZugriffsdefinition());
-        assertEquals("ou", mapped.getOrganisationseinheit());
         assertEquals("external-reference", mapped.getFremdesGeschaeftszeichen());
         assertEquals(LocalDate.of(2025, 1, 2), mapped.getDatum());
         assertEquals("note", mapped.getHinweis());
@@ -59,7 +58,6 @@ class FabasoftEingangsdokumentMapperTest {
                 attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                attribute(DokumentAttribute.ORGANISATIONSEINHEIT, "ou"),
                 attribute(EingangsdokumentAttribute.FREMDES_GESCHAEFTSZEICHEN, "external-reference"),
                 new FabasoftAttribute(AttributeType.STRING, "custom", null, "value")));
     }

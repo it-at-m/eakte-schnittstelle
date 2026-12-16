@@ -53,7 +53,6 @@ class ErledigungE2ETest extends ErledigungE2eSupport {
                     .andExpect(jsonPath("$.elemente[0].datum").value("2025-01-02"))
                     .andExpect(jsonPath("$.elemente[0].zugriffsdefinition")
                             .value(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT))
-                    .andExpect(jsonPath("$.elemente[0].organisationseinheit").value("ou"))
                     .andExpect(jsonPath("$.elemente[0].bezugEingangsdokument").value("COO.7.8.9"))
                     .andExpect(jsonPath("$.elemente[0].dokumententyp").value("letter"))
                     .andExpect(jsonPath("$.elemente[0].anlagenBeschreibung").value("additional enclosure"))

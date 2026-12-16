@@ -72,8 +72,6 @@ public abstract class FabasoftVorgangMapper {
                         defaultAttributeMapper.zugriffsdefinitionToText(
                                 attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.ZUGRIFFSDEFINITION.getReference(), String.class)
                                         .orElse(null)))
-                .organisationseinheit(
-                        attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.ORGANISATIONSEINHEIT.getReference(), String.class).orElseThrow())
                 .weitereEigenschaften(attributeMapper.toDomain(result.attributes(), VorgangAttribute.getReferences()))
                 .build();
     }

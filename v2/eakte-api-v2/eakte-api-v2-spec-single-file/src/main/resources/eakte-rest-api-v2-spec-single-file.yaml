@@ -1006,7 +1006,6 @@ components:
         - status
         - bearbeitungsstatus
         - zugriffsdefinition
-        - organisationseinheit
         - weitereEigenschaften
       properties:
         titel:
@@ -1031,7 +1030,6 @@ components:
         - name
         - status
         - bearbeitungsstatus
-        - organisationseinheit
         - eigenschaftenMap
         - eigenschaftenListe
       allOf:
@@ -1052,8 +1050,6 @@ components:
             - Storniert
             - Archiviert
         bearbeitungsstatus:
-          type: string
-        organisationseinheit:
           type: string
         weitereEigenschaften:
           type: array
@@ -1101,8 +1097,6 @@ components:
         datum:
           type: string
         zugriffsdefinition:
-          type: string
-        organisationseinheit:
           type: string
     Dokument:
       type: object

@@ -16,6 +16,5 @@ public record VorgangResponse(
         VorgangStatus status,
         String bearbeitungsstatus,
         String zugriffsdefinition,
-        String organisationseinheit,
         List<Attribute> weitereEigenschaften) {
 }

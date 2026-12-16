@@ -28,7 +28,6 @@ class VorgangMapperTest {
                 .status(VorgangStatus.ABGESCHLOSSEN)
                 .bearbeitungsstatus("processing")
                 .zugriffsdefinition("access")
-                .organisationseinheit("ou")
                 .weitereEigenschaften(List.of(new Attribute("custom", "value")))
                 .build();
 
@@ -43,7 +42,6 @@ class VorgangMapperTest {
         assertEquals(Vorgang.StatusEnum.ABGESCHLOSSEN, result.getStatus());
         assertEquals("processing", result.getBearbeitungsstatus());
         assertEquals("access", result.getZugriffsdefinition());
-        assertEquals("ou", result.getOrganisationseinheit());
         assertEquals("custom", result.getWeitereEigenschaften().getFirst().getReference());
     }
 

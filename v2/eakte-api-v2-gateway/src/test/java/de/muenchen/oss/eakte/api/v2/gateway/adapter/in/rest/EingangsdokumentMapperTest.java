@@ -26,7 +26,6 @@ class EingangsdokumentMapperTest {
                 .hinweis("note")
                 .dokumententyp("letter")
                 .zugriffsdefinition("access")
-                .organisationseinheit("ou")
                 .weitereEigenschaften(List.of(new Attribute("custom", "value")))
                 .fremdesGeschaeftszeichen("reference")
                 .datum(LocalDate.of(2025, 1, 2))
@@ -44,7 +43,6 @@ class EingangsdokumentMapperTest {
         assertEquals("note", result.getHinweis());
         assertEquals("letter", result.getDokumententyp());
         assertEquals("access", result.getZugriffsdefinition());
-        assertEquals("ou", result.getOrganisationseinheit());
         assertEquals("custom", result.getWeitereEigenschaften().getFirst().getReference());
         assertEquals("reference", result.getFremdesGeschaeftszeichen());
         assertEquals("2025-01-02", result.getDatum());
