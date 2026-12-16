@@ -20,12 +20,12 @@ class FabasoftDokumentMapperTest {
     @Test
     void givenResultObject_thenMapDokument() {
         final ResultObject result = new ResultObject("name", "coo", List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Outgoing"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:Outgoing"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
-                attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
+                attribute(DokumentAttribute.DOKUMENTENTYP_NAME, "letter"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
                 new FabasoftAttribute(AttributeType.STRING, "custom", null, "value")));
@@ -48,16 +48,16 @@ class FabasoftDokumentMapperTest {
     @Test
     void givenResults_thenMapEachResult() {
         final ResultObject result = new ResultObject("name", "id", List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Incoming"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:Incoming"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID)));
 
         assertEquals(List.of(mapper.toDomain(result)), mapper.toDomain(List.of(result)));
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
 }

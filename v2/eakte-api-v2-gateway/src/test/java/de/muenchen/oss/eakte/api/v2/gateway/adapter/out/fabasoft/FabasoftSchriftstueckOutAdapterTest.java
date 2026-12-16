@@ -66,7 +66,7 @@ class FabasoftSchriftstueckOutAdapterTest {
         assertEquals(REQUEST.limit(), forwardedRequest.limit());
         assertEquals("(where) AND (.COOELAK@1.1001:referrednumber = 'COO.1.2.3')", forwardedRequest.query());
         assertTrue(forwardedRequest.attributes().containsAll(REQUEST.attributes()));
-        assertTrue(forwardedRequest.attributes().containsAll(SchriftstueckAttribute.getReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(SchriftstueckAttribute.getSearchReferences()));
     }
 
     @Test
@@ -85,7 +85,7 @@ class FabasoftSchriftstueckOutAdapterTest {
     void givenExistingSchriftstueck_thenGetAndMapResult() {
         final ResultObject result = resultWithRequiredAttributes();
         when(searchService.getObject(eq(CONTEXT), eq(FabasoftObjectType.SCHRIFTSTUECK), eq(SCHRIFTSTUECK_ID),
-                eq(SchriftstueckAttribute.getReferences())))
+                eq(SchriftstueckAttribute.getSearchReferences())))
                 .thenReturn(Optional.of(result));
 
         final Optional<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
@@ -97,7 +97,7 @@ class FabasoftSchriftstueckOutAdapterTest {
     @Test
     void givenUnknownSchriftstueck_thenReturnEmpty() {
         when(searchService.getObject(eq(CONTEXT), eq(FabasoftObjectType.SCHRIFTSTUECK), eq(SCHRIFTSTUECK_ID),
-                eq(SchriftstueckAttribute.getReferences())))
+                eq(SchriftstueckAttribute.getSearchReferences())))
                 .thenReturn(Optional.empty());
 
         final Optional<SchriftstueckResponse> actual = new FabasoftSchriftstueckOutAdapter(searchService, webdavSchriftstueckService, schriftstueckMapper)
@@ -129,6 +129,6 @@ class FabasoftSchriftstueckOutAdapterTest {
     }
 
     private static FabasoftAttribute attribute(final SchriftstueckAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 }

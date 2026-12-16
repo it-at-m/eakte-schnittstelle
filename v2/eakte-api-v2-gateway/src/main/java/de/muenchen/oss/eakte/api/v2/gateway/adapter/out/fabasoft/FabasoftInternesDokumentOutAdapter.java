@@ -26,16 +26,16 @@ public class FabasoftInternesDokumentOutAdapter implements InternesDokumentOutPo
     @Override
     public List<InternesDokumentResponse> search(final RequestContext context, final SearchRequest request) {
         final SearchRequest enrichedRequest = request
-                .addAttributes(DokumentAttribute.getReferences())
-                .addAttributes(InternesDokumentAttribute.getReferences());
+                .addAttributes(DokumentAttribute.getSearchReferences())
+                .addAttributes(InternesDokumentAttribute.getSearchReferences());
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.INTERNES_DOKUMENT, enrichedRequest);
         return internesDokumentMapper.toDomain(result);
     }
 
     @Override
     public Optional<InternesDokumentResponse> get(final RequestContext context, final String dokumentId, final Set<String> attributes) {
-        final Set<String> attrs = AttributeHelper.combineAttributes(attributes, DokumentAttribute.getReferences());
-        final Set<String> attrsWithInternesDokument = AttributeHelper.combineAttributes(attrs, InternesDokumentAttribute.getReferences());
+        final Set<String> attrs = AttributeHelper.combineAttributes(attributes, DokumentAttribute.getSearchReferences());
+        final Set<String> attrsWithInternesDokument = AttributeHelper.combineAttributes(attrs, InternesDokumentAttribute.getSearchReferences());
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.INTERNES_DOKUMENT, dokumentId, attrsWithInternesDokument);
         return result.map(internesDokumentMapper::toDomain);
     }

@@ -8,16 +8,18 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @Getter
-public enum SchriftstueckAttribute {
-    DOKUMENT_ID("COOELAK@1.1001:referrednumber", AttributeType.OBJECT),
-    BETREFF("COOELAK@1.1001:filesubj", AttributeType.STRING),
-    DATEI_ENDUNG("COOSYSTEM@1.1:content.contextension", AttributeType.STRING),
-    DATEI_GROESSE("COOSYSTEM@1.1:content.contsize", AttributeType.INTEGER);
+public enum SchriftstueckAttribute implements AttributeReferenceI {
+    DOKUMENT_ID("COOELAK@1.1001:referrednumber", AttributeType.OBJECT, null),
+    BETREFF("COOELAK@1.1001:filesubj", AttributeType.STRINGLIST, null),
+    DATEI("COOSYSTEM@1.1:content", AttributeType.AGGREGATE, null),
+    DATEI_ENDUNG("COOSYSTEM@1.1:contextension", AttributeType.STRING, DATEI),
+    DATEI_GROESSE("COOSYSTEM@1.1:contsize", AttributeType.INTEGER, DATEI);
 
     private final String reference;
     private final AttributeType type;
+    private final AttributeReferenceI parent;
 
-    public static Set<String> getReferences() {
-        return Arrays.stream(values()).map(SchriftstueckAttribute::getReference).collect(Collectors.toSet());
+    public static Set<String> getSearchReferences() {
+        return Arrays.stream(values()).map(AttributeReferenceI::getSearchReference).collect(Collectors.toSet());
     }
 }

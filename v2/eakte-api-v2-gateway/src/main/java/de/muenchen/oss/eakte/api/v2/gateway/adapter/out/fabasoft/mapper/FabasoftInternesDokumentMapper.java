@@ -23,12 +23,13 @@ public class FabasoftInternesDokumentMapper {
 
     public InternesDokumentResponse toDomain(final ResultObject result) {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
-        final Set<String> defaultAttributes = AttributeHelper.combineAttributes(DokumentAttribute.getReferences(), InternesDokumentAttribute.getReferences());
+        final Set<String> defaultAttributes = AttributeHelper.combineAttributes(DokumentAttribute.getSearchReferences(),
+                InternesDokumentAttribute.getSearchReferences());
         final InternesDokumentResponse.InternesDokumentResponseBuilder<?, ?> builder = InternesDokumentResponse.builder();
         fabasoftDokumentMapper.mapDokumentFields(builder, result, referenceValueMap, defaultAttributes);
         return builder
                 .anlagenBeschreibung(
-                        attributeMapper.getTypedSingle(referenceValueMap, InternesDokumentAttribute.ANLAGEN_BESCHREIBUNG.getReference(), String.class)
+                        attributeMapper.getTypedSingle(referenceValueMap, InternesDokumentAttribute.ANLAGEN_BESCHREIBUNG.getSearchReference(), String.class)
                                 .orElse(null))
                 .build();
     }

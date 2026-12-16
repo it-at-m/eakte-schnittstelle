@@ -26,16 +26,16 @@ public class FabasoftEingangsdokumentOutAdapter implements EingangsdokumentOutPo
     @Override
     public List<EingangsdokumentResponse> search(final RequestContext context, final SearchRequest request) {
         final SearchRequest enrichedRequest = request
-                .addAttributes(DokumentAttribute.getReferences())
-                .addAttributes(EingangsdokumentAttribute.getReferences());
+                .addAttributes(DokumentAttribute.getSearchReferences())
+                .addAttributes(EingangsdokumentAttribute.getSearchReferences());
         final List<ResultObject> result = searchService.searchObject(context, FabasoftObjectType.EINGANGSDOKUMENT, enrichedRequest);
         return eingangsdokumentMapper.toDomain(result);
     }
 
     @Override
     public Optional<EingangsdokumentResponse> get(final RequestContext context, final String vorgangsId, final Set<String> attributes) {
-        final Set<String> attrsDefaultDok = AttributeHelper.combineAttributes(attributes, DokumentAttribute.getReferences());
-        final Set<String> attrsAddEingang = AttributeHelper.combineAttributes(attrsDefaultDok, EingangsdokumentAttribute.getReferences());
+        final Set<String> attrsDefaultDok = AttributeHelper.combineAttributes(attributes, DokumentAttribute.getSearchReferences());
+        final Set<String> attrsAddEingang = AttributeHelper.combineAttributes(attrsDefaultDok, EingangsdokumentAttribute.getSearchReferences());
         final Optional<ResultObject> result = searchService.getObject(context, FabasoftObjectType.EINGANGSDOKUMENT, vorgangsId, attrsAddEingang);
         return result.map(eingangsdokumentMapper::toDomain);
     }

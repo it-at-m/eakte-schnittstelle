@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 public enum AttributeType {
     STRING(String.class),
+    // TODO full type
+    STRINGLIST(List.class),
     BOOLEAN(Boolean.class),
     INTEGER(BigInteger.class),
     FLOAT(Float.class),

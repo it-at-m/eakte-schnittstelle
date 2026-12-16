@@ -50,12 +50,12 @@ class FabasoftEingangsdokumentMapperTest {
 
     private static ResultObject resultWithAttributes() {
         return new ResultObject("name", "coo", List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Incoming"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:Incoming"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.BETREFF, "subject"),
                 attribute(DokumentAttribute.HINWEIS, "note"),
-                attribute(DokumentAttribute.DOKUMENTENTYP, "letter"),
+                attribute(DokumentAttribute.DOKUMENTENTYP_NAME, "letter"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
                 attribute(EingangsdokumentAttribute.FREMDES_GESCHAEFTSZEICHEN, "external-reference"),
@@ -63,10 +63,10 @@ class FabasoftEingangsdokumentMapperTest {
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
     private static FabasoftAttribute attribute(final EingangsdokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 }

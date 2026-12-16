@@ -23,11 +23,11 @@ class FabasoftVorgangMapperTest {
     void givenResultObject_thenMapVorgang() {
         final ResultObject result = new ResultObject("name", "coo", List.of(
                 attribute(VorgangAttribute.AKTE_ID, "akte"),
-                attribute(VorgangAttribute.TITEL, "titel"),
+                attribute(VorgangAttribute.TITEL_STRING, "titel"),
                 attribute(VorgangAttribute.BETREFF, "subject"),
                 attribute(VorgangAttribute.HINWEIS, "note"),
                 attribute(VorgangAttribute.STATUS, BigInteger.valueOf(30)),
-                attribute(VorgangAttribute.BEARBEITUNGSSTATUS, "processing"),
+                attribute(VorgangAttribute.BEARBEITUNGSSTATUS_NAME, "processing"),
                 attribute(VorgangAttribute.ZUGRIFFSDEFINITION, FabasoftTestFixtures.ACCESS_DEFINITION_ID),
                 attribute(VorgangAttribute.ORIGINAL_MEDIUM, BigInteger.valueOf(2)),
                 new FabasoftAttribute(AttributeType.STRING, "custom", null, "value")));
@@ -68,13 +68,13 @@ class FabasoftVorgangMapperTest {
 
     private static ResultObject resultWithRequiredAttributes() {
         return new ResultObject("name", "id", List.of(
-                attribute(VorgangAttribute.TITEL, "titel"),
+                attribute(VorgangAttribute.TITEL_STRING, "titel"),
                 attribute(VorgangAttribute.STATUS, BigInteger.TEN),
-                attribute(VorgangAttribute.BEARBEITUNGSSTATUS, "processing"),
+                attribute(VorgangAttribute.BEARBEITUNGSSTATUS_NAME, "processing"),
                 attribute(VorgangAttribute.ORIGINAL_MEDIUM, BigInteger.ONE)));
     }
 
     private static FabasoftAttribute attribute(final VorgangAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 }

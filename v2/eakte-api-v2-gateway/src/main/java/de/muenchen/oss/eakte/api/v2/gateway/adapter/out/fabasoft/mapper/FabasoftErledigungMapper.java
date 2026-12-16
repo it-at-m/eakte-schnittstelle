@@ -23,14 +23,17 @@ public class FabasoftErledigungMapper {
 
     public ErledigungResponse toDomain(final ResultObject result) {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
-        final Set<String> defaultAttributes = AttributeHelper.combineAttributes(DokumentAttribute.getReferences(), ErledigungAttribute.getReferences());
+        final Set<String> defaultAttributes = AttributeHelper.combineAttributes(DokumentAttribute.getSearchReferences(),
+                ErledigungAttribute.getSearchReferences());
         final ErledigungResponse.ErledigungResponseBuilder<?, ?> builder = ErledigungResponse.builder();
         fabasoftDokumentMapper.mapDokumentFields(builder, result, referenceValueMap, defaultAttributes);
         return builder
                 .bezugEingangsdokument(
-                        attributeMapper.getTypedSingle(referenceValueMap, ErledigungAttribute.BEZUG_EINGANGSDOKUMENT.getReference(), String.class).orElse(null))
+                        attributeMapper.getTypedSingle(referenceValueMap, ErledigungAttribute.BEZUG_EINGANGSDOKUMENT.getSearchReference(), String.class)
+                                .orElse(null))
                 .anlagenBeschreibung(
-                        attributeMapper.getTypedSingle(referenceValueMap, ErledigungAttribute.ANLAGEN_BESCHREIBUNG.getReference(), String.class).orElse(null))
+                        attributeMapper.getTypedSingle(referenceValueMap, ErledigungAttribute.ANLAGEN_BESCHREIBUNG.getSearchReference(), String.class)
+                                .orElse(null))
                 .build();
     }
 }

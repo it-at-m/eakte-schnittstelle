@@ -8,13 +8,14 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @Getter
-public enum EingangsdokumentAttribute {
-    FREMDES_GESCHAEFTSZEICHEN("COOELAK@1.1001:foreignnr", AttributeType.STRING);
+public enum EingangsdokumentAttribute implements AttributeReferenceI {
+    FREMDES_GESCHAEFTSZEICHEN("COOELAK@1.1001:foreignnr", AttributeType.STRING, null);
 
     private final String reference;
     private final AttributeType type;
+    private final AttributeReferenceI parent;
 
-    public static Set<String> getReferences() {
-        return Arrays.stream(values()).map(EingangsdokumentAttribute::getReference).collect(Collectors.toSet());
+    public static Set<String> getSearchReferences() {
+        return Arrays.stream(values()).map(AttributeReferenceI::getSearchReference).collect(Collectors.toSet());
     }
 }

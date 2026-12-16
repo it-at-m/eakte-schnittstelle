@@ -59,20 +59,21 @@ public abstract class FabasoftVorgangMapper {
         final Map<String, List<Object>> referenceValueMap = attributeMapper.toReferenceValueMap(result.attributes());
         return VorgangResponse.builder()
                 .id(result.coo())
-                .akteId(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.AKTE_ID.getReference(), String.class).orElse(null))
+                .akteId(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.AKTE_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .titel(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.TITEL.getReference(), String.class).orElseThrow())
-                .betreff(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.BETREFF.getReference(), String.class).orElse(null))
-                .hinweis(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.HINWEIS.getReference(), String.class).orElse(null))
+                .titel(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.TITEL_STRING.getSearchReference(), String.class).orElseThrow())
+                .betreff(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
+                .hinweis(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.HINWEIS.getSearchReference(), String.class).orElse(null))
                 .originalMedium(mapMedium(referenceValueMap))
                 .status(mapStatus(referenceValueMap))
                 .bearbeitungsstatus(
-                        attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.BEARBEITUNGSSTATUS.getReference(), String.class).orElseThrow())
+                        attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.BEARBEITUNGSSTATUS_NAME.getSearchReference(), String.class)
+                                .orElseThrow())
                 .zugriffsdefinition(
                         defaultAttributeMapper.zugriffsdefinitionToText(
-                                attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.ZUGRIFFSDEFINITION.getReference(), String.class)
+                                attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.ZUGRIFFSDEFINITION.getSearchReference(), String.class)
                                         .orElse(null)))
-                .weitereEigenschaften(attributeMapper.toDomain(result.attributes(), VorgangAttribute.getReferences()))
+                .weitereEigenschaften(attributeMapper.toDomain(result.attributes(), VorgangAttribute.getSearchReferences()))
                 .build();
     }
 
@@ -85,7 +86,8 @@ public abstract class FabasoftVorgangMapper {
     }
 
     protected VorgangMedium mapMedium(final Map<String, List<Object>> referenceValueMap) {
-        final BigInteger mediumValue = attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.ORIGINAL_MEDIUM.getReference(), BigInteger.class)
+        final BigInteger mediumValue = attributeMapper
+                .getTypedSingle(referenceValueMap, VorgangAttribute.ORIGINAL_MEDIUM.getSearchReference(), BigInteger.class)
                 .orElseThrow();
         return switch (mediumValue.intValue()) {
         case 1 -> VorgangMedium.ELEKTRONISCH;
@@ -96,7 +98,8 @@ public abstract class FabasoftVorgangMapper {
     }
 
     protected VorgangStatus mapStatus(final Map<String, List<Object>> referenceValueMap) {
-        final BigInteger statusCode = attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.STATUS.getReference(), BigInteger.class).orElseThrow();
+        final BigInteger statusCode = attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.STATUS.getSearchReference(), BigInteger.class)
+                .orElseThrow();
         return switch (statusCode.intValue()) {
         case 10 -> VorgangStatus.IN_BEARBEITUNG;
         case 20 -> VorgangStatus.SUSPENDIERT;

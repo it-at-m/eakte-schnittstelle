@@ -8,13 +8,14 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @Getter
-public enum InternesDokumentAttribute {
-    ANLAGEN_BESCHREIBUNG("COOELAK@1.1001:incattachments", AttributeType.STRING);
+public enum InternesDokumentAttribute implements AttributeReferenceI {
+    ANLAGEN_BESCHREIBUNG("COOELAK@1.1001:incattachments", AttributeType.STRING, null);
 
     private final String reference;
     private final AttributeType type;
+    private final AttributeReferenceI parent;
 
-    public static Set<String> getReferences() {
-        return Arrays.stream(values()).map(InternesDokumentAttribute::getReference).collect(Collectors.toSet());
+    public static Set<String> getSearchReferences() {
+        return Arrays.stream(values()).map(AttributeReferenceI::getSearchReference).collect(Collectors.toSet());
     }
 }

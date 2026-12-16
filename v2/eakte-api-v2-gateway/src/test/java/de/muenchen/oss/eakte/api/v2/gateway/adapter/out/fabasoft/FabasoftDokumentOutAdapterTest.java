@@ -56,7 +56,7 @@ class FabasoftDokumentOutAdapterTest {
         assertEquals("(where) AND (.COOELAK@1.1001:referrednumber = 'COO.1.2.3')",
                 forwardedRequest.query());
         assertTrue(forwardedRequest.attributes().containsAll(REQUEST.attributes()));
-        assertTrue(forwardedRequest.attributes().containsAll(DokumentAttribute.getReferences()));
+        assertTrue(forwardedRequest.attributes().containsAll(DokumentAttribute.getSearchReferences()));
     }
 
     @Test
@@ -74,15 +74,15 @@ class FabasoftDokumentOutAdapterTest {
 
     private static ResultObject resultWithRequiredAttributes() {
         return new ResultObject("name", "COO.2.3.4", List.of(
-                attribute(DokumentAttribute.KLASSE, "COOELAK@1.1001:Incoming"),
+                attribute(DokumentAttribute.KLASSE_REFERENCE, "COOELAK@1.1001:Incoming"),
                 attribute(DokumentAttribute.VORGANG_ID, "vorgang-id"),
-                attribute(DokumentAttribute.TITEL, "titel"),
+                attribute(DokumentAttribute.TITEL_STRING, "titel"),
                 attribute(DokumentAttribute.DATUM, LocalDate.of(2025, 1, 2)),
                 attribute(DokumentAttribute.ZUGRIFFSDEFINITION, "access")));
     }
 
     private static FabasoftAttribute attribute(final DokumentAttribute attribute, final Object value) {
-        return new FabasoftAttribute(attribute.getType(), attribute.getReference(), null, value);
+        return FabasoftTestFixtures.searchAttribute(attribute, value);
     }
 
 }
