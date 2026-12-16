@@ -50,15 +50,15 @@ V1-Endpoints: `GET /apentries/{objaddress}`, `POST /apentries/search`, `PUT /sub
 | COOELAK@1.1001:objmlname.langstring                         | Titel                              | CRU: `shortname`                  | CRU: `titel`                     |
 | COOSYSTEM@1.1:objname                                       | Name (Übersicht)                   | R: `objname`                      | R: `name`                        |
 | COOELAK@1.1001:filesubj                                     | Betreff                            | CRU: `filesubj`                   | CRU: `betreff`                   |
-| FSCTERM@1.1001:objterms.name                                | Schlagworte                        | CRU: `objterms`                   | -                                |
-| FSCFOLIO@1.1001:objaccdef.name                              | Zugriffsdefinition                 | CR: `accdef`                      | CRU: `zugriffsdefinition`        |
+| FSCTERM@1.1001:objterms                                     | Schlagworte                        | CRU: `objterms`                   | -                                |
+| FSCFOLIO@1.1001:objaccdef                                   | Zugriffsdefinition                 | CR: `accdef`                      | CRU: `zugriffsdefinition`        |
 | DEPRECONFIG@15.1001:fileruntimefrom                         | Laufzeitbeginn                     | CRU: `fileruntimefrom`            | -                                |
 | DEPRECONFIG@15.1001:fileruntimetill                         | Laufzeitende                       | CRU: `fileruntimetill`            | -                                |
 | COOELAK@1.1001:fileouobj                                    | Aktenführende Organisationseinheit | CR: `fileouobj`                   | -                                |
 | CFGBAYERN@15.1400:procedureaccessdefinition                 | Zugriffsdefinition für Vorgänge    | CRU: `procedureaccdef`            | CRU: `zugriffsdefinitionVorgang` |
 | COOELAK@1.1001:filearchivetime.ELAKGOV@1.1001:offltdeadline | Transferfrist                      | U: `filearchivetimeOffltdeadline` | -                                |
 | COOELAK@1.1001:filelifetime.ELAKGOV@1.1001:offltdeadline    | Aufbewahrungsfrist                 | U: `filelifetimeOffltdeadline`    |                                  |
-| COOELAK@1.1001:filelifetime.ELAKGOV@1.1001:offltdispstate   | Aussonderungsart                   | U: `offltdispstate`               |                                  |
+| COOELAK@1.1001:filelifetime.ELAKGOV@1.1001:offltdispstate   | Aussonderungsart                   | U: `offltdispstate`               | -                                |
 | COOEALK@1.1001:attachments                                  | (untergeordnete Vorgänge)          | R: `giobjecttype`                 | (subresource Endpoint)           |
 | EGOVTEMPLATE@15.1001:createdfromdefinition                  | Definition für Verfahren           | C: `definition`                   | C: `dfvId`                       |
 |                                                             | (DfV Daten)                        | C: `userformsdata`                | CRU: `weitereEigenschaften`      |
@@ -74,18 +74,18 @@ V1-Endpoints: `POST /files`, `GET/PUT /files/{objaddress}`, `POST /files/search`
 | COOSYSTEM@1.1:objname                                       | Name (Übersicht)                                 | R: `objname`                      | R: `name`                   |
 | COOELAK@1.1001:filesubj                                     | Betreff                                          | CRU: `filesubj`                   | CRU: `betreff`              |
 | DEPRECONFIG@15.1001:procsubject                             | Hinweis                                          | -                                 | CRU: `hinweis`              |
-| FSCTERM@1.1001:objterms.name                                | Schlagworte                                      | CRU: `objterms`                   | -                           |
+| FSCTERM@1.1001:objterms                                     | Schlagworte                                      | CRU: `objterms`                   | -                           |
 | DEPRECONFIG@15.1001:fileruntimefrom                         | Laufzeitbeginn                                   | CRU: `fileruntimefrom`            | -                           |
 | DEPRECONFIG@15.1001:fileruntimetill                         | Laufzeitende                                     | CRU: `fileruntimetill`            | -                           |
 | COOELAK@1.1001:inchargeremark                               | Geschäftsgangvermerk für Prozessverantwortlichen | CRU: `procremark`                 | (Laufweg Endpoint?)         |
 | COOELAK@1.1001:filetype                                     | Original                                         | CRU: `filetype`                   | CRU: `originalMedium`       |
 | FSCFOLIO@1.1001:objdocstate                                 | Status                                           | R: `objdocstate`                  | R: `status`                 |
-| FSCFOLIO@1.1001:bostate.name                                | Bearbeitungsstatus                               | R: `bostate`                      | R: `bearbeitungsstatus`     |
-| FSCFOLIO@1.1001:objaccdef.name                              | Zugriffsdefinition                               | CRU: `accdef`                     | CRU: `zugriffsdefinition`   |
-| COOSYSTEM@1.1:objowngroup.name                              | Organisationseinheit                             | R: `objowngroup`                  | -                           |
+| FSCFOLIO@1.1001:bostate                                     | Bearbeitungsstatus                               | R: `bostate`                      | R: `bearbeitungsstatus`     |
+| FSCFOLIO@1.1001:objaccdef                                   | Zugriffsdefinition                               | CRU: `accdef`                     | CRU: `zugriffsdefinition`   |
+| COOSYSTEM@1.1:objowngroup                                   | Organisationseinheit                             | R: `objowngroup`                  | -                           |
 | COOELAK@1.1001:filearchivetime.ELAKGOV@1.1001:offltdeadline | Transferfrist                                    | U: `filearchivetimeOffltdeadline` | -                           |
 | COOELAK@1.1001:filelifetime.ELAKGOV@1.1001:offltdeadline    | Aufbewahrungsfrist                               | U: `filelifetimeOffltdeadline`    | CRU: `aufbewahrungsfrist`   |
-| COOELAK@1.1001:filelifetime.ELAKGOV@1.1001:offltdispstate   | Aussonderungsart                                 | U: `offltdispstate`               | CRU: `aussonderungsart`     |
+| COOELAK@1.1001:filelifetime.ELAKGOV@1.1001:offltdispstate   | Aussonderungsart                                 | U: `offltdispstate`               | -                           |
 | COOEALK@1.1001:attachments                                  | (untergeordnete Dokumente)                       | R: `giobjecttype`                 | (subresource Endpoint)      |
 | EGOVTEMPLATE@15.1001:createdfromdefinition                  | Definition für Verfahren                         | C: `definition`                   | C: `dfvId`                  |
 |                                                             | (DfV Daten)                                      | C: `userformsdata`                | CRU: `weitereEigenschaften` |
@@ -102,10 +102,10 @@ V1-Endpoints: `POST /procedures`, `GET/PUT /procedures/{objaddress}`, `POST /pro
 | COOSYSTEM@1.1:objname                              | Name (Übersicht)               | R (R: Incoming/Outgoing): `objname`                                                     | R: `name`                   |
 | COOELAK@1.1001:filesubj                            | Betreff                        | CRU (RU: Incoming/Outgoing): `filesubj`                                                 | CRU: `betreff`              |
 | DEPRECONFIG@15.1001:fileaddsubj                    | Hinweis                        | CRU (CRU: Incoming): `documentremarks`                                                  | CRU: `hinweis`              |
-| COOELAK@1.1001:subfiletype.name                    | Dokumententyp                  | CR (C: Outgoing/Internal, R: Outgoing): `subfiletype`                                   | CR: `dokumententyp`         |
-| FSCTERM@1.1001:objterms.name                       | Schlagworte                    | CRU (RU: Incoming/Outgoing): `objterms`                                                 | -                           |
+| COOELAK@1.1001:subfiletype                         | Dokumententyp                  | CR (C: Outgoing/Internal, R: Outgoing): `subfiletype`                                   | CR: `dokumententyp`         |
+| FSCTERM@1.1001:objterms                            | Schlagworte                    | CRU (RU: Incoming/Outgoing): `objterms`                                                 | -                           |
 | COOELAK@1.1001:delivery                            | Datum                          | CRU (Incoming): `delivery`, C (Internal):`deliverydate`, CRU (Outgoing): `outgoingdate` | CRU: `datum`                |
-| FSCFOLIO@1.1001:objaccdef.name                     | Zugriffsdefinition             | CR (R: Incoming/Outgoing): `accdef`                                                     | CRU: `zugriffsdefinition`   |
+| FSCFOLIO@1.1001:objaccdef                          | Zugriffsdefinition             | CR (R: Incoming/Outgoing): `accdef`                                                     | CRU: `zugriffsdefinition`   |
 | COOEALK@1.1001:attachments                         | (untergeordnete Schriftstücke) | C, U (Incoming/Outgoing), R: `giattachmenttype`, `giobjecttype`, `gimetadatatype`       | (subresource Endpoint)      |
 | EGOVTEMPLATE@15.1001:createdfromdefinition         | Definition für Verfahren       | C: `definition`                                                                         | C: `dfvId`                  |
 |                                                    | (DfV Daten)                    | C: `userformsdata`                                                                      | CRU: `weitereEigenschaften` |

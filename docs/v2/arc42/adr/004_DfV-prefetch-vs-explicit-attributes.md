@@ -1,7 +1,8 @@
 # 004 - DfV-Prefetch vs explicit Attributes
 
-Status: Accepted
+Status: Deprecated
 Date: 2026-07-30
+Superseded by: [011 - Control DfV loading with a flag](011_control-dfv-loading-with-flag.md)
 
 ## Context
 
