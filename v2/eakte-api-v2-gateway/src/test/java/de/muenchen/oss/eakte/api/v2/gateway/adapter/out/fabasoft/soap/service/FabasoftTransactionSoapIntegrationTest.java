@@ -20,6 +20,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.Fabasoft
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.GenericWriteObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
 import jakarta.xml.ws.Holder;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,6 +71,7 @@ class FabasoftTransactionSoapIntegrationTest extends AbstractWireMockTest {
         assertEquals(FIRST_TRANSACTION, holder.value.getTransaction());
 
         final GenericWriteObject writeObject = new GenericWriteObject(objectId);
+        writeObject.setString(VorgangAttribute.HINWEIS, "updated note");
         attributeService.setAttributes(REQUEST_CONTEXT, transaction, writeObject);
 
         assertSame(holder, transaction.getHolder());
