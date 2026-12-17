@@ -78,7 +78,7 @@ public abstract class FabasoftVorgangMapper {
                 .id(result.coo())
                 .akteId(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.AKTE_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .titel(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.TITEL_STRING.getSearchReference(), String.class).orElseThrow())
+                .titel(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.TITEL_STRING.getSearchReference(), String.class).orElse(null))
                 .betreff(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
                 .hinweis(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.HINWEIS.getSearchReference(), String.class).orElse(null))
                 .originalMedium(mapMedium(referenceValueMap))

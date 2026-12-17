@@ -24,7 +24,7 @@ public class FabasoftAkteMapper {
                 .id(result.coo())
                 .aktenplaneintragId(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.PARENT_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .titel(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.TITEL_STRING.getSearchReference(), String.class).orElseThrow())
+                .titel(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.TITEL_STRING.getSearchReference(), String.class).orElse(null))
                 .betreff(attributeMapper.getTypedSingle(referenceValueMap, AkteAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
                 .zugriffsdefinition(
                         defaultAttributeMapper.zugriffsdefinitionToText(
