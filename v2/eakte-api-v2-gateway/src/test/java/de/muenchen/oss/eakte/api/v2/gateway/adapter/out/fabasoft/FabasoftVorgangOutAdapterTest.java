@@ -8,10 +8,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.AttributeType;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftObjectType;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.GenericWriteObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
@@ -154,18 +154,25 @@ class FabasoftVorgangOutAdapterTest {
                 .build();
         final SubFileRequest subFileRequest = new SubFileRequest(
                 FabasoftObjectType.VORGANG, "akte-id", "name", "dfv-id", "subject");
-        final List<FabasoftAttribute> attributes = List.of(
-                new FabasoftAttribute(AttributeType.ENUM, VorgangAttribute.ORIGINAL_MEDIUM.getReference(), null, BigInteger.valueOf(2)),
-                new FabasoftAttribute(AttributeType.OBJECT, VorgangAttribute.ZUGRIFFSDEFINITION.getReference(), null,
-                        FabasoftTestFixtures.ACCESS_DEFINITION_ID),
-                new FabasoftAttribute(AttributeType.STRING, VorgangAttribute.HINWEIS.getReference(), null, "note"));
         when(subFileService.createSubFile(eq(CONTEXT), any(FabasoftTransaction.class), eq(subFileRequest))).thenReturn(VORGANG_ID);
 
         final String actual = adapter().createAkteVorgang(CONTEXT, request);
 
         assertEquals(VORGANG_ID, actual);
         verify(subFileService).createSubFile(eq(CONTEXT), transactionCaptor.capture(), eq(subFileRequest));
-        verify(attributeService).setAttributes(CONTEXT, transactionCaptor.getValue(), VORGANG_ID, attributes);
+        final ArgumentCaptor<GenericWriteObject> writeCaptor = ArgumentCaptor.forClass(GenericWriteObject.class);
+        verify(attributeService).setAttributes(eq(CONTEXT), eq(transactionCaptor.getValue()), writeCaptor.capture());
+        final GenericWriteObject writeObject = writeCaptor.getValue();
+        assertEquals(VORGANG_ID, writeObject.getObjectCoo());
+        assertEquals(1, writeObject.getObjectType().getENUM().size());
+        assertEquals(VorgangAttribute.ORIGINAL_MEDIUM.getReference(), writeObject.getObjectType().getENUM().getFirst().getReference());
+        assertEquals(BigInteger.valueOf(2), writeObject.getObjectType().getENUM().getFirst().getValue());
+        assertEquals(1, writeObject.getObjectType().getOBJECT().size());
+        assertEquals(VorgangAttribute.ZUGRIFFSDEFINITION.getReference(), writeObject.getObjectType().getOBJECT().getFirst().getReference());
+        assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_ID, writeObject.getObjectType().getOBJECT().getFirst().getValue());
+        assertEquals(1, writeObject.getObjectType().getSTRING().size());
+        assertEquals(VorgangAttribute.HINWEIS.getReference(), writeObject.getObjectType().getSTRING().getFirst().getReference());
+        assertEquals("note", writeObject.getObjectType().getSTRING().getFirst().getValue());
         verify(soapClient).soapCommit(transactionCaptor.getValue().getHolder());
     }
 

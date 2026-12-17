@@ -1,23 +1,40 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.FabasoftTestFixtures;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.AttributeType;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftAttribute;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.GenericWriteObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Attribute;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangStatus;
 import java.math.BigInteger;
 import java.util.List;
 import java.util.Map;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 class FabasoftVorgangMapperTest {
     private final FabasoftVorgangMapper mapper = FabasoftTestFixtures.vorgangMapper();
+
+    @Nested
+    class ToCreateWriteObject {
+        @Test
+        void givenNoOptionalAttributes_thenSetOnlyObjectId() {
+            final CreateVorgangRequest request = CreateVorgangRequest.builder().build();
+
+            final GenericWriteObject result = mapper.toCreateWriteObject("coo", request);
+
+            assertEquals("coo", result.getObjectCoo());
+            assertTrue(result.isEmpty());
+        }
+    }
 
     @Test
     void givenResultObject_thenMapVorgang() {

@@ -1,7 +1,7 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftObjectType;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.GenericWriteObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
@@ -62,12 +62,12 @@ public class FabasoftVorgangOutAdapter implements VorgangOutPort {
     public String createAkteVorgang(final RequestContext requestContext, final CreateVorgangRequest vorgang) {
         // map und validate request
         final SubFileRequest subFileRequest = vorgangMapper.fromDomain(vorgang);
-        final List<FabasoftAttribute> separateAttributes = vorgangMapper.toAttributeList(vorgang);
         // make calls
         return transactionService.execute(requestContext, transaction -> {
-            final String vorgangsId = subFileService.createSubFile(requestContext, transaction, subFileRequest);
-            attributeService.setAttributes(requestContext, transaction, vorgangsId, separateAttributes);
-            return vorgangsId;
+            final String vorgangId = subFileService.createSubFile(requestContext, transaction, subFileRequest);
+            final GenericWriteObject writeObjectRequest = vorgangMapper.toCreateWriteObject(vorgangId, vorgang);
+            attributeService.setAttributes(requestContext, transaction, writeObjectRequest);
+            return vorgangId;
         });
     }
 

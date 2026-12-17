@@ -11,10 +11,9 @@ import static org.mockito.Mockito.when;
 import com.fabasoft.schemas.universal.SetResponseType;
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftTransaction;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper.FabasoftAttributeMapperImpl;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.GenericWriteObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.FabasoftRequestHandler;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.RequestContextProvider;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,26 +29,27 @@ class FabasoftAttributeServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new FabasoftAttributeService(soapClient, new FabasoftRequestHandler(new RequestContextProvider()),
-                new FabasoftAttributeMapperImpl());
+        service = new FabasoftAttributeService(soapClient, new FabasoftRequestHandler(new RequestContextProvider()));
     }
 
     @Test
     void givenTransaction_thenPassItsHolderToSoap() {
         final FabasoftTransaction transaction = new FabasoftTransaction();
+        final GenericWriteObject writeObject = new GenericWriteObject(OBJECT_ID);
         when(soapClient.soapGenericSetProperties(any(), same(transaction.getHolder()))).thenReturn(new SetResponseType());
 
-        service.setAttributes(REQUEST_CONTEXT, transaction, OBJECT_ID, List.of());
+        service.setAttributes(REQUEST_CONTEXT, transaction, writeObject);
 
-        verify(soapClient).soapGenericSetProperties(any(), same(transaction.getHolder()));
+        verify(soapClient).soapGenericSetProperties(same(writeObject.getObjectType()), same(transaction.getHolder()));
     }
 
     @Test
     void givenNoTransaction_thenPassNullToSoap() {
+        final GenericWriteObject writeObject = new GenericWriteObject(OBJECT_ID);
         when(soapClient.soapGenericSetProperties(any(), isNull())).thenReturn(new SetResponseType());
 
-        service.setAttributes(REQUEST_CONTEXT, null, OBJECT_ID, List.of());
+        service.setAttributes(REQUEST_CONTEXT, null, writeObject);
 
-        verify(soapClient).soapGenericSetProperties(any(), isNull());
+        verify(soapClient).soapGenericSetProperties(same(writeObject.getObjectType()), isNull());
     }
 }

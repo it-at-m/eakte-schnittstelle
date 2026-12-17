@@ -1,7 +1,6 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.mapper;
 
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.AttributeType;
-import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.FabasoftAttribute;
+import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.GenericWriteObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultObject;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
@@ -10,7 +9,6 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangStatus;
 import java.math.BigInteger;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.mapstruct.Mapper;
@@ -33,22 +31,19 @@ public abstract class FabasoftVorgangMapper {
     @Mapping(target = "type", constant = "VORGANG")
     public abstract SubFileRequest fromDomain(CreateVorgangRequest request);
 
-    public List<FabasoftAttribute> toAttributeList(final CreateVorgangRequest request) {
-        final List<FabasoftAttribute> attributeList = new ArrayList<>();
+    public GenericWriteObject toCreateWriteObject(final String vorgangId, final CreateVorgangRequest request) {
+        final GenericWriteObject writeObject = new GenericWriteObject(vorgangId);
         if (request.originalMedium() != null) {
-            attributeList.add(new FabasoftAttribute(AttributeType.ENUM, VorgangAttribute.ORIGINAL_MEDIUM.getReference(), null,
-                    mapOriginalMedium(request.originalMedium())));
+            writeObject.setEnum(VorgangAttribute.ORIGINAL_MEDIUM, mapOriginalMedium(request.originalMedium()));
         }
         if (request.zugriffsdefinition() != null) {
-            final String zugriffsdefinitionId = defaultAttributeMapper.zugriffsdefinitionToId(request.zugriffsdefinition());
-            attributeList.add(new FabasoftAttribute(AttributeType.OBJECT, VorgangAttribute.ZUGRIFFSDEFINITION.getReference(), null, zugriffsdefinitionId));
+            writeObject.setObject(VorgangAttribute.ZUGRIFFSDEFINITION, defaultAttributeMapper.zugriffsdefinitionToId(request.zugriffsdefinition()));
         }
         if (request.hinweis() != null) {
-            attributeList.add(
-                    new FabasoftAttribute(AttributeType.STRING, VorgangAttribute.HINWEIS.getReference(), null, request.hinweis()));
+            writeObject.setString(VorgangAttribute.HINWEIS, request.hinweis());
         }
         // TODO dfv
-        return attributeList;
+        return writeObject;
     }
 
     public List<VorgangResponse> toDomain(final List<ResultObject> results) {
