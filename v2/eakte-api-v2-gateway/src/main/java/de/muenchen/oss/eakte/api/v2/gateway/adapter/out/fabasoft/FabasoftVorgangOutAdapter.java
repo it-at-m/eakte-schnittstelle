@@ -11,10 +11,12 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.Fa
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftSubFileService;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftTransactionService;
 import de.muenchen.oss.eakte.api.v2.gateway.application.port.out.VorgangOutPort;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.BadInputException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.AttributeHelper;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import java.util.List;
 import java.util.Optional;
@@ -69,6 +71,16 @@ public class FabasoftVorgangOutAdapter implements VorgangOutPort {
             attributeService.setAttributes(requestContext, transaction, writeObjectRequest);
             return vorgangId;
         });
+    }
+
+    @Override
+    public boolean updateVorgang(final RequestContext requestContext, final String vorgangId, final UpdateVorgangRequest vorgang) {
+        final GenericWriteObject writeObjectRequest = vorgangMapper.toUpdateWriteObject(vorgangId, vorgang);
+        if (writeObjectRequest.isEmpty()) {
+            throw new BadInputException("No valid attribute defined in payload");
+        }
+        attributeService.setAttributes(requestContext, null, writeObjectRequest);
+        return true;
     }
 
     public static String getParentQuery(final String id) {

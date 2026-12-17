@@ -2,13 +2,6 @@ components:
   schemas:
     BaseVorgang:
       type: object
-      required:
-        - titel
-        - originalMedium
-        - status
-        - bearbeitungsstatus
-        - zugriffsdefinition
-        - weitereEigenschaften
       properties:
         titel:
           type: string
@@ -30,11 +23,13 @@ components:
       type: object
       required:
         - id
+        - titel
         - name
+        - originalMedium
         - status
         - bearbeitungsstatus
-        - eigenschaftenMap
-        - eigenschaftenListe
+        - zugriffsdefinition
+        - weitereEigenschaften
       allOf:
         - $ref: "./Vorgaenge_Datentypen.yaml#/components/schemas/BaseVorgang"
       properties:
@@ -61,13 +56,23 @@ components:
 
     CreateVorgang:
       type: object
+      required:
+        - titel
       allOf:
         - $ref: "./Vorgaenge_Datentypen.yaml#/components/schemas/BaseVorgang"
-      # TODO required
       properties:
         dfvId:
           type: string
-        # TODO DfV attributes
+        weitereEigenschaften:
+          $ref: "./_GlobaleDatentypen.yaml#/components/schemas/WeitereEigenschaftenMap"
+
+    PatchVorgang:
+      type: object
+      allOf:
+        - $ref: "./Vorgaenge_Datentypen.yaml#/components/schemas/BaseVorgang"
+      properties:
+        weitereEigenschaften:
+          $ref: "./_GlobaleDatentypen.yaml#/components/schemas/WeitereEigenschaftenMap"
 
     CreateVorgangResponse:
       type: object

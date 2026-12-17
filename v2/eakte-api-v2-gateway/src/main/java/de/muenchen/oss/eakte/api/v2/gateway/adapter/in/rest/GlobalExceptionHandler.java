@@ -26,7 +26,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         final HttpStatusCode statusCode = switch (ex.getEakteErrorReference()) {
         case "COOSYSTEM@1.1:COOERR_INVOBJADDR" -> HttpStatus.BAD_REQUEST;
         case "COOSYSTEM@1.1:COOERR_NOLOGIN" -> HttpStatus.UNAUTHORIZED;
-        default -> HttpStatus.INTERNAL_SERVER_ERROR;
+        case null, default -> HttpStatus.INTERNAL_SERVER_ERROR;
         };
         final ProblemDetail problemDetail = ProblemDetail.forStatus(statusCode);
         problemDetail.setDetail(ex.getMessage());

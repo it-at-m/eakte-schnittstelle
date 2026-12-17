@@ -5,6 +5,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultOb
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.SubFileRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangStatus;
@@ -46,6 +47,27 @@ public abstract class FabasoftVorgangMapper {
         return writeObject;
     }
 
+    public GenericWriteObject toUpdateWriteObject(final String vorgangId, final UpdateVorgangRequest request) {
+        final GenericWriteObject writeObject = new GenericWriteObject(vorgangId);
+        if (request.titel() != null) {
+            writeObject.setMlNameDe(request.titel());
+        }
+        if (request.betreff() != null) {
+            writeObject.setStringListAsString(VorgangAttribute.BETREFF, request.betreff());
+        }
+        if (request.originalMedium() != null) {
+            writeObject.setEnum(VorgangAttribute.ORIGINAL_MEDIUM, mapOriginalMedium(request.originalMedium()));
+        }
+        if (request.zugriffsdefinition() != null) {
+            writeObject.setObject(VorgangAttribute.ZUGRIFFSDEFINITION, defaultAttributeMapper.zugriffsdefinitionToId(request.zugriffsdefinition()));
+        }
+        if (request.hinweis() != null) {
+            writeObject.setString(VorgangAttribute.HINWEIS, request.hinweis());
+        }
+        // TODO dfv
+        return writeObject;
+    }
+
     public List<VorgangResponse> toDomain(final List<ResultObject> results) {
         return results.stream().map(this::toDomain).toList();
     }
@@ -56,7 +78,7 @@ public abstract class FabasoftVorgangMapper {
                 .id(result.coo())
                 .akteId(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.AKTE_ID.getSearchReference(), String.class).orElse(null))
                 .name(result.name())
-                .titel(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.TITEL_STRING.getSearchReference(), String.class).orElseThrow())
+                .titel(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.TITEL_STRING.getSearchReference(), String.class).orElse(null))
                 .betreff(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.BETREFF.getSearchReference(), String.class).orElse(null))
                 .hinweis(attributeMapper.getTypedSingle(referenceValueMap, VorgangAttribute.HINWEIS.getSearchReference(), String.class).orElse(null))
                 .originalMedium(mapMedium(referenceValueMap))

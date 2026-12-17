@@ -13,6 +13,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Stelle;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import java.util.List;
@@ -38,6 +39,9 @@ class VorgangUseCaseTest {
             .dfvId("dfv-id")
             .originalMedium(VorgangMedium.ELEKTRONISCH)
             .zugriffsdefinition("acl")
+            .build();
+    private static final UpdateVorgangRequest UPDATE_REQUEST = UpdateVorgangRequest.builder()
+            .titel("updated title")
             .build();
     private static final Set<String> DFV_ATTRIBUTES = Set.of("dfv.one");
     private static final Set<String> EXPLICIT_ATTRIBUTES = Set.of("explicit");
@@ -134,6 +138,52 @@ class VorgangUseCaseTest {
             assertEquals(VORGANG_ID, result);
             verify(vorgangOutPort).createAkteVorgang(CONTEXT, CREATE_REQUEST);
             verifyNoInteractions(dfvHelper, dfvOutPort);
+        }
+    }
+
+    @Nested
+    class Update {
+        @Test
+        void givenAcceptedUpdate_thenReloadAndReturnVorgang() {
+            final VorgangResponse expectedResponse = VorgangResponse.builder().id(VORGANG_ID).build();
+            final Optional<VorgangResponse> expected = Optional.of(expectedResponse);
+            when(vorgangOutPort.updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST)).thenReturn(true);
+            when(dfvOutPort.loadDfVAttributes(CONTEXT, ObjectType.VORGANG)).thenReturn(DFV_ATTRIBUTES);
+            when(vorgangOutPort.get(CONTEXT, VORGANG_ID, DFV_ATTRIBUTES)).thenReturn(expected);
+
+            final Optional<VorgangResponse> result = useCase.updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST);
+
+            assertEquals(expected, result);
+            verify(vorgangOutPort).updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST);
+            verify(dfvOutPort).loadDfVAttributes(CONTEXT, ObjectType.VORGANG);
+            verify(vorgangOutPort).get(CONTEXT, VORGANG_ID, DFV_ATTRIBUTES);
+            verifyNoInteractions(dfvHelper);
+        }
+
+        @Test
+        void givenRejectedUpdate_thenReturnEmptyWithoutReloadingVorgang() {
+            when(vorgangOutPort.updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST)).thenReturn(false);
+
+            final Optional<VorgangResponse> result = useCase.updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST);
+
+            assertEquals(Optional.empty(), result);
+            verify(vorgangOutPort).updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST);
+            verifyNoInteractions(dfvOutPort, dfvHelper);
+        }
+
+        @Test
+        void givenVorgangMissingAfterUpdate_thenReturnEmpty() {
+            when(vorgangOutPort.updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST)).thenReturn(true);
+            when(dfvOutPort.loadDfVAttributes(CONTEXT, ObjectType.VORGANG)).thenReturn(DFV_ATTRIBUTES);
+            when(vorgangOutPort.get(CONTEXT, VORGANG_ID, DFV_ATTRIBUTES)).thenReturn(Optional.empty());
+
+            final Optional<VorgangResponse> result = useCase.updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST);
+
+            assertEquals(Optional.empty(), result);
+            verify(vorgangOutPort).updateVorgang(CONTEXT, VORGANG_ID, UPDATE_REQUEST);
+            verify(dfvOutPort).loadDfVAttributes(CONTEXT, ObjectType.VORGANG);
+            verify(vorgangOutPort).get(CONTEXT, VORGANG_ID, DFV_ATTRIBUTES);
+            verifyNoInteractions(dfvHelper);
         }
     }
 

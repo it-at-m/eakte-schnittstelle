@@ -1,5 +1,7 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain;
 
+import com.fabasoft.schemas.universal.AggregateLineType;
+import com.fabasoft.schemas.universal.AggregateListType;
 import com.fabasoft.schemas.universal.EnumType;
 import com.fabasoft.schemas.universal.ObjectPointerType;
 import com.fabasoft.schemas.universal.ObjectType;
@@ -11,6 +13,11 @@ import lombok.Getter;
 
 @Getter
 public class GenericWriteObject extends RWObject {
+    private static final String MLNAME_REFERENCE = "COOELAK@1.1001:objmlname";
+    private static final String MLNAME_VALUE_REFERENCE = "COOSYSTEM@1.1:langstring";
+    private static final String LANG_REFERENCE = "COOSYSTEM@1.1:language";
+    private static final String LANG_DE_COO = "COO.15.1400.1.28711";
+
     private final ObjectType objectType;
 
     public GenericWriteObject(final String coo) {
@@ -21,6 +28,24 @@ public class GenericWriteObject extends RWObject {
 
     public String getObjectCoo() {
         return objectType.getObjaddress();
+    }
+
+    public void setMlNameDe(final String value) {
+        final AggregateListType aggregateListType = new AggregateListType();
+        aggregateListType.setReference(MLNAME_REFERENCE);
+        final AggregateLineType aggregateLineType = new AggregateLineType();
+        // language
+        final ObjectPointerType objectPointerTypeLang = new ObjectPointerType();
+        objectPointerTypeLang.setReference(LANG_REFERENCE);
+        objectPointerTypeLang.setValue(LANG_DE_COO);
+        aggregateLineType.getOBJECT().add(objectPointerTypeLang);
+        // value
+        final StringType stringTypeValue = new StringType();
+        stringTypeValue.setReference(MLNAME_VALUE_REFERENCE);
+        stringTypeValue.setValue(value);
+        aggregateLineType.getSTRING().add(stringTypeValue);
+        aggregateListType.getAGGREGATE().add(aggregateLineType);
+        objectType.getAGGREGATELIST().add(aggregateListType);
     }
 
     public void setString(final AttributeReferenceI reference, final String value) {

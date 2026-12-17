@@ -5,10 +5,12 @@ import de.muenchen.oss.eakte.api.v2.gateway.domain.helper.RequestContextFactory;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.controllers.VorgangApi;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.CreateVorgang;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.CreateVorgangResponse;
+import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.PatchVorgang;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.Stelle;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.Vorgang;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.VorgangListeResponse;
@@ -73,6 +75,23 @@ public class VorgangController implements VorgangApi {
         final Optional<VorgangResponse> result = vorgangInPort.get(requestContext,
                 vorgangId,
                 eigenschaften != null ? new HashSet<>(eigenschaften) : Set.of());
+        return ResponseEntity.of(result.map(vorgangMapper::fromDomain));
+    }
+
+    @Override
+    public ResponseEntity<Vorgang> patchVorgang(
+            final String vorgangId,
+            final PatchVorgang patchVorgang,
+            @Nullable final String eakteLoginName,
+            @Nullable final Stelle eakteStelle,
+            @Nullable final String eakteOrganisationseinheit,
+            final HttpServletRequest servletRequest) {
+        final RequestContext requestContext = requestContextFactory.create(
+                eakteLoginName,
+                eakteOrganisationseinheit,
+                commonMapper.toDomain(eakteStelle));
+        final UpdateVorgangRequest request = vorgangMapper.toDomain(patchVorgang);
+        final Optional<VorgangResponse> result = vorgangInPort.updateVorgang(requestContext, vorgangId, request);
         return ResponseEntity.of(result.map(vorgangMapper::fromDomain));
     }
 
