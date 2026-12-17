@@ -34,6 +34,18 @@ abstract class VorgangE2eSupport extends FabasoftE2eSupport {
         stubSearchRequestContaining("COOSYSTEM@1.1:objaddress", emptySearchResponse());
     }
 
+    protected void stubUpdateVorgangResponse() {
+        stubUpdateSetPropertiesResponse();
+        stubSearchRequestContaining("availabledefinitions is not null", dfvResponse());
+        stubGetVorgangResponse();
+    }
+
+    protected void stubUpdateVorgangNotFoundResponse() {
+        stubUpdateSetPropertiesResponse();
+        stubSearchRequestContaining("availabledefinitions is not null", dfvResponse());
+        stubGetVorgangNotFoundResponse();
+    }
+
     protected void stubCreateVorgangResponse() {
         wireMock.stubFor(com.github.tomakehurst.wiremock.client.WireMock.post(
                 com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo("/"))
@@ -88,6 +100,34 @@ abstract class VorgangE2eSupport extends FabasoftE2eSupport {
                         "(?s).*<(?:\\w+:)?OBJECT\\s+[^>]*reference=\"FSCFOLIO@1\\.1001:objaccdef\"[^>]*>COO\\.1\\.1001\\.1\\.182601</(?:\\w+:)?OBJECT>.*"))
                 .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.matching(
                         "(?s).*<(?:\\w+:)?STRING\\s+[^>]*reference=\"DEPRECONFIG@15\\.1001:procsubject\"[^>]*>note</(?:\\w+:)?STRING>.*")));
+    }
+
+    protected void verifyUpdateVorgangRequest(final String vorgangId, final String titel, final String betreff,
+            final String hinweis, final boolean impersonate) {
+        RequestPatternBuilder pattern = com.github.tomakehurst.wiremock.client.WireMock
+                .postRequestedFor(com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo("/"))
+                .withHeader("SOAPAction", com.github.tomakehurst.wiremock.client.WireMock.containing("SOAPGenericSetProperties"))
+                .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.containing(vorgangId))
+                .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.containing(titel))
+                .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.containing(betreff))
+                .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.containing(hinweis));
+        if (impersonate) {
+            pattern = pattern
+                    .withHeader("X-FSC-Authenticated-User", com.github.tomakehurst.wiremock.client.WireMock.equalTo("login"))
+                    .withQueryParam("px", com.github.tomakehurst.wiremock.client.WireMock.equalTo(FabasoftStelle.SACHBEARBEITUNG.getId()))
+                    .withQueryParam("gx", com.github.tomakehurst.wiremock.client.WireMock.equalTo("ou"));
+        }
+        wireMock.verify(pattern);
+    }
+
+    private void stubUpdateSetPropertiesResponse() {
+        wireMock.stubFor(com.github.tomakehurst.wiremock.client.WireMock.post(
+                com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo("/"))
+                .withHeader("SOAPAction", com.github.tomakehurst.wiremock.client.WireMock.containing("SOAPGenericSetProperties"))
+                .willReturn(com.github.tomakehurst.wiremock.client.WireMock.aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "text/xml; charset=utf-8")
+                        .withBody(updateSetPropertiesResponse())));
     }
 
     protected void stubDfVAndVorgangResponse() {
@@ -172,6 +212,18 @@ abstract class VorgangE2eSupport extends FabasoftE2eSupport {
                   </soapenv:Body>
                 </soapenv:Envelope>
                 """.formatted(TRANSACTION_HEADER);
+    }
+
+    private String updateSetPropertiesResponse() {
+        return """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                        xmlns:urn="urn:schemas-fabasoft-com:universal">
+                  <soapenv:Body>
+                    <urn:response/>
+                  </soapenv:Body>
+                </soapenv:Envelope>
+                """;
     }
 
 }

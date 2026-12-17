@@ -4,12 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Attribute;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangStatus;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.CreateVorgang;
+import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.PatchVorgang;
 import de.muenchen.oss.eakte.schnittstelle.rest_v2.server_stubs.model.Vorgang;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -77,6 +80,26 @@ class VorgangMapperTest {
         assertEquals(VorgangMedium.PAPIER, result.originalMedium());
         assertEquals("hinweis", result.hinweis());
         assertEquals("acl", result.zugriffsdefinition());
+    }
+
+    @Test
+    void givenPatchVorgang_thenMapAllFields() {
+        final PatchVorgang patchVorgang = new PatchVorgang()
+                .titel("updated title")
+                .betreff("updated subject")
+                .hinweis("updated note")
+                .originalMedium(PatchVorgang.OriginalMediumEnum.HYBRID)
+                .zugriffsdefinition("updated access")
+                .weitereEigenschaften(Map.of("custom.attribute", "custom-value"));
+
+        final UpdateVorgangRequest result = mapper.toDomain(patchVorgang);
+
+        assertEquals("updated title", result.titel());
+        assertEquals("updated subject", result.betreff());
+        assertEquals("updated note", result.hinweis());
+        assertEquals(VorgangMedium.HYBRID, result.originalMedium());
+        assertEquals("updated access", result.zugriffsdefinition());
+        assertEquals(Map.of("custom.attribute", "custom-value"), result.weitereEigenschaften());
     }
 
     private static VorgangMapper mapper() {

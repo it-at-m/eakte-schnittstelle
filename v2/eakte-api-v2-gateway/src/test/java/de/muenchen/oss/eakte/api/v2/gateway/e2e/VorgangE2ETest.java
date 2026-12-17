@@ -5,6 +5,7 @@ import static de.muenchen.oss.eakte.api.v2.gateway.TestSecurityConfiguration.USE
 import static de.muenchen.oss.eakte.api.v2.gateway.TestSecurityConfiguration.USER_IMPERSONATE;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -148,6 +149,92 @@ class VorgangE2ETest extends VorgangE2eSupport {
         void givenNoAuthentication_thenRejectRequest() throws Exception {
             mockMvc.perform(get("/api/v2/vorgaenge/COO.1.2.3"))
                     .andExpect(status().isUnauthorized());
+        }
+    }
+
+    @Nested
+    class PatchVorgang {
+        private static final String VORGANG_ID = "COO.1.2.3";
+        private static final String UPDATED_TITEL = "updated title";
+        private static final String UPDATED_BETREFF = "updated subject";
+        private static final String UPDATED_HINWEIS = "updated note";
+        private static final String PATCH_BODY = """
+                {
+                  "titel": "%s",
+                  "betreff": "%s",
+                  "hinweis": "%s"
+                }
+                """.formatted(UPDATED_TITEL, UPDATED_BETREFF, UPDATED_HINWEIS);
+
+        @Test
+        void givenAuthenticatedRequest_thenUpdateVorgangAndReturnVorgang() throws Exception {
+            stubUpdateVorgangResponse();
+
+            mockMvc.perform(patch("/api/v2/vorgaenge/%s".formatted(VORGANG_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER_IMPERSONATE))
+                    .header("EAkte-Login-Name", "login")
+                    .header("EAkte-Stelle", "Sachbearbeitung")
+                    .header("EAkte-Organisationseinheit", "ou")
+                    .contentType(APPLICATION_JSON)
+                    .content(PATCH_BODY))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.id").value(VORGANG_ID))
+                    .andExpect(jsonPath("$.titel").value("titel"))
+                    .andExpect(jsonPath("$.betreff").value("subject"))
+                    .andExpect(jsonPath("$.hinweis").value("note"));
+
+            verifyUpdateVorgangRequest(VORGANG_ID, UPDATED_TITEL, UPDATED_BETREFF, UPDATED_HINWEIS, true);
+            verifySearchRequest("availabledefinitions is not null", "fullreference", true);
+            verifySearchRequest("COOSYSTEM@1.1:objaddress", DFV_ATTRIBUTE, true);
+        }
+
+        @Test
+        void givenUnknownVorgangId_thenReturnNotFound() throws Exception {
+            stubUpdateVorgangNotFoundResponse();
+
+            mockMvc.perform(patch("/api/v2/vorgaenge/%s".formatted(VORGANG_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .contentType(APPLICATION_JSON)
+                    .content(PATCH_BODY))
+                    .andExpect(status().isNotFound());
+        }
+
+        @Test
+        void givenNoAuthentication_thenRejectRequest() throws Exception {
+            mockMvc.perform(patch("/api/v2/vorgaenge/%s".formatted(VORGANG_ID))
+                    .contentType(APPLICATION_JSON)
+                    .content(PATCH_BODY))
+                    .andExpect(status().isForbidden());
+        }
+
+        @Test
+        void givenImpersonationHeaderButNoRole_thenRejectRequest() throws Exception {
+            mockMvc.perform(patch("/api/v2/vorgaenge/%s".formatted(VORGANG_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .header("EAkte-Login-Name", "login")
+                    .contentType(APPLICATION_JSON)
+                    .content(PATCH_BODY))
+                    .andExpect(status().isForbidden());
+        }
+
+        @Test
+        void givenFabasoftFailure_thenReturnServerError() throws Exception {
+            stubSoapFailure();
+
+            mockMvc.perform(patch("/api/v2/vorgaenge/%s".formatted(VORGANG_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .contentType(APPLICATION_JSON)
+                    .content(PATCH_BODY))
+                    .andExpect(status().isInternalServerError());
+        }
+
+        @Test
+        void givenEmptyPayload_thenReturnBadRequest() throws Exception {
+            mockMvc.perform(patch("/api/v2/vorgaenge/%s".formatted(VORGANG_ID))
+                    .header("Authorization", "Bearer %s".formatted(USER))
+                    .contentType(APPLICATION_JSON)
+                    .content("{}"))
+                    .andExpect(status().isBadRequest());
         }
     }
 

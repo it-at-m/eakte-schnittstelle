@@ -1,10 +1,12 @@
 package de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.fabasoft.schemas.websvc.fscgovxml_1_1001_defaultwebservicedefinition.FSCGOVXML11001DefaultWebServiceDefinitionSoap;
@@ -22,9 +24,11 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.Fa
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftSearchService;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftSubFileService;
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.soap.service.FabasoftTransactionService;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.exception.BadInputException;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.RequestContext;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.SearchRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import java.math.BigInteger;
@@ -174,6 +178,30 @@ class FabasoftVorgangOutAdapterTest {
         assertEquals(VorgangAttribute.HINWEIS.getReference(), writeObject.getObjectType().getSTRING().getFirst().getReference());
         assertEquals("note", writeObject.getObjectType().getSTRING().getFirst().getValue());
         verify(soapClient).soapCommit(transactionCaptor.getValue().getHolder());
+    }
+
+    @Test
+    void givenUpdateVorgangRequest_thenSetAttributesAndReturnTrue() {
+        final UpdateVorgangRequest request = UpdateVorgangRequest.builder()
+                .hinweis("updated note")
+                .build();
+        final ArgumentCaptor<GenericWriteObject> writeCaptor = ArgumentCaptor.forClass(GenericWriteObject.class);
+
+        final boolean actual = adapter().updateVorgang(CONTEXT, VORGANG_ID, request);
+
+        assertTrue(actual);
+        verify(attributeService).setAttributes(eq(CONTEXT), eq(null), writeCaptor.capture());
+        assertEquals(VORGANG_ID, writeCaptor.getValue().getObjectCoo());
+        assertEquals(VorgangAttribute.HINWEIS.getReference(), writeCaptor.getValue().getObjectType().getSTRING().getFirst().getReference());
+        assertEquals("updated note", writeCaptor.getValue().getObjectType().getSTRING().getFirst().getValue());
+    }
+
+    @Test
+    void givenEmptyUpdateRequest_thenThrowBadInputExceptionWithoutWritingAttributes() {
+        assertThrows(BadInputException.class,
+                () -> adapter().updateVorgang(CONTEXT, VORGANG_ID, UpdateVorgangRequest.builder().build()));
+
+        verifyNoInteractions(attributeService);
     }
 
     @Test

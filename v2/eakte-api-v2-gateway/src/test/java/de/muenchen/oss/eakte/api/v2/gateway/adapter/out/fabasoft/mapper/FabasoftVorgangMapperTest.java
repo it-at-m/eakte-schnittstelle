@@ -11,6 +11,7 @@ import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.ResultOb
 import de.muenchen.oss.eakte.api.v2.gateway.adapter.out.fabasoft.domain.VorgangAttribute;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.Attribute;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.CreateVorgangRequest;
+import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.UpdateVorgangRequest;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangMedium;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangResponse;
 import de.muenchen.oss.eakte.api.v2.gateway.domain.model.vorgang.VorgangStatus;
@@ -30,6 +31,45 @@ class FabasoftVorgangMapperTest {
             final CreateVorgangRequest request = CreateVorgangRequest.builder().build();
 
             final GenericWriteObject result = mapper.toCreateWriteObject("coo", request);
+
+            assertEquals("coo", result.getObjectCoo());
+            assertTrue(result.isEmpty());
+        }
+    }
+
+    @Nested
+    class ToUpdateWriteObject {
+        @Test
+        void givenPartialUpdateRequest_thenMapProvidedAttributes() {
+            final UpdateVorgangRequest request = UpdateVorgangRequest.builder()
+                    .titel("updated title")
+                    .betreff("updated subject")
+                    .hinweis("updated note")
+                    .originalMedium(VorgangMedium.HYBRID)
+                    .zugriffsdefinition(FabasoftTestFixtures.ACCESS_DEFINITION_TEXT)
+                    .build();
+
+            final GenericWriteObject result = mapper.toUpdateWriteObject("coo", request);
+
+            assertEquals("coo", result.getObjectCoo());
+            assertEquals(1, result.getObjectType().getAGGREGATELIST().size());
+            assertEquals("updated title", result.getObjectType().getAGGREGATELIST().getFirst()
+                    .getAGGREGATE().getFirst().getSTRING().getFirst().getValue());
+            assertEquals(1, result.getObjectType().getSTRINGLIST().size());
+            assertEquals(VorgangAttribute.BETREFF.getReference(), result.getObjectType().getSTRINGLIST().getFirst().getReference());
+            assertEquals("updated subject", result.getObjectType().getSTRINGLIST().getFirst().getSTRING().getFirst().getValue());
+            assertEquals(1, result.getObjectType().getSTRING().size());
+            assertEquals(VorgangAttribute.HINWEIS.getReference(), result.getObjectType().getSTRING().getFirst().getReference());
+            assertEquals("updated note", result.getObjectType().getSTRING().getFirst().getValue());
+            assertEquals(BigInteger.valueOf(3), result.getObjectType().getENUM().getFirst().getValue());
+            assertEquals(VorgangAttribute.ORIGINAL_MEDIUM.getReference(), result.getObjectType().getENUM().getFirst().getReference());
+            assertEquals(FabasoftTestFixtures.ACCESS_DEFINITION_ID, result.getObjectType().getOBJECT().getFirst().getValue());
+            assertEquals(VorgangAttribute.ZUGRIFFSDEFINITION.getReference(), result.getObjectType().getOBJECT().getFirst().getReference());
+        }
+
+        @Test
+        void givenEmptyUpdateRequest_thenReturnEmptyWriteObject() {
+            final GenericWriteObject result = mapper.toUpdateWriteObject("coo", UpdateVorgangRequest.builder().build());
 
             assertEquals("coo", result.getObjectCoo());
             assertTrue(result.isEmpty());
