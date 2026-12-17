@@ -20,5 +20,6 @@ interface VorgangMapper {
     List<Vorgang> fromDomain(Collection<VorgangResponse> responses);
 
     CreateVorgangRequest toDomain(String akteId, CreateVorgang createVorgang);
+
     UpdateVorgangRequest toDomain(PatchVorgang patchVorgang);
 }
