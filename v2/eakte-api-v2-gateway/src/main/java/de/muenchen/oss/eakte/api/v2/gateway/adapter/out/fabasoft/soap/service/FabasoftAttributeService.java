@@ -20,8 +20,10 @@ public class FabasoftAttributeService {
     private final FabasoftRequestHandler requestHandler;
 
     public void setAttributes(final RequestContext requestContext, final FabasoftTransaction transaction, final GenericWriteObject writeObject) {
+        if (writeObject.isEmpty()) {
+            return;
+        }
         final ObjectType request = writeObject.getObjectType();
-        log.debug("#setAttributes {}", writeObject);
         final SetResponseType response = requestHandler.handleRequest("setAttributes", requestContext,
                 () -> soapClient.soapGenericSetProperties(request, transaction != null ? transaction.getHolder() : null));
         // Check for failed
