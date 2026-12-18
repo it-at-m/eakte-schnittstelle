@@ -4,7 +4,7 @@ services:
     # start with image built locally:
     #image: localhost/eakte-rest-eai:1.2.4
     # start with image built within GiHub build pipeline:
-    image: ghcr.io/it-at-m/eakte-schnittstelle/v1/eakte-eai:dev
+    image: ghcr.io/it-at-m/eakte-schnittstelle/v1/eakte-eai:dev@sha256:e7ccee3806604e61b05a29e417a861297df7624512a3f5a68ccb77ab89374015
     hostname: eakte-eai-adapter
     ports:
       - 8080:8080
