@@ -26,7 +26,7 @@ services:
       - no-new-privileges:true
 
   init-keycloak:
-    image: klg71/keycloakmigration:0.2.129@sha256:356bb15df86d6476f1469789718f597ac70583f83c2ae9c90408a3e00e3a1796
+    image: klg71/keycloakmigration:0.3.3@sha256:30f518fe3cce17f9081512356216af9a0d5e648d84b65404cc93e139c39b5fe3
     depends_on:
       - keycloak
     environment:
